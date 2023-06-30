@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include pacific_group *.css
+recursive-include pacific_group *.csv
+recursive-include pacific_group *.html
+recursive-include pacific_group *.ico
+recursive-include pacific_group *.js
+recursive-include pacific_group *.json
+recursive-include pacific_group *.md
+recursive-include pacific_group *.png
+recursive-include pacific_group *.py
+recursive-include pacific_group *.svg
+recursive-include pacific_group *.txt
+recursive-exclude pacific_group *.pyc
