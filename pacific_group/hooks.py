@@ -192,7 +192,23 @@ override_doctype_dashboards = {
 
 # Authentication and authorization
 # --------------------------------
-
 # auth_hooks = [
 #	"pacific_group.auth.validate"
 # ]
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": {
+            "name": [
+                "in",
+                [
+                    "Company-cin_no",
+                    "Sales Invoice-place_of_receipt_of_pre_carrie",
+                    "Sales Invoice-port_of_discharge"
+                ]
+            ]
+        }
+    }
+]
+    
