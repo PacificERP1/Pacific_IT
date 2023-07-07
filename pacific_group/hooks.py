@@ -205,7 +205,7 @@ fixtures = [
                 [
                     "Company-cin_no",
                     "Sales Invoice-place_of_receipt_of_pre_carrie",
-                    "Sales Invoice-port_of_discharge"
+                    "Sales Invoice-port_of_discharge",
                 ]
             ]
         }
