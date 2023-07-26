@@ -1,6 +1,13 @@
 frappe.ui.form.on("Purchase Invoice" , {
-    // refresh : frm => {
-    // }
+    setup(frm) {
+		frm.set_query('service_item', 'services_items', () => {
+			return {
+				filters: {
+					service_item: 1
+				}
+			}
+		})
+	},
 })
 
 frappe.ui.form.on("Services Items", {
@@ -15,50 +22,47 @@ frappe.ui.form.on("Services Items", {
             },
             callback : function(r) {
                 var taxes_table = frm.add_child('taxes');
-                taxes_table.tax_amount = r.message[0];
-                taxes_table.charge_type = 'Actual';
-                taxes_table.account_head = r.message[1];
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'tax_amount', r.message[0]);
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'charge_type', 'Actual');
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'account_head', r.message[1]);
                 refresh_field('taxes');
             }
         })
     }
 })
 
-// frappe.ui.form.on("Services Items", {
-//     service_charges(frm, cdt, cdn) {
-//         let row = frappe.model.get_doc(cdt, cdn)
+frappe.ui.form.on("Purchase Invoice Item", {
+    item_code (frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+    },
+    qty(frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+	},
+    rate(frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+	},
+})
 
-//         frappe.db.get_doc('Item',row.service_item).then(doc =>{
-//             if (doc.tax_type === 'Dynamic Tax') {
-//                 let tax_value = []
-//                 frm.doc.items.map(item =>{
-//                     frappe.db.get_doc('Item Tax Template', item.item_tax_template).then( tax => {
-//                         tax.taxes.map(all_tax => {
-//                             tax_value.push(all_tax.tax_rate)
-//                         })
-//                         if (doc.tax_rule === 'Minimum Tax') {
-
-//                         }
-//                         else {
-
-//                         }
-//                     })
-//                 })
-//             }
-//             else{
-//                 doc.taxes.map(item_tax => {
-//                     frappe.db.get_doc('Item Tax Template', item_tax.item_tax_template).then( st_tax => {
-//                         let item_tax_value = []
-//                         st_tax.taxes.map(all_tax => {
-//                             item_tax_value.push(all_tax.tax_rate)
-//                         })
-//                         // tax_value.forEach(r => {
-//                         //     console.log(r,"99999999999999999999")
-//                         // })
-//                     })
-                   
-//                 })
-//             }
-//         })
-//     }
-// })
+let get_tax_amount = async (frm, cdt, cdn) => {
+	let item_row = frappe.model.get_doc(cdt, cdn);
+    setTimeout(()=> {
+        frappe.call({
+            method : 'pacific_group.customisations.custom_purchase_invoice.item_tax',
+            args : {
+                'item_row' : item_row,
+            },
+            callback : function(r) {
+                if (frm.doc.tax_category === 'Out-State') {
+                    frappe.model.set_value(cdt, cdn, 'igst', r.message['max_per'])
+                    frappe.model.set_value(cdt, cdn, 'igst_amt', r.message['max_amt'])
+                }
+                else {
+                    frappe.model.set_value(cdt, cdn, 'sgst', r.message['min_per'])
+                    frappe.model.set_value(cdt, cdn, 'sgst_amt', r.message['min_amt'])
+                    frappe.model.set_value(cdt, cdn, 'cgst', r.message['min_per'])
+                    frappe.model.set_value(cdt, cdn, 'cgst_amt', r.message['min_amt'])
+                }
+            }
+        })
+    }, 2000);
+}
