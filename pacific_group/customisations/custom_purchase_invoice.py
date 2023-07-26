@@ -47,3 +47,18 @@ def services_charges(row, item, company):
 
         return static_tax, Services_charge
 
+ 
+@frappe.whitelist()
+def item_tax(item_row):
+    item_row = frappe.parse_json(item_row)
+    tax_tamp = item_row.item_tax_template
+    amount = item_row.amount
+    data = frappe.db.sql('''Select min(itd.tax_rate) as min, max(itd.tax_rate) as max from `tabItem Tax Template Detail` itd, `tabItem Tax Template` itt where itd.parent=itt.name AND itt.name = "{}"'''.format(tax_tamp),as_dict=1)
+
+    for i in data:
+        max_per = i.get('max')
+        min_per = i.get('min')
+        max_amt = amount * max_per / 100
+        min_amt = amount * min_per / 100
+    
+    return {'max_per': max_per, 'min_per': min_per, 'max_amt': max_amt, 'min_amt': min_amt}

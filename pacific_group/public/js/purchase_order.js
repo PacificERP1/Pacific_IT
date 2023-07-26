@@ -1,3 +1,14 @@
+frappe.ui.form.on("Purchase Order", {
+    setup(frm) {
+		frm.set_query('service_item', 'services_items', () => {
+			return {
+				filters: {
+					service_item: 1
+				}
+			}
+		})
+	},
+})
 
 frappe.ui.form.on("Services Items", {
     service_charges (frm, cdt, cdn) {
@@ -11,11 +22,49 @@ frappe.ui.form.on("Services Items", {
             },
             callback : function(r) {
                 var taxes_table = frm.add_child('taxes');
-                taxes_table.tax_amount = r.message[0];
-                taxes_table.charge_type = 'Actual';
-                taxes_table.account_head = r.message[1];
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'tax_amount', r.message[0]);
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'charge_type', 'Actual');
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'account_head', r.message[1]);
                 refresh_field('taxes');
             }
         })
     }
 })
+
+frappe.ui.form.on("Purchase Order Item", {
+    item_code (frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+    },
+    qty(frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+	},
+    rate(frm, cdt, cdn) {
+		get_tax_amount(frm, cdt, cdn)
+	},
+})
+
+let get_tax_amount = async (frm, cdt, cdn) => {
+	let item_row = frappe.model.get_doc(cdt, cdn);
+    setTimeout(()=> {
+        frappe.call({
+            method : 'pacific_group.customisations.custom_purchase_invoice.item_tax',
+            args : {
+                'item_row' : item_row,
+            },
+            callback : function(r) {
+                frappe.model.set_value(cdt, cdn, 'schedule_date', frm.doc.schedule_date)
+                if (frm.doc.tax_category === 'Out-State') {
+                    frappe.model.set_value(cdt, cdn, 'igst', r.message['max_per'])
+                    frappe.model.set_value(cdt, cdn, 'igst_amt', r.message['max_amt'])
+                }
+                else {
+                    frappe.model.set_value(cdt, cdn, 'sgst', r.message['min_per'])
+                    frappe.model.set_value(cdt, cdn, 'sgst_amt', r.message['min_amt'])
+                    frappe.model.set_value(cdt, cdn, 'cgst', r.message['min_per'])
+                    frappe.model.set_value(cdt, cdn, 'cgst_amt', r.message['min_amt'])
+                }
+            }
+        })
+    }, 2000);
+}
+        
