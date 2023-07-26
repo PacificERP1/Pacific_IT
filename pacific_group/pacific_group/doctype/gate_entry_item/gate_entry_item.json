@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-07-24 13:56:11.185942",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "po_no",
+  "po_date",
+  "item_code",
+  "item_description",
+  "uom",
+  "po_qty",
+  "item_qty",
+  "bal_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "po_no",
+   "fieldtype": "Link",
+   "label": "Po No",
+   "options": "Purchase Order",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "po_no.transaction_date",
+   "fieldname": "po_date",
+   "fieldtype": "Date",
+   "label": "Po Date"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_description",
+   "fieldtype": "Text Editor",
+   "label": "Item Description"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "po_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Po Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Item Qty"
+  },
+  {
+   "fieldname": "bal_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Bal Qty",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2023-07-25 16:21:08.891036",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "Gate Entry Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
