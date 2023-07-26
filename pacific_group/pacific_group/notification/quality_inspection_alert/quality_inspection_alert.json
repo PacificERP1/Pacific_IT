@@ -1,0 +1,33 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.inspection_required==1",
+ "creation": "2023-07-21 16:26:57.931709",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Stock Entry",
+ "enabled": 1,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Quality Inspection is required",
+ "modified": "2023-07-21 16:28:11.814480",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "Quality Inspection Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "Quality Head"
+  },
+  {
+   "receiver_by_role": "Store Head"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Pacific Group",
+ "sender_email": "tech@thepacific.group",
+ "subject": "Quality Inspection is required for {{ doc.name }} stock entry"
+}

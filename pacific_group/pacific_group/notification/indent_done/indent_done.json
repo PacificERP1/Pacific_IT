@@ -1,0 +1,35 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "",
+ "creation": "2023-07-21 15:43:27.390401",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Material Request",
+ "enabled": 1,
+ "event": "Submit",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Add your message here",
+ "modified": "2023-07-21 15:43:48.330845",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "Indent Done",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "condition": "doc.material_request_type == \"Purchase\"",
+   "receiver_by_role": "Purchase Head"
+  },
+  {
+   "condition": "doc.material_request_type != \"Purchase\"",
+   "receiver_by_role": "Store Head"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Pacific Group",
+ "sender_email": "tech@thepacific.group",
+ "subject": "Indent {{ doc.name }} is done"
+}

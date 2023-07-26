@@ -251,6 +251,68 @@ fixtures = [
                 ]
             ]
         }
+    },
+            {
+        "dt": "Role",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Purchase Head",
+                    "Store Head",
+                    "Quality Head",
+                    "Admin"
+                ]
+            ]
+        ]
+    },
+            {
+        "dt": "Custom DocPerm",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "8322dfbb0b",
+                    "9684676885",
+                    "c318e405c5",
+                    "9237e91849",
+                    "6ed315a639",
+                    "bc778fc90b",
+                    "c0048fe021",
+                    "51b75e3f37",
+                    "26293b4438",
+                    "50a1752e8c",
+                    "db3eaabc48",
+                    "fe009e4bc0"
+                ]
+            ]
+        ]
+    },
+            {
+        "dt": "Workflow",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Purchase Order"
+                ]
+            ]
+        ]
+    },
+            {
+        "dt": "Workflow State",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Created"
+                ]
+            ]
+        ]
     }
 ]
     

@@ -1,0 +1,34 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "",
+ "creation": "2023-07-21 15:38:06.008702",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Purchase Receipt",
+ "enabled": 1,
+ "event": "Submit",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "GRN is completed now",
+ "modified": "2023-07-21 15:38:06.008702",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "GRN Completed",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "Store Head"
+  },
+  {
+   "receiver_by_role": "Admin"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Pacific Group",
+ "sender_email": "tech@thepacific.group",
+ "subject": "GRN {{ doc.name }} is completed",
+ "value_changed": "status"
+}
