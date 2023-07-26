@@ -1,0 +1,34 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.workflow_state==\"Approved\"",
+ "creation": "2023-07-21 10:41:53.578612",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Purchase Order",
+ "enabled": 1,
+ "event": "Submit",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Purchase order is approved",
+ "modified": "2023-07-21 12:01:22.366015",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "Purchase order approved",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner"
+  },
+  {
+   "receiver_by_document_field": "contact_email"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Pacific Group",
+ "sender_email": "tech@thepacific.group",
+ "set_property_after_alert": "",
+ "subject": "Purchase Order {{ doc.name }} has been approved"
+}
