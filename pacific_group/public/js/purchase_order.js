@@ -25,6 +25,7 @@ frappe.ui.form.on("Services Items", {
                 frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'tax_amount', r.message[0]);
                 frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'charge_type', 'Actual');
                 frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'account_head', r.message[1]);
+                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'service_price', row.service_charges);
                 refresh_field('taxes');
             }
         })
@@ -50,14 +51,16 @@ let get_tax_amount = async (frm, cdt, cdn) => {
             method : 'pacific_group.customisations.custom_purchase_invoice.item_tax',
             args : {
                 'item_row' : item_row,
+                'tax_category': frm.doc.tax_category
             },
             callback : function(r) {
                 frappe.model.set_value(cdt, cdn, 'schedule_date', frm.doc.schedule_date)
-                if (frm.doc.tax_category === 'Out-State') {
+               
+                if (frm.doc.tax_category === 'Out-State' && frm.doc.taxes_and_charges !== '') {
                     frappe.model.set_value(cdt, cdn, 'igst', r.message['max_per'])
                     frappe.model.set_value(cdt, cdn, 'igst_amt', r.message['max_amt'])
                 }
-                else {
+                else if (frm.doc.tax_category === 'In-State' && frm.doc.taxes_and_charges !== '') {
                     frappe.model.set_value(cdt, cdn, 'sgst', r.message['min_per'])
                     frappe.model.set_value(cdt, cdn, 'sgst_amt', r.message['min_amt'])
                     frappe.model.set_value(cdt, cdn, 'cgst', r.message['min_per'])
