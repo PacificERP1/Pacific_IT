@@ -1,4 +1,7 @@
 frappe.ui.form.on("Item", {
+    refresh: frm => {
+        frm.set_df_property('tax_type', 'hidden', 1);
+    },
 
     tax_type:frm =>{
         if (frm.doc.tax_type === "Dynamic Tax") {
@@ -7,6 +10,8 @@ frappe.ui.form.on("Item", {
         else {
             frm.set_df_property('tax_rule', 'hidden', 1);
         }
-
+    },
+    service_item : frm => {
+        frm.set_df_property('tax_type', 'hidden', 0);
     }
 })

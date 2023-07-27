@@ -112,13 +112,16 @@ override_doctype_dashboards = {
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-#	"*": {
-#		"on_update": "method",
-#		"on_cancel": "method",
-#		"on_trash": "method"
-#	}
-# }
+doc_events = {
+	# "*": {
+	# 	"on_update": "method",
+	# 	"on_cancel": "method",
+	# 	"on_trash": "method"
+	# }
+    "Purchase Receipt" : {
+        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
+    }
+}
 
 # Scheduled Tasks
 # ---------------
@@ -248,6 +251,7 @@ fixtures = [
                     "Purchase Receipt Item-column_break_o1yii",
                     "Purchase Receipt Item-igst",
                     "Purchase Receipt Item-igst_amt",
+                    "Purchase Taxes and Charges-service_price",
                 ]
             ]
         }
