@@ -18,15 +18,17 @@ frappe.ui.form.on("Services Items", {
             args : {
                 "row" : row,
                 "item" : frm.doc.items,
-                "company" : frm.doc.company
             },
             callback : function(r) {
-                var taxes_table = frm.add_child('taxes');
-                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'tax_amount', r.message[0]);
-                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'charge_type', 'Actual');
-                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'account_head', r.message[1]);
-                frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'service_price', row.service_charges);
-                refresh_field('taxes');
+                if (r.message) {
+                    var taxes_table = frm.add_child('taxes');
+                    frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'tax_amount', r.message[0]);
+                    frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'charge_type', 'Actual');
+                    frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'account_head', r.message[1]);
+                    frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'service_item', row.service_item);
+                    frappe.model.set_value(taxes_table.doctype, taxes_table.name, 'service_price', row.service_charges);
+                    refresh_field('taxes');
+                }
             }
         })
     }

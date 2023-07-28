@@ -1,6 +1,6 @@
 frappe.ui.form.on("Item", {
     refresh: frm => {
-        frm.set_df_property('tax_type', 'hidden', 1);
+        frm.set_df_property('tax_type', 'hidden', 0);
     },
 
     tax_type:frm =>{

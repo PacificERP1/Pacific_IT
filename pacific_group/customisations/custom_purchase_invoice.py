@@ -2,38 +2,46 @@ import frappe
 from frappe.utils import flt
 
 @frappe.whitelist()
-def services_charges(row, item, company):
+def services_charges(row, item):
     row = frappe.parse_json(row)
     item = frappe.parse_json(item)
 
     doc_item = frappe.get_doc('Item', row.service_item)
-    com  = frappe.db.get_value('Company', company, 'abbr')
-    Services_charge = "Freight and Forwarding Charges "+ "- " + com
+    for i in doc_item.item_defaults:
+        account_head = i.expense_account
+
     if doc_item.tax_type == 'Dynamic Tax':
 
         tax_tem = []
         for i in item:
-            tax_tem.append(i.get('item_tax_template'))
+            if i.get('item_tax_template'):
+                tax_tem.append(i.get('item_tax_template'))
 
-        if len(tax_tem) >1:
+
+        if tax_tem and len(tax_tem) >1:
             data = frappe.db.sql('''Select min(itd.tax_rate) as min, max(itd.tax_rate) as max from `tabItem Tax Template Detail` itd, `tabItem Tax Template` itt where itd.parent=itt.name AND itt.name IN {}'''.format(tuple(tax_tem)),as_dict=1)
 
-        else:
+        elif tax_tem and  len(tax_tem) ==1:
             data = frappe.db.sql('''Select min(itd.tax_rate) as min, max(itd.tax_rate) as max from `tabItem Tax Template Detail` itd, `tabItem Tax Template` itt where itd.parent=itt.name AND itt.name = "{}" '''.format(tax_tem[0]),as_dict=1)
-
-        for d in data:
-            max_value = d.get('max')
-            min_value = d.get('min')
         
-        if doc_item.tax_rule == 'Maximum Tax':
-            dynamic_tax = flt(flt(row.service_charges) * max_value) / 100
-            
         else:
-            dynamic_tax = flt(flt(row.service_charges) * (min_value*2)) / 100
-        
-        return dynamic_tax, Services_charge
+            data=[]
+            frappe.msgprint("Please Select Tax Category And Select Your Item Tax Template In Item Table")
 
-    else:
+        if data:
+            for d in data:
+                max_value = d.get('max')
+                min_value = d.get('min')
+            
+            if doc_item.tax_rule == 'Maximum Tax':
+                dynamic_tax = flt(flt(row.service_charges) * max_value) / 100
+                
+            else:
+                dynamic_tax = flt(flt(row.service_charges) * (min_value*2)) / 100
+            
+            return dynamic_tax, account_head
+
+    elif doc_item.tax_type == 'Static Tax':
         for tax_item in doc_item.taxes:
             temp = tax_item.item_tax_template
 
@@ -45,11 +53,13 @@ def services_charges(row, item, company):
 
         static_tax = flt(flt(row.service_charges) * max_value) / 100
 
-        return static_tax, Services_charge
+        return static_tax, account_head
 
+    else:
+        frappe.msgprint("Please Select Tax Type in item Doctype Tax Section")
  
 @frappe.whitelist()
-def item_tax(item_row, tax_category):
+def item_tax(item_row, tax_category = None):
     item_row = frappe.parse_json(item_row)
     tax_tamp = item_row.item_tax_template
     if tax_category != '':
