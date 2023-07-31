@@ -43,11 +43,13 @@
    "label": "Invoice No"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "inward_no",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Inward No",
-   "reqd": 1
+   "options": "Purchase Receipt",
+   "read_only": 1
   },
   {
    "fetch_from": "po_no.supplier",
@@ -70,12 +72,13 @@
    "label": "Invoice Date"
   },
   {
-   "default": "Today",
+   "allow_on_submit": 1,
+   "fetch_from": "inward_no.posting_date",
    "fieldname": "inward_date",
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Inward Date",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fetch_from": "po_no.transaction_date",
@@ -119,7 +122,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-07-25 11:20:38.461708",
+ "modified": "2023-07-26 17:26:44.550963",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Gate Entry",
