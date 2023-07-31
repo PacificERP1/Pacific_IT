@@ -8,6 +8,13 @@ frappe.ui.form.on("Purchase Order", {
 			}
 		})
 	},
+    refresh : frm => {
+        if (frm.doc.__islocal) {
+            frm.doc.items.length >0 && frm.doc.items[0].item_code && frm.doc.items.map(item =>{
+                get_tax_amount(frm, item.doctype, item.name)
+            })
+        }
+    }
 })
 
 frappe.ui.form.on("Services Items", {
