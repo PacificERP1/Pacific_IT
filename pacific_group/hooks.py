@@ -120,6 +120,9 @@ doc_events = {
 	# }
     "Purchase Receipt" : {
         "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
+    },
+    "Purchase Invoice" : {
+        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
     }
 }
 
@@ -252,6 +255,8 @@ fixtures = [
                     "Purchase Receipt Item-igst",
                     "Purchase Receipt Item-igst_amt",
                     "Purchase Taxes and Charges-service_price",
+                    "Purchase Taxes and Charges-service_item",
+                    "Purchase Taxes and Charges-column_break_opehw"
                 ]
             ]
         }
