@@ -14,8 +14,30 @@ frappe.ui.form.on('Gate Entry', {
                 }
 			};
 		});
-		
 
+	},
+	refresh : function(frm){
+		if ((frm.doc.docstatus===1)&&(!frm.doc.inward_no)){
+			frm.add_custom_button(__('Purchase Receipt'), function () {
+				frappe.call({
+					method:"pacific_group.pacific_group.doctype.gate_entry.gate_entry.create_purchase_receipt",
+					args:{
+						source_name:frm.doc.po_no,
+						ge:frm.doc.name
+					},
+					callback(r){
+						if (r.message){
+					const doc = frappe.model.sync(r.message);
+					frappe.set_route("Form", doc[0].doctype, doc[0].name);
+					setTimeout(()=>{
+						cur_frm.set_value("gate_entry",frm.doc.name)
+						},1500
+						)
+						}
+					}
+				})
+}, __('Create'));
+		}
 	},
 
 	po_no: function(frm) {

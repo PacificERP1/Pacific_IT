@@ -123,6 +123,9 @@ doc_events = {
     },
     "Purchase Invoice" : {
         "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
+    },
+    "Quality Inspection":{
+        "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
     }
 }
 
@@ -255,8 +258,7 @@ fixtures = [
                     "Purchase Receipt Item-igst",
                     "Purchase Receipt Item-igst_amt",
                     "Purchase Taxes and Charges-service_price",
-                    "Purchase Taxes and Charges-service_item",
-                    "Purchase Taxes and Charges-column_break_opehw"
+                    "Purchase Receipt-gate_entry"
                 ]
             ]
         }
@@ -319,6 +321,18 @@ fixtures = [
                 "in",
                 [
                     "Created"
+                ]
+            ]
+        ]
+    },
+    {
+        "dt": "Translation",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "87fcfdc3de"
                 ]
             ]
         ]
