@@ -79,3 +79,28 @@ def item_tax(item_row, tax_category = None):
                 frappe.msgprint("Please Add Item Tax in Item Doctype")
     else :
         frappe.msgprint("Please Fill Tax Category")
+
+
+@frappe.whitelist()
+def get_doc(doc):
+    doc = frappe.parse_json(doc)
+    item_tab = doc.get('items')
+        
+    if doc.get('tax_category'):
+        for value in item_tab:
+            amount = flt(value.get('amount'))
+            data = frappe.db.sql('''Select min(itd.tax_rate) as min, max(itd.tax_rate) as max from `tabItem Tax Template Detail` itd, `tabItem Tax Template` itt where itd.parent=itt.name AND itt.name = "{}"'''.format(value.get('item_tax_template')),as_dict=1)
+
+            for i in data:
+                if i.get('max') != None and i.get('min') != None:
+                    max_amt = amount * i.get('max') / 100
+                    min_amt = amount * i.get('min') / 100
+                    max_per = i.get('max')
+                    min_per = i.get('min')
+                    # print(max_amt,min_amt, max_per,min_per)
+                    return {'max_per': max_per, 'min_per': min_per, 'max_amt': max_amt, 'min_amt': min_amt}
+
+    #             else :
+    #                 frappe.msgprint("Please Add Item Tax in Item Doctype")
+    # else :
+    #     frappe.msgprint("Please Fill Tax Category")
