@@ -47,6 +47,7 @@ frappe.ui.form.on("Services Items", {
             },
             callback : function(r) {
                 if (r.message) {
+                    if (row.account_head){
                     for (var item in frm.doc.taxes){
                         if ((frm.doc.taxes[item].account_head===row.account_head)&& (frm.doc.taxes[item].charge_type===row.charge_type)){
                             cur_frm.get_field("taxes").grid.grid_rows[item].remove()
@@ -61,13 +62,22 @@ frappe.ui.form.on("Services Items", {
                     refresh_field('taxes');
             }
         }
+        }
         })
     },
     service_item(frm,cdt,cdn){
         var row = frappe.model.get_doc(cdt, cdn)
-        frappe.db.get_list("Item Default",{filters:{"parent":row.service_item},fields:['expense_account']}).then(r=>{
-            frappe.model.set_value(cdt, cdn, 'charge_type','Actual')
-            frappe.model.set_value(cdt, cdn, 'account_head',r[0].expense_account)
+        frappe.call({
+            method:"pacific_group.customisations.custom_purchase_invoice.get_account_head",
+            args:{
+                row:row,
+                company:frm.doc.company  
+            },
+            callback : function(r){
+                if (r.message){
+                    frappe.model.set_value(cdt, cdn, 'account_head',r.message) 
+                }
+            }
         })
         
         let filtered_item=frm.doc.services_items.filter(item => item.idx!=row.idx)

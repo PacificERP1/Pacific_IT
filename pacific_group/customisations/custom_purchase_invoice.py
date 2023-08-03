@@ -104,3 +104,13 @@ def get_doc(doc):
 
         return item_wise_values
 
+
+
+@frappe.whitelist()
+def get_account_head(row,company):
+    row = frappe.parse_json(row)
+    account_head=frappe.db.get_value('Item Default', {'parent': row.service_item,'company':company}, ['expense_account'])
+    if account_head:
+        return account_head
+    else:
+        frappe.msgprint('Please add expense_account in item default')     
