@@ -79,3 +79,39 @@ def item_tax(item_row, tax_category = None):
                 frappe.msgprint("Please Add Item Tax in Item Doctype")
     else :
         frappe.msgprint("Please Fill Tax Category")
+
+
+@frappe.whitelist()
+def get_doc(doc):
+    import json
+    doc = json.loads(doc)
+    
+    item_tab = doc.get('items')
+    if doc.get('tax_category'):
+
+        data = frappe.db.sql(''' Select min(itd.tax_rate) as min, max(itd.tax_rate) as max, itt.name as item_tax_template 
+                            from `tabItem Tax Template Detail` itd, 
+                            `tabItem Tax Template` itt where itd.parent=itt.name AND itt.name in ({})
+                             group by itd.parent, itt.name
+                            '''.format(",".join({ f"'{item.get('item_tax_template')}'" for item in item_tab })),as_dict=1)
+        
+        item_tax_values = {f"{item.item_tax_template}": {"min": item.min, "max": item.max} for item in data}
+
+        item_wise_values = {}
+
+        for value in item_tab:
+            amount = flt(value.get('amount'))
+
+            if item_tax_values.get(value.get('item_tax_template')):
+                item_tax = item_tax_values.get(value.get('item_tax_template'))
+            
+                if item_tax.get('max') != None and item_tax.get('min') != None:
+                    max_amt = amount * item_tax.get('max') / 100
+                    min_amt = amount * item_tax.get('min') / 100
+                    max_per = item_tax.get('max')
+                    min_per = item_tax.get('min')
+                    
+                    item_wise_values[f"{value.get('item_code')}"] = {'max_per': max_per, 'min_per': min_per, 'max_amt': max_amt, 'min_amt': min_amt}
+
+        return item_wise_values
+

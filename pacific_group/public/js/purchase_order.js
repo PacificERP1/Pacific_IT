@@ -9,9 +9,27 @@ frappe.ui.form.on("Purchase Order", {
 		})
 	},
     refresh : frm => {
-        if (frm.doc.__islocal) {
-            frm.doc.items.length >0 && frm.doc.items[0].item_code && frm.doc.items.map(item =>{
-                get_tax_amount(frm, item.doctype, item.name)
+        if (frm.doc.__islocal && frm.doc.items.length >0 && frm.doc.items[0].item_code) {
+            frm.call({
+                method : 'pacific_group.customisations.custom_purchase_invoice.get_doc',
+                args : {
+                    doc : frm.doc
+                },
+                callback : function (data) {
+                    // frappe.model.set_value(cdt, cdn, 'schedule_date', frm.doc.schedule_date)
+                    frm.doc.items.map(item => {
+                        if (frm.doc.tax_category === 'Out-State') {
+                            frappe.model.set_value(item.doctype, item.name, 'igst', data.message[""+item['item_code']]["max_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'igst_amt', data.message[""+item['item_code']]["max_amt"])
+                        }
+                        else if (frm.doc.tax_category === 'In-State') {
+                            frappe.model.set_value(item.doctype, item.name, 'sgst', data.message[""+item['item_code']]["min_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'sgst_amt', data.message[""+item['item_code']]["min_amt"])
+                            frappe.model.set_value(item.doctype, item.name, 'cgst', data.message[""+item['item_code']]["min_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'cgst_amt', data.message[""+item['item_code']]["min_amt"])
+                        }
+                    })
+                }
             })
         }
     }
