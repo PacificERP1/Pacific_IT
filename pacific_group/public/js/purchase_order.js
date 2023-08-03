@@ -16,27 +16,21 @@ frappe.ui.form.on("Purchase Order", {
                     doc : frm.doc
                 },
                 callback : function (data) {
-                    console.log(data.message,".............................3222222323")
                     // frappe.model.set_value(cdt, cdn, 'schedule_date', frm.doc.schedule_date)
-                    // var table = frm.add_child("items");
-                    //     if (frm.doc.tax_category === 'Out-State') {
-
-                    //         frappe.model.set_value(table.doctype, table.name, 'igst', data.message['max_per'])
-                    //         frappe.model.set_value(table.doctype, table.name, 'igst_amt', data.message['max_amt'])
-                    //     }
-                    //     else if (frm.doc.tax_category === 'In-State') {
-                    //         frappe.model.set_value(table.doctype, table.name, 'sgst', data.message['min_per'])
-                    //         frappe.model.set_value(table.doctype, table.name, 'sgst_amt', data.message['min_amt'])
-                    //         frappe.model.set_value(table.doctype, table.name, 'cgst', data.message['min_per'])
-                    //         frappe.model.set_value(table.doctype, table.name, 'cgst_amt', data.message['min_amt'])
-                    //     }
-                    // refresh_field('items');
+                    frm.doc.items.map(item => {
+                        if (frm.doc.tax_category === 'Out-State') {
+                            frappe.model.set_value(item.doctype, item.name, 'igst', data.message[""+item['item_code']]["max_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'igst_amt', data.message[""+item['item_code']]["max_amt"])
+                        }
+                        else if (frm.doc.tax_category === 'In-State') {
+                            frappe.model.set_value(item.doctype, item.name, 'sgst', data.message[""+item['item_code']]["min_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'sgst_amt', data.message[""+item['item_code']]["min_amt"])
+                            frappe.model.set_value(item.doctype, item.name, 'cgst', data.message[""+item['item_code']]["min_per"])
+                            frappe.model.set_value(item.doctype, item.name, 'cgst_amt', data.message[""+item['item_code']]["min_amt"])
+                        }
+                    })
                 }
             })
-            // frm.doc.items.length >0 && frm.doc.items[0].item_code && frm.doc.items.map(item =>{
-                // console.log(item,"222222222222222222222")
-                // get_tax_amount(frm, item.doctype, item.name)   
-            // })
         }
     }
 })
