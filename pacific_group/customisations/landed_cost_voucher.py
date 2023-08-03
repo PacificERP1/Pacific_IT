@@ -7,24 +7,21 @@ def landed_cost_entry(doc, method):
                 frappe.db.set_value("Gate Entry",doc.gate_entry,"inward_no",doc.name)     
     data=[]
     for s_table in doc.services_items:
-        item = frappe.get_doc('Item', s_table.service_item)
-        for item in item.item_defaults:
-            expense_account = item.expense_account
 
         for tax in doc.taxes:
-            if expense_account==tax.account_head and tax.service_item:
-                if tax.service_item==s_table.service_item:
-                    filtered_data={
-                        "account_head":tax.account_head,
-                        "description":tax.description,
-                        "service_price":tax.service_price
-                    }
-                    data.append(filtered_data)
+            if s_table.account_head==tax.account_head:
+                filtered_data={
+                    "account_head":tax.account_head,
+                    "description":tax.description,
+                    "service_price":s_table.service_charges
+                }
+                data.append(filtered_data)
     if data:                               
         create_doc(data,doc.name,doc.doctype, doc.supplier,doc.grand_total)
 
 def create_doc(data,reference_name,reference_doctype,supplier,grand_total):
     new_doc = frappe.new_doc("Landed Cost Voucher")
+    new_doc.distribute_charges_based_on="Amount"
     new_doc.append("purchase_receipts",{
         "receipt_document_type":reference_doctype,
         "receipt_document":reference_name,
