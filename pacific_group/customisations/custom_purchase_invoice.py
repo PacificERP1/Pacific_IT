@@ -35,7 +35,7 @@ def services_charges(row, item):
 
             for price in data:
                 max_value = price.get('max')
-                max_value = price.get('min')
+                min_value = price.get('min')
                 if condition:
                     if doc_item.tax_rule == 'Maximum Tax':
                         sum = sum + (flt(service_item.get("service_charges")) * max_value) / 100
