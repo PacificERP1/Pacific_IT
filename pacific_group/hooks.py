@@ -336,6 +336,19 @@ fixtures = [
                 ]
             ]
         ]
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Purchase Taxes and Charges-rate-in_list_view",
+                    "Purchase Order Item-amount-label"
+                ]
+            ]
+        ]
     }
 ]
     
