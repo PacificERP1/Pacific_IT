@@ -17,7 +17,9 @@ frappe.ui.form.on('Gate Entry', {
 
 	},
 	refresh : function(frm){
-		frm.set_value('gate_entry_date', frappe.datetime.get_today())
+		if (frm.doc.__islocal) {
+			frm.set_value('gate_entry_date', frappe.datetime.get_today())
+		}
 		if ((frm.doc.docstatus===1)&&(!frm.doc.inward_no)){
 			frm.add_custom_button(__('Purchase Receipt'), function () {
 				frappe.call({
