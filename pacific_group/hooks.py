@@ -35,6 +35,7 @@ doctype_js = {
 	"Purchase Invoice" : "public/js/purchase_invoice.js",
 	"Purchase Order" : "public/js/purchase_order.js",
 	"Purchase Receipt" : "public/js/purchase_receipt.js",
+	"Quality Inspection" : "public/js/qc.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -265,6 +266,7 @@ fixtures = [
                     "Quality Inspection Reading-rate",
                     "Quality Inspection Reading-batch",
                     "Quality Inspection Reading-item_status",
+                    "Quality Inspection Reading-location"
                 ]
             ]
         }

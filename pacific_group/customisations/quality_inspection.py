@@ -23,6 +23,7 @@ def quality_check(doctype, docname, items):
     
     inspections = []
     for item in items:
+        readings=[]
         if flt(item.get("sample_size")) > flt(item.get("qty")):
                 frappe.throw(
                     _(
@@ -33,6 +34,12 @@ def quality_check(doctype, docname, items):
                         accepted_quantity=item.get("qty"),
                     )
                 )
+        if (doctype == "Purchase Receipt") and (docname):
+            refrence_doc = frappe.get_doc(doctype ,docname)
+            for i in refrence_doc.items:
+                if i.item_code==item.get("item_code"):
+                    for i in range(i.bags_qty):
+                        readings.append({})        
 
         quality_inspection = frappe.get_doc(
                 {
@@ -46,19 +53,9 @@ def quality_check(doctype, docname, items):
                     "sample_size": flt(item.get("sample_size")),
                     "item_serial_no": item.get("serial_no").split("\n")[0] if item.get("serial_no") else None,
                     "batch_no": item.get("batch_no"),
+                    "readings":readings
                 }
-            ).insert()
-        
-        if (doctype == "Purchase Receipt") and (docname):
-            refrence_doc = frappe.get_doc(doctype ,docname)
-            for i in refrence_doc.items:
-                if i.item_code==item.get("item_code"):
-                    for i in range(i.bags_qty):
-                        quality_inspection.append("readings",{
-                            # "specification" : "Bag No"
-                        })
-        quality_inspection.flags.ignore_mandatory = True
-        quality_inspection.save()
+            ).insert(ignore_mandatory = True)
         inspections.append(quality_inspection.name)
     
     return inspections
