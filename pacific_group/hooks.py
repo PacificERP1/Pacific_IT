@@ -158,9 +158,10 @@ doc_events = {
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-#	"frappe.desk.doctype.event.event.get_events": "pacific_group.event.get_events"
-# }
+override_whitelisted_methods = {
+	# "frappe.desk.doctype.event.event.get_events": "pacific_group.event.get_events"
+    "erpnext.controllers.stock_controller.make_quality_inspections": "pacific_group.customisations.quality_inspection.quality_check"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -258,7 +259,12 @@ fixtures = [
                     "Purchase Receipt Item-igst",
                     "Purchase Receipt Item-igst_amt",
                     "Purchase Taxes and Charges-service_price",
-                    "Purchase Receipt-gate_entry"
+                    "Purchase Receipt-gate_entry",
+                    "Purchase Receipt Item-bags_qty",
+                    "Quality Inspection Reading-bag_weight",
+                    "Quality Inspection Reading-rate",
+                    "Quality Inspection Reading-batch",
+                    "Quality Inspection Reading-item_status",
                 ]
             ]
         }
@@ -345,7 +351,14 @@ fixtures = [
                 "in",
                 [
                     "Purchase Taxes and Charges-rate-in_list_view",
-                    "Purchase Order Item-amount-label"
+                    "Purchase Order Item-amount-label",
+                    "Quality Inspection Reading-item_status",
+                    "Quality Inspection Reading-specification-label",
+                    "Quality Inspection Reading-reading_value-label",
+                    "Quality Inspection Reading-numeric-in_list_view",
+                    "Quality Inspection-quality_inspection_template-hidden",
+                    "Quality Inspection Reading-status-label",
+                    "Quality Inspection Reading-status-in_list_view",
                 ]
             ]
         ]
