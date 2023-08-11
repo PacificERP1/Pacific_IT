@@ -148,7 +148,7 @@ erpnext.taxes_and_totals.prototype.calculate_totals = function(){
     var me = this;
     var tax_count = this.frm.doc["taxes"] ? this.frm.doc["taxes"].length : 0;
     var sum=0.0
-    if (this.frm.doc.services_items){	
+    if (this.frm.doc.services_items && this.frm.doc.doctype === 'Purchase Order'){	
         this.frm.doc.services_items.map(item=>{
             if (item.service_charges){
                 sum += flt(item.service_charges)
