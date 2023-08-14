@@ -5,7 +5,7 @@ frappe.ui.form.on('Quality Inspection', {
 
 frappe.ui.form.on("Quality Inspection Reading", {
     specification (frm, cdt, cdn) {
-        quality_qty(frm, cdt, cdn)
+        // quality_qty(frm, cdt, cdn)
     },
     item_status (frm, cdt, cdn) {
         quality_qty(frm, cdt, cdn)
