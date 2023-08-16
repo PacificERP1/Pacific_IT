@@ -4,9 +4,6 @@ frappe.ui.form.on('Quality Inspection', {
 })
 
 frappe.ui.form.on("Quality Inspection Reading", {
-    specification (frm, cdt, cdn) {
-        // quality_qty(frm, cdt, cdn)
-    },
     item_status (frm, cdt, cdn) {
         quality_qty(frm, cdt, cdn)
     },
@@ -22,7 +19,6 @@ let quality_qty = async (frm, cdt, cdn) => {
         var sub = 0.0
         if (child_val.item_status === 'Yes') {
             frm.doc.readings.map(r=>{
-                console.log(r.bag_weight)
                 sum += r.bag_weight
             })
             frm.set_value('sample_size' , sum)
