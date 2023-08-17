@@ -266,7 +266,9 @@ fixtures = [
                     "Quality Inspection Reading-rate",
                     "Quality Inspection Reading-batch",
                     "Quality Inspection Reading-item_status",
-                    "Quality Inspection Reading-location"
+                    "Quality Inspection Reading-location",
+                    "Purchase Receipt Item-bags_qty",
+                    "Purchase Receipt Item-accepted_bags_no"
                 ]
             ]
         }
@@ -361,6 +363,8 @@ fixtures = [
                     "Quality Inspection-quality_inspection_template-hidden",
                     "Quality Inspection Reading-status-label",
                     "Quality Inspection Reading-status-in_list_view",
+                    "Purchase Receipt-main-default_print_format",
+                    "Quality Inspection Reading-specification-columns",
                 ]
             ]
         ]
