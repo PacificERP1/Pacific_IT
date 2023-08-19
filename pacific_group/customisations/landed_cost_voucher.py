@@ -4,7 +4,7 @@ def landed_cost_entry(doc, method):
     if doc.doctype=="Purchase Receipt":
         if doc.gate_entry:
             if not frappe.db.exists("Gate Entry",{"inward_no":doc.name}):
-                frappe.db.set_value("Gate Entry",doc.gate_entry,"inward_no",doc.name)     
+                frappe.db.set_value("Gate Entry",doc.gate_entry,{"inward_no":doc.name,"inward_date": doc.posting_date})
     data=[]
     for s_table in doc.services_items:
 
