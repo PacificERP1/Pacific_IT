@@ -45,6 +45,7 @@ def quality_check(doctype, docname, items):
                     for j in range(int(i.bags_qty)):
                         readings.append({
                             "bag_weight" : flt(i.received_qty) / flt(i.bags_qty),
+                            "specification" : "Pass"
                         })        
         quality_inspection = frappe.get_doc(
                 {
