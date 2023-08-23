@@ -273,6 +273,12 @@ fixtures = [
                     "Quotation Item-thick",
                     "Quotation Item-no_s",
                     "Quotation Item-area",
+                    "Sales Order Item-colour_name",
+                    "Sales Order Item-finish",
+                    "Sales Order Item-thick_ness",
+                    "Sales Order Item-size",
+                    "Sales Order Item-no_s",
+                    "Sales Order Item-area",
                 ]
             ]
         }
@@ -369,6 +375,8 @@ fixtures = [
                     "Quality Inspection Reading-status-in_list_view",
                     "Purchase Receipt-main-default_print_format",
                     "Quality Inspection Reading-specification-columns",
+                    "Sales Order Item-item_code-columns",
+                    "Sales Order Item-delivery_date-columns"
                 ]
             ]
         ]
