@@ -25,12 +25,7 @@ function update_items(frm) {
     const bagNumber = batchAndBagNumberMatch[2];
     const itemCode = remainingStringAfterSupplier.replace(`-${batchNumber}-${bagNumber}`, "");
 
-    console.log("Order Number:", orderNumber);
-    console.log("Supplier Name:", supplierName);
-    console.log("Batch Number:", batchNumber);
-    console.log("Bag Number:", bagNumber);
-    console.log("Item Code:", itemCode);
-    var order_doc = {
+    let order_doc = {
         "order_number": orderNumber,
         "supplier_name": supplierName,
         "batch_number": batchNumber,
@@ -44,7 +39,6 @@ function update_items(frm) {
         },
         callback: function (r) {
             if (!r.exc) {
-                console.log(r.message)
                 const qty = r.message
                 const newItem = {
                     item_code: itemCode,
@@ -52,13 +46,11 @@ function update_items(frm) {
                     qty: qty,
                     transfer_qty: qty,
                     batch_no: batchNumber,
-                    expense_account: "Stock Adjustment - PESPL",
-                    cost_center: "Main - PESPL",
                     parentfield: "items",
                     parenttype: "Stock Entry",
                     doctype: "Stock Entry Detail"
                 };
-                if (!frm.doc.items[0].item_code) {
+                if (frm.doc.items.length > 0 && !frm.doc.items[0].item_code) {
                     const childTableObj = frm.doc.items[0]
                     for (const field in newItem) {
                         childTableObj[field] = newItem[field];
