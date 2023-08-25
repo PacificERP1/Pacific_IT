@@ -269,16 +269,6 @@ fixtures = [
                     "Quality Inspection Reading-location",
                     "Purchase Receipt Item-bags_qty",
                     "Purchase Receipt Item-accepted_bags_no",
-                    "Quotation Item-finish",
-                    "Quotation Item-thick",
-                    "Quotation Item-no_s",
-                    "Quotation Item-area",
-                    "Sales Order Item-colour_name",
-                    "Sales Order Item-finish",
-                    "Sales Order Item-thick_ness",
-                    "Sales Order Item-size",
-                    "Sales Order Item-no_s",
-                    "Sales Order Item-area",
                 ]
             ]
         }
