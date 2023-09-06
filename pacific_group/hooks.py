@@ -298,6 +298,16 @@ fixtures = [
                     "Sales Invoice-services_item",
                     "Quotation-services_items",
                     "Quotation-services_item",
+                    "Sales Invoice-final_destination",
+                    "Quotation Item-uom_factor",
+                    "Quotation Item-area",
+                    "Quotation Item-quantity",
+                    "Sales Order Item-uom_factor",
+                    "Sales Order Item-quantity",
+                    "Sales Order Item-area_rate",
+                    "Sales Invoice Item-uom_factor",
+                    "Sales Invoice Item-quantity",
+                    "Sales Invoice Item-area_rate",
                 ]
             ]
         }
@@ -395,7 +405,18 @@ fixtures = [
                     "Purchase Receipt-main-default_print_format",
                     "Quality Inspection Reading-specification-columns",
                     "Sales Order Item-item_code-columns",
-                    "Sales Order Item-delivery_date-columns"
+                    "Sales Order Item-delivery_date-columns",
+                    "Quotation Item-rate-columns",
+                    "Quotation Item-amount-columns",
+                    "Sales Order Item-item_code-columns",
+                    "Sales Order Item-delivery_date-in_list_view",
+                    "Sales Order Item-warehouse-in_list_view",
+                    "Sales Order Item-rate-columns",
+                    "Sales Order Item-amount-columns",
+                    "Sales Invoice Item-item_code-columns",
+                    "Sales Invoice Item-qty-columns",
+                    "Sales Invoice Item-rate-columns",
+                    "Sales Invoice Item-amount-columns",
                 ]
             ]
         ]
