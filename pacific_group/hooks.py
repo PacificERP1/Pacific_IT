@@ -36,7 +36,9 @@ doctype_js = {
 	"Purchase Order" : "public/js/purchase_order.js",
 	"Purchase Receipt" : "public/js/purchase_receipt.js",
 	"Quality Inspection" : "public/js/qc.js",
-    "Stock Entry": "public/js/stock_entry.js"
+    "Stock Entry": "public/js/stock_entry.js",
+    "Sales Order" : "public/js/sales_order.js",
+    "Sales Invoice" : "public/js/sales_invoice.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -270,6 +272,12 @@ fixtures = [
                     "Quality Inspection Reading-location",
                     "Purchase Receipt Item-bags_qty",
                     "Purchase Receipt Item-accepted_bags_no",
+                    "Sales Order-services_item",
+                    "Sales Order-services_items",
+                    "Sales Invoice-services_items",
+                    "Sales Invoice-services_item",
+                    "Quotation-services_items",
+                    "Quotation-services_item",
                 ]
             ]
         }
