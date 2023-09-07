@@ -8,9 +8,9 @@ frappe.ui.form.on('Quotation', {
 			}
 		})
     },
-
-	setup(frm) {
-		frm.set_query("uom_factor", 'items', () => {
+    
+    setup(frm) {
+        frm.set_query("uom_factor", 'items', () => {
             return {
                 filters: {
                     name: ['in', ['Square Foot', 'Square Meter']]
@@ -115,22 +115,25 @@ frappe.ui.form.on('Quotation Item', {
 	}
 })
 
-let area_rate = async (frm, cdt, cdn) => {
-	let item_row = frappe.model.get_doc(cdt, cdn);
-	
-	const record = await frappe.db.get_list('UOM Conversion Detail', {
-		filters: {
-			parent: item_row.item_code,
-			uom: item_row.uom_factor
-		},
-		fields: ["name", "conversion_factor"]
-	});
+let area_rate = (frm, cdt, cdn) => {
+    let item_row = frappe.model.get_doc(cdt, cdn);
 
-	if (record.length !== 0) {
-		frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * record[0].conversion_factor));
-		frappe.model.set_value(cdt, cdn, 'area', (item_row.rate / record[0].conversion_factor));
-	}
-	else {
-		frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
-	}
+    frappe.db.get_list('UOM Conversion Detail', {
+        filters: {
+            parent: item_row.item_code,
+            uom: item_row.uom_factor
+        },
+        fields: ["name", "conversion_factor"]
+    }).then((record) => {
+
+        if (record.length !== 0) {
+            frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * record[0].conversion_factor));
+            frappe.model.set_value(cdt, cdn, 'area', (item_row.rate / record[0].conversion_factor));
+        } 
+
+        else {
+            frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
+        }
+        
+    });
 };
