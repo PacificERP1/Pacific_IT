@@ -8,6 +8,17 @@ frappe.ui.form.on('Quotation', {
 			}
 		})
     },
+    
+    setup(frm) {
+        frm.set_query("uom_factor", 'items', () => {
+            return {
+                filters: {
+                    name: ['in', ['Square Foot', 'Square Meter']]
+                }
+            };
+        });
+	},
+
 	onload:function(frm){
 		if (frm.doc.__islocal) {
             frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
@@ -19,6 +30,7 @@ frappe.ui.form.on('Quotation', {
             })
         }
 	},
+
 	refresh: function(frm) {
         cur_frm.add_custom_button(__('Proforma Invoice'), frm.cscript["Make Proforma Invoice"], __('Create'));
 	},
@@ -89,3 +101,39 @@ frappe.ui.form.on("Services Items", {
         }      
     }
 })
+frappe.ui.form.on('Quotation Item', {
+	qty (frm, cdt, cdn) {
+		area_rate(frm, cdt, cdn);
+	},
+
+	uom_factor (frm, cdt, cdn) {
+		area_rate(frm, cdt, cdn);
+	},
+
+	rate (frm, cdt, cdn) {
+		area_rate(frm, cdt, cdn);
+	}
+})
+
+let area_rate = (frm, cdt, cdn) => {
+    let item_row = frappe.model.get_doc(cdt, cdn);
+
+    frappe.db.get_list('UOM Conversion Detail', {
+        filters: {
+            parent: item_row.item_code,
+            uom: item_row.uom_factor
+        },
+        fields: ["name", "conversion_factor"]
+    }).then((record) => {
+
+        if (record.length !== 0) {
+            frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * record[0].conversion_factor));
+            frappe.model.set_value(cdt, cdn, 'area', (item_row.rate / record[0].conversion_factor));
+        } 
+
+        else {
+            frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
+        }
+        
+    });
+};
