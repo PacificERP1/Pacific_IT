@@ -300,7 +300,6 @@ fixtures = [
                     "Quotation-services_item",
                     "Sales Invoice-final_destination",
                     "Quotation Item-uom_factor",
-                    "Quotation Item-area",
                     "Quotation Item-quantity",
                     "Sales Order Item-uom_factor",
                     "Sales Order Item-quantity",
@@ -308,6 +307,7 @@ fixtures = [
                     "Sales Invoice Item-uom_factor",
                     "Sales Invoice Item-quantity",
                     "Sales Invoice Item-area_rate",
+                    "Quotation Item-area_rate"
                 ]
             ]
         }
