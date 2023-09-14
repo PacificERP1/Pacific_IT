@@ -8,7 +8,11 @@ from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_r
 from frappe.model.mapper import get_mapped_doc
 
 class GateEntry(Document):
-	pass
+	def validate (self):
+		for item_data in self.items:
+			idx=item_data.get("idx")
+			if item_data.get("po_qty")< item_data.get("item_qty"):
+				frappe.throw(f"Item qty can't be more then PO qty")
 	
 
 
