@@ -12,7 +12,7 @@ app_license = "MIT"
 
 # include js, css files in header of desk.html
 app_include_css = "/assets/pacific_group/css/print.css"
-# app_include_js = "/assets/pacific_group/js/pacific_group.js"
+app_include_js = "/assets/pacific_group/js/common.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/pacific_group/css/pacific_group.css"
@@ -307,7 +307,17 @@ fixtures = [
                     "Sales Invoice Item-uom_factor",
                     "Sales Invoice Item-quantity",
                     "Sales Invoice Item-area_rate",
-                    "Quotation Item-area_rate"
+                    "Quotation Item-area_rate",
+                    # "Packing Slip-column_break_4zwdi",
+                    # "Packing Slip-crate_item_weight",
+                    "Delivery Note Item-quantity",
+                    "Packing Slip Item-quantity",
+                    "Quotation Item-rate_in_usd",
+                    "Sales Order Item-rate_in_usd",
+                    "Sales Invoice Item-rate_in_usd",
+                    "Delivery Note Item-uom_factor",
+                    "Delivery Note Item-area_rate",
+                    "Delivery Note Item-rate_in_usd",
                 ]
             ]
         }
@@ -417,6 +427,16 @@ fixtures = [
                     "Sales Invoice Item-qty-columns",
                     "Sales Invoice Item-rate-columns",
                     "Sales Invoice Item-amount-columns",
+                    "Delivery Note Item-qty-columns",
+                    "Delivery Note Item-uom-columns",
+                    "Packing Slip Item-item_name-in_list_view",
+                    "Packing Slip Item-qty-columns",
+                    "Delivery Note Item-uom-in_list_view",
+                    "Delivery Note Item-item_code-columns",
+                    "Delivery Note Item-rate-columns",
+                    "Delivery Note Item-base_amount-in_list_view",
+                    "Delivery Note Item-base_amount-columns",
+                    "Delivery Note Item-amount-columns",
                 ]
             ]
         ]
