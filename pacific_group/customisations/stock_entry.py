@@ -75,6 +75,5 @@ def make_packing_slip(source_name, target_doc=None):
 				'description' : item.get('description'),
 				"dn_detail":item.get('dn_detail'),
 			})
-	print(doclist.as_dict())
-
+			
 	return doclist
