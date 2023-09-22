@@ -1,0 +1,49 @@
+frappe.ui.form.on("Packing Slip", {
+    refresh : frm => {
+        frm.fields_dict.items.grid.add_custom_button(__('Add Item In Crate'), () =>{
+			let set_rows = []
+			frm.fields_dict.items.$wrapper.find('.grid-row-check').each((idx,row) => {
+				if(row.checked && idx !== 0){
+					set_rows.push(frm.doc.items[idx-1])
+				}
+			})
+			if(set_rows && set_rows.length > 0){
+				let d = new frappe.ui.Dialog({
+					title: 'Enter details',
+					fields: [
+								{
+									fieldname: "crate",
+									label: "Crate/Box/Container",
+									fieldtype: "Data",
+									options: "Packing Slip",
+									reqd: 1
+						
+								},
+                                {
+									fieldname: "crate_dimension",
+									label: "Crate Dimension (MM)",
+									fieldtype: "Data",
+									options: "Packing Slip",
+									reqd: 1
+						
+								}
+						    ],
+					primary_action_label: 'Submit',
+					primary_action(values) {
+						let crate = d.get_values().crate;
+						let crate_dimension = d.get_values().crate_dimension;
+						set_rows.map(row =>{
+							frappe.model.set_value(row.doctype, row.name, 'crate', crate)
+							frappe.model.set_value(row.doctype, row.name, 'crate_dimension', crate_dimension)
+						})
+						d.hide()
+					}
+				});
+				d.show()
+	
+			}else {
+				frappe.throw("Please select atleast one row")
+			}
+		}).addClass('btn-secondary').removeClass('btn-default').css('background-color', '#0089ff').css('color', 'White');
+    },
+})

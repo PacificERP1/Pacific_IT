@@ -38,7 +38,8 @@ doctype_js = {
 	"Quality Inspection" : "public/js/qc.js",
     "Stock Entry": "public/js/stock_entry.js",
     "Sales Order" : "public/js/sales_order.js",
-    "Sales Invoice" : "public/js/sales_invoice.js"
+    "Sales Invoice" : "public/js/sales_invoice.js",
+    "Packing Slip" : "public/js/paking_slip.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -164,7 +165,8 @@ doc_events = {
 #
 override_whitelisted_methods = {
 	# "frappe.desk.doctype.event.event.get_events": "pacific_group.event.get_events"
-    "erpnext.controllers.stock_controller.make_quality_inspections": "pacific_group.customisations.quality_inspection.quality_check"
+    "erpnext.controllers.stock_controller.make_quality_inspections": "pacific_group.customisations.quality_inspection.quality_check",
+    "erpnext.stock.doctype.delivery_note.delivery_note.make_packing_slip": "pacific_group.customisations.stock_entry.make_packing_slip"
 }
 #
 # each overriding function accepts a `data` argument;
@@ -308,8 +310,6 @@ fixtures = [
                     "Sales Invoice Item-quantity",
                     "Sales Invoice Item-area_rate",
                     "Quotation Item-area_rate",
-                    # "Packing Slip-column_break_4zwdi",
-                    # "Packing Slip-crate_item_weight",
                     "Delivery Note Item-quantity",
                     "Packing Slip Item-quantity",
                     "Quotation Item-rate_in_usd",
