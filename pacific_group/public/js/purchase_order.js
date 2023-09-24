@@ -148,8 +148,8 @@ erpnext.taxes_and_totals.prototype.calculate_totals = function(){
     var me = this;
     var tax_count = this.frm.doc["taxes"] ? this.frm.doc["taxes"].length : 0;
     var sum=0.0
-    if (this.frm.doc.services_items && this.frm.doc.doctype === 'Purchase Order'){	
-        this.frm.doc.services_items.map(item=>{
+    if (me.frm.doc.services_items && this.frm.doc.doctype === 'Purchase Order'){	
+        me.frm.doc.services_items.map(item=>{
             if (item.service_charges){
                 sum += flt(item.service_charges)
             }
@@ -157,7 +157,8 @@ erpnext.taxes_and_totals.prototype.calculate_totals = function(){
     }
     this.frm.doc.grand_total = (flt(tax_count
         ? this.frm.doc["taxes"][tax_count - 1].total + flt(this.frm.doc.rounding_adjustment)
-        : this.frm.doc.net_total)) + sum
+        : this.frm.doc.net_total) + sum)
+        
     if(in_list(["Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "POS Invoice"], this.frm.doc.doctype)) {
         this.frm.doc.base_grand_total = (this.frm.doc.total_taxes_and_charges) ?
             flt(this.frm.doc.grand_total * this.frm.doc.conversion_rate) : this.frm.doc.base_net_total;
