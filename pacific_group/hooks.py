@@ -318,6 +318,8 @@ fixtures = [
                     "Delivery Note Item-uom_factor",
                     "Delivery Note Item-area_rate",
                     "Delivery Note Item-rate_in_usd",
+                    "Packing Slip Item-crate",
+                    "Packing Slip Item-crate_dimension"
                 ]
             ]
         }
