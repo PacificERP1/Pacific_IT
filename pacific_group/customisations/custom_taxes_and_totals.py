@@ -1,4 +1,4 @@
-from frappe.utils import flt
+from frappe.utils import flt    
 
 def calculate_totals(self):
     if self.doc.get("taxes"):
@@ -6,14 +6,14 @@ def calculate_totals(self):
     else:
         self.doc.grand_total = flt(self.doc.net_total)
 
-    service_total = 0
+    service_total = 0    
     if self.doc.get("services_items"):  # add this condition functionality for add service charges in doctype purchase etc
         for item in self.doc.get('services_items'):
             if item.get('service_charges'):
                 service_total += flt(item.get('service_charges'))
         self.doc.grand_total += service_total
 
-    if self.doc.get("taxes"):
+    if self.doc.get("taxes"):   
         self.doc.total_taxes_and_charges = flt(
             self.doc.grand_total - self.doc.net_total - flt(self.doc.rounding_adjustment),
             self.doc.precision("total_taxes_and_charges"),
@@ -21,11 +21,9 @@ def calculate_totals(self):
     else:
         self.doc.total_taxes_and_charges = 0.0
     
-    
     if service_total:
         self.doc.total_taxes_and_charges += service_total # add this line for taxes column value
     
-
     self._set_in_company_currency(self.doc, ["total_taxes_and_charges", "rounding_adjustment"])
 
     if self.doc.doctype in [
