@@ -21,8 +21,8 @@ def calculate_totals(self):
     else:
         self.doc.total_taxes_and_charges = 0.0
     
-    if service_total:
-        self.doc.total_taxes_and_charges += service_total # add this line for taxes column value
+    # if service_total:
+    #     self.doc.total_taxes_and_charges += service_total # add this line for taxes column value
     
     self._set_in_company_currency(self.doc, ["total_taxes_and_charges", "rounding_adjustment"])
 
