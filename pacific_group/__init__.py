@@ -2,10 +2,10 @@
 __version__ = '0.0.1'
 
 # class function overide
-from erpnext.controllers.taxes_and_totals import calculate_taxes_and_totals
+# from erpnext.controllers.taxes_and_totals import calculate_taxes_and_totals
 
 # Custom app files import
-from pacific_group.customisations.custom_taxes_and_totals import calculate_totals
+# from pacific_group.customisations.custom_taxes_and_totals import calculate_totals
 
 # Functions Overriding
-calculate_taxes_and_totals.calculate_totals =  calculate_totals
+# calculate_taxes_and_totals.calculate_totals =  calculate_totals
