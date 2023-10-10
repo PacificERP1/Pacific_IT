@@ -319,7 +319,16 @@ fixtures = [
                     "Delivery Note Item-area_rate",
                     "Delivery Note Item-rate_in_usd",
                     "Packing Slip Item-crate",
-                    "Packing Slip Item-crate_dimension"
+                    "Packing Slip Item-crate_dimension",
+                    "Customer-custom_iec_code",
+                    "Sales Invoice-custom_iec_code",
+                    "Sales Invoice-custom_container_no",
+                    "Sales Invoice-custom_column_break_3jgtt",
+                    "Sales Invoice-custom_liner_otl_no",
+                    "Sales Invoice-custom_f_seal_no",
+                    "Sales Invoice-custom_column_break_lhfgy",
+                    "Sales Invoice-custom_bl_no",
+                    "Sales Invoice-custom_sb_no",
                 ]
             ]
         }
@@ -439,6 +448,10 @@ fixtures = [
                     "Delivery Note Item-base_amount-in_list_view",
                     "Delivery Note Item-base_amount-columns",
                     "Delivery Note Item-amount-columns",
+                    "Sales Invoice-transporter_info-hidden",
+                    "Sales Invoice-transporter_info-collapsible_depends_on",
+                    "Sales Invoice-vehicle_no-hidden",
+                    "Sales Invoice-main-field_order"
                 ]
             ]
         ]
