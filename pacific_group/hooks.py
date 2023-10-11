@@ -329,7 +329,10 @@ fixtures = [
                     "Sales Invoice-custom_column_break_lhfgy",
                     "Sales Invoice-custom_bl_no",
                     "Sales Invoice-custom_sb_no",
-                    "Packing Slip-no_of_slabes"
+                    "Packing Slip-no_of_slabes",
+                    "Quotation-color",
+                    "Sales Order-color",
+                    "Sales Invoice-color"
                 ]
             ]
         }
