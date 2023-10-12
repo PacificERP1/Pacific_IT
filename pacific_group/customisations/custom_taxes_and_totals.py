@@ -1,4 +1,8 @@
-from frappe.utils import flt    
+from frappe.utils import flt   
+import erpnext
+from erpnext.accounts.general_ledger import (
+	merge_similar_entries,
+)
 
 def calculate_totals(self):
     if self.doc.get("taxes"):
@@ -63,3 +67,58 @@ def calculate_totals(self):
 
     self.set_rounded_total()
     
+
+def get_gl_entries(self, warehouse_account=None):
+		self.auto_accounting_for_stock = erpnext.is_perpetual_inventory_enabled(self.company)
+		if self.auto_accounting_for_stock:
+			self.stock_received_but_not_billed = self.get_company_default("stock_received_but_not_billed")
+			self.expenses_included_in_valuation = self.get_company_default("expenses_included_in_valuation")
+		else:
+			self.stock_received_but_not_billed = None
+			self.expenses_included_in_valuation = None
+
+		self.negative_expense_to_be_booked = 0.0
+		gl_entries = []
+
+		self.make_supplier_gl_entry(gl_entries)
+		self.make_item_gl_entries(gl_entries)
+		self.make_precision_loss_gl_entry(gl_entries)
+		make_services_charges_gl_entry(self, gl_entries)
+
+		if self.check_asset_cwip_enabled():
+			self.get_asset_gl_entry(gl_entries)
+
+		self.make_tax_gl_entries(gl_entries)
+		self.make_internal_transfer_gl_entries(gl_entries)
+
+		gl_entries = make_regional_gl_entries(gl_entries, self)
+
+		gl_entries = merge_similar_entries(gl_entries)
+
+		self.make_payment_gl_entries(gl_entries)
+		self.make_write_off_gl_entry(gl_entries)
+		self.make_gle_for_rounding_adjustment(gl_entries)
+		return gl_entries
+
+
+
+def make_services_charges_gl_entry(self, gl_entries):
+
+		for service in self.get("services_items"):
+			if service.get('service_charges'):
+				gl_entries.append(
+					self.get_gl_dict({
+						"account" : service.get('account_head'),
+						"against": self.supplier,
+						"cost_center" : self.cost_center or "Main - PESPL",
+						"project": self.project,
+						"remarks": self.get("remarks"),
+						"debit ": flt(service.get('service_charges')),
+						"credit": - flt(service.get('service_charges'))
+						# "is_opening": item_row.get("is_opening") or self.get("is_opening") or "No",
+					})
+				)
+                        
+@erpnext.allow_regional
+def make_regional_gl_entries(gl_entries, doc):
+	return gl_entries
