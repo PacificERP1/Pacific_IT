@@ -126,9 +126,6 @@ doc_events = {
     "Purchase Receipt" : {
         "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
     },
-    "Purchase Invoice" : {
-        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
-    },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
     }
