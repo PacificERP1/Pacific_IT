@@ -326,7 +326,23 @@ fixtures = [
                     "Sales Invoice-custom_column_break_lhfgy",
                     "Sales Invoice-custom_bl_no",
                     "Sales Invoice-custom_sb_no",
-                    "Packing Slip-no_of_slabes"
+                    "Packing Slip-no_of_slabes",
+                    "Sales Invoice-custom_licence_details",
+                    "Sales Invoice-custom_epcg_no",
+                    "Sales Invoice-custom_column_break_af7dm",
+                    "Sales Invoice-custom_dated",
+                    "Sales Invoice-custom_section_break_znnfb",
+                    "Sales Invoice-custom_advance_authorisation_number",
+                    "Sales Invoice-custom_column_break_tuozl",
+                    "Sales Invoice-custom_dt",
+                    "Customer-custom_buyer_if_not_consignee",
+                    "Customer-custom_section_break_eaq9b",
+                    "Customer-custom_buyer_if_not_consignees",
+                    "Customer-custom_address_name",
+                    "Customer-custom_address_details",
+                    "Customer-custom_column_break_xz3ny",
+                    "Customer-custom_country",
+                    "Customer-custom_tel_ph_no",
                 ]
             ]
         }
@@ -449,7 +465,8 @@ fixtures = [
                     "Sales Invoice-transporter_info-hidden",
                     "Sales Invoice-transporter_info-collapsible_depends_on",
                     "Sales Invoice-vehicle_no-hidden",
-                    "Sales Invoice-main-field_order"
+                    "Sales Invoice-main-field_order",
+                    "Customer-main-field_order"
                 ]
             ]
         ]
