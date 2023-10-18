@@ -343,6 +343,7 @@ fixtures = [
                     "Customer-custom_column_break_xz3ny",
                     "Customer-custom_country",
                     "Customer-custom_tel_ph_no",
+                    "Item-custom_item_color"
                 ]
             ]
         }
