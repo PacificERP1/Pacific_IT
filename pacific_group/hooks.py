@@ -343,7 +343,8 @@ fixtures = [
                     "Customer-custom_column_break_xz3ny",
                     "Customer-custom_country",
                     "Customer-custom_tel_ph_no",
-                    "Item-custom_item_color"
+                    "Item-custom_item_color",
+                    "Company-custom_iec_no"
                 ]
             ]
         }
@@ -467,7 +468,8 @@ fixtures = [
                     "Sales Invoice-transporter_info-collapsible_depends_on",
                     "Sales Invoice-vehicle_no-hidden",
                     "Sales Invoice-main-field_order",
-                    "Customer-main-field_order"
+                    "Customer-main-field_order",
+                    "Sales Invoice-naming_series-options"
                 ]
             ]
         ]
