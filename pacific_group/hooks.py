@@ -345,7 +345,8 @@ fixtures = [
                     "Customer-custom_tel_ph_no",
                     "Item-custom_item_color",
                     "Company-custom_iec_no",
-                    "Sales Invoice-vessel_no"
+                    "Sales Invoice-vessel_no",
+                    "Customer-custom_remarks"
                 ]
             ]
         }
