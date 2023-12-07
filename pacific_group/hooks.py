@@ -128,6 +128,9 @@ doc_events = {
     },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
+    },
+    "Customer" : {
+        "on_submit" : "pacific_group.customisations.customer.validate"
     }
 }
 
@@ -346,7 +349,8 @@ fixtures = [
                     "Item-custom_item_color",
                     "Company-custom_iec_no",
                     "Sales Invoice-vessel_no",
-                    "Customer-custom_remarks"
+                    "Customer-custom_remarks",
+                    "Customer-custom_customer_id"
                 ]
             ]
         }
