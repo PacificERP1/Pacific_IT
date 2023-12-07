@@ -475,7 +475,12 @@ fixtures = [
                     "Sales Invoice-vehicle_no-hidden",
                     "Sales Invoice-main-field_order",
                     "Customer-main-field_order",
-                    "Sales Invoice-naming_series-options"
+                    "Sales Invoice-naming_series-options",
+                    "Customer-customer_name-in_global_search",
+                    "Customer-customer_name-no_copy",
+                    "Customer-naming_series-reqd",
+                    "Customer-main-naming_rule",
+                    "Customer-main-autoname",
                 ]
             ]
         ]
