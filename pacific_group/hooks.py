@@ -128,9 +128,6 @@ doc_events = {
     },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
-    },
-    "Customer" : {
-        "on_submit" : "pacific_group.customisations.customer.validate"
     }
 }
 
