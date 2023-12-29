@@ -99,7 +99,7 @@ frappe.ui.form.on("Services Items", {
             if (frm.doc.services_items[item].service_item===row.service_item){
                 cur_frm.get_field("services_items").grid.grid_rows[row.idx-1].remove()
                 refresh_field("services_items")
-                frappe.throw("You can't enter dupicate service item")
+                // frappe.throw("You can't enter dupicate service item")
             }
         }      
     }
