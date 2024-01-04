@@ -370,7 +370,9 @@ fixtures = [
                     "Job Card-custom_number_of_slabs",
                     "Job Card-custom_color",
                     "Job Card-custom_slab_numbers_to",
-                    "Job Card-custom_number_of_cycles"
+                    "Job Card-custom_number_of_cycles",
+                    "Job Card-job_card_item",
+                    "Job Card-job_card_items"
                 ]
             ]
         }
