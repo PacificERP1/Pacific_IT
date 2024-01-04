@@ -128,6 +128,9 @@ doc_events = {
     },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
+    },
+    "Work Order":{
+        "validate":"pacific_group.customisations.custom_work_order.autoname"
     }
 }
 
@@ -347,7 +350,27 @@ fixtures = [
                     "Company-custom_iec_no",
                     "Sales Invoice-vessel_no",
                     "Customer-custom_remarks",
-                    "Customer-custom_customer_id"
+                    "Customer-custom_customer_id",
+                    "Work Order-custom_moulding_number",
+                    "Work Order-custom_semi_finished_good",
+                    "Work Order-custom_batch_number",
+                    "Work Order-custom_slab_numbers_from",
+                    "Work Order-custom_thickness",
+                    "Work Order-custom_moulding_date",
+                    "Work Order-custom_number_of_slabs",
+                    "Work Order-custom_color",
+                    "Work Order-custom_slab_nos_to",
+                    "Work Order-custom_no_of_cycles",
+                    "Job Card-custom_moulding_number",
+                    "Job Card-custom_semi_finished_goods",
+                    "Job Card-custom_batch_number",
+                    "Job Card-custom_slab_numbers_from",
+                    "Job Card-custom_thickness",
+                    "Job Card-custom_moulding_date",
+                    "Job Card-custom_number_of_slabs",
+                    "Job Card-custom_color",
+                    "Job Card-custom_slab_numbers_to",
+                    "Job Card-custom_number_of_cycles"
                 ]
             ]
         }
