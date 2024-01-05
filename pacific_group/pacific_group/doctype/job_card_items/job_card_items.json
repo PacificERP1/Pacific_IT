@@ -50,7 +50,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Defects",
-   "options": "A\nB\nC"
+   "options": "\nBOW\nThickness Variation\nPorocity\nPaper deep"
   },
   {
    "fieldname": "remarks",
@@ -62,7 +62,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-01-04 18:34:08.392015",
+ "modified": "2024-01-05 12:21:39.959786",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Job Card Items",
