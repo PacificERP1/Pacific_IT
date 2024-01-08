@@ -225,6 +225,12 @@ fixtures = [
                 "in",
                 [
                     "Company-cin_no",
+                    "Job Card Item-custom_slab_no"
+                    "Job Card Item-custom_batch_no",
+                    "Job Card Item-custom_color_code_name",
+                    "Job Card Item-custom_thickness",
+                    "Job Card Item-custom_defects",
+                    "Job Card Item-custom_remark",
                     "Sales Invoice-place_of_receipt_of_pre_carrie",
                     "Sales Invoice-port_of_discharge",
                     "Purchase Invoice-services_item",
