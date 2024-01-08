@@ -39,7 +39,7 @@ doctype_js = {
     "Stock Entry": "public/js/stock_entry.js",
     "Sales Order" : "public/js/sales_order.js",
     "Sales Invoice" : "public/js/sales_invoice.js",
-    "Packing Slip" : "public/js/paking_slip.js"
+    "Packing Slip" : "public/js/paking_slip.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -131,7 +131,8 @@ doc_events = {
     },
     "Work Order":{
         "validate":"pacific_group.customisations.custom_work_order.autoname"
-    }
+    },
+    
 }
 
 # Scheduled Tasks
