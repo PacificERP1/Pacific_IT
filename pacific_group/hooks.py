@@ -219,6 +219,7 @@ override_whitelisted_methods = {
 # ]
 
 fixtures = [
+    "Client Script",
     {
         "dt": "Custom Field",
         "filters": {

@@ -11,6 +11,7 @@
   "states": [
    {
     "allow_edit": "Purchase Head",
+    "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
     "message": "",
@@ -24,6 +25,7 @@
    },
    {
     "allow_edit": "Admin",
+    "avoid_status_override": 0,
     "doc_status": "1",
     "is_optional_state": 0,
     "message": "",
@@ -37,6 +39,7 @@
    },
    {
     "allow_edit": "Admin",
+    "avoid_status_override": 0,
     "doc_status": "1",
     "is_optional_state": 0,
     "message": null,

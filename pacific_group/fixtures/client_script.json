@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Card",
+  "enabled": 1,
+  "modified": "2024-01-15 18:35:21.252503",
+  "module": "Pacific Group",
+  "name": "testing",
+  "script": "frappe.ui.form.on('Job Card', {\n\trefresh(frm) {\n\t\tcur_frm.fields_dict[\"items\"].grid.get_field(\"custom_slab_no\").get_query = function(doc){\n       return {\n               filters:{\n                       \"status\": \"Inactive\"\n               }\n       }\n}\n\t}\n})\n\n",
+  "view": "Form"
+ }
+]
