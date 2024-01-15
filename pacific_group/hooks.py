@@ -40,6 +40,7 @@ doctype_js = {
     "Sales Order" : "public/js/sales_order.js",
     "Sales Invoice" : "public/js/sales_invoice.js",
     "Packing Slip" : "public/js/paking_slip.js",
+    # "Job Card" : "public/js/job_card.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -224,6 +225,14 @@ fixtures = [
             "name": [
                 "in",
                 [
+                    "Work Order-custom_creation_of_job_card__polishing",
+                    "Work Order-custom_quantity_in_sqm",
+                    "Work Order-custom_width",
+                    "Work Order-custom_length",
+                    "Work Order-custom_finished_good",
+                    "Work Order-custom_polishing_date",
+                    "Work Order-custom_polishing_number",
+                    "Job Card-custom_creation_of_job_card__polishing",
                     "Company-cin_no",
                     "Job Card Item-custom_slab_no"
                     "Job Card Item-custom_batch_no",
