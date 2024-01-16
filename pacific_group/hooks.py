@@ -475,6 +475,7 @@ fixtures = [
                 "name",
                 "in",
                 [
+                    "Serial No-batch_no-read_only",
                     "Purchase Taxes and Charges-rate-in_list_view",
                     "Purchase Order Item-amount-label",
                     "Quality Inspection Reading-item_status",
