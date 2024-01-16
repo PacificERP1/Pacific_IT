@@ -226,6 +226,7 @@ fixtures = [
             "name": [
                 "in",
                 [
+                    "Job Card-custom_item_details",
                     "Work Order-custom_creation_of_job_card__polishing",
                     "Work Order-custom_quantity_in_sqm",
                     "Work Order-custom_width",
