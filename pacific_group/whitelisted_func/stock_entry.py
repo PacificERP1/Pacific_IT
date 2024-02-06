@@ -86,77 +86,36 @@ def make_stock_entry(work_order_id, purpose, qty=None):
     return stock_entry.as_dict()
 
 def append_items_to_stock_entry(stock_entry, custom_item_details):
-    items = stock_entry.get("items")
-    for item_detail in custom_item_details.get("custom_item_details", []):
-        item = frappe.new_doc("Stock Entry Detail")
-        item.item_code = item_detail.get("item_code")
-        item.slab_no = item_detail.get("slab_no")
-        item.batch_no = item_detail.get("batch_no")
-        print("top", type(item_detail.get("batch_no")))
-        item.qty = item_detail.get("qty")
-        item.color_code_name = item_detail.get("color_code_name")
-        item.thickness = item_detail.get("thickness")
-        item.defects = item_detail.get("defects")
-        item.remarks = item_detail.get("remarks")
-        item.parent = stock_entry.get("name")
+    items = stock_entry.get("items", [])
 
-        if stock_entry.purpose == "Manufacture":
-            item.t_warehouse = stock_entry.to_warehouse
-        else:
-            item.t_warehouse = stock_entry.to_warehouse
-        batches = item_detail.get("batch_no")
-        length = len(custom_item_details.get("custom_item_details", []))
-        print(length, "length")
+    for custom_item_detail in custom_item_details.get("custom_item_details", []):
+        item_batch = frappe.new_doc("Stock Entry Detail")
+        set_common_item_properties(item_batch, stock_entry, custom_item_detail)
+        items.append(item_batch)
 
-        if length == 1:
-            item_batch = frappe.new_doc("Stock Entry Detail")
-            item_batch.item_code = item_detail.get("item_code")
-            item_batch.serial_no = item_detail.get("slab_no")
-            item_batch.batch_no = item_detail.get("batch_no")
-            item_batch.qty = item_detail.get("qty")
-            item_batch.custom_color_code__name = item_detail.get("color_code_name")
-            item_batch.custom_tickness = item_detail.get("thickness")
-            item_batch.custom_defects = item_detail.get("defects")
-            item_batch.custom_remarks = item_detail.get("remarks")
-            item_batch.basic_rate = item_detail.get("valuation_rate")
-            item_batch.allow_zero_valuation_rate = 1
-            item_batch.is_finished_item = item_detail.get("is_finished_item", 0)
+    stock_entry.set("items", items)
 
-            if stock_entry.purpose == "Manufacture":
-                item_batch.t_warehouse = stock_entry.to_warehouse
-            else:
-                item_batch.t_warehouse = stock_entry.to_warehouse
+def set_common_item_properties(item, stock_entry, item_detail):
+    item.item_code = item_detail.get("item_code")
+    item.serial_no = item_detail.get("slab_no")
+    item.batch_no = item_detail.get("batch_no")
+    item.qty = item_detail.get("qty")
+    item.custom_color_code__name = item_detail.get("color_code_name")
+    item.custom_tickness = item_detail.get("thickness")
+    item.custom_defects = item_detail.get("defects")
+    item.custom_remarks = item_detail.get("remarks")
+    item.basic_rate = item_detail.get("valuation_rate")
+    item.allow_zero_valuation_rate = 1
+    item.is_finished_item = item_detail.get("is_finished_item", 0)
 
-            items.append(item_batch)
-
-            stock_entry.set("items", items)
-
-        else:
-            item_batch = frappe.new_doc("Stock Entry Detail")
-            item_batch.item_code = item_detail.get("item_code")
-            item_batch.serial_no = item_detail.get("slab_no")
-            item_batch.batch_no = item_detail.get("batch_no")
-            item_batch.qty = item_detail.get("qty")
-            item_batch.custom_color_code__name = item_detail.get("color_code_name")
-            item_batch.custom_tickness = item_detail.get("thickness")
-            item_batch.custom_defects = item_detail.get("defects")
-            item_batch.custom_remarks = item_detail.get("remarks")
-            item_batch.basic_rate = item_detail.get("valuation_rate")
-            item_batch.allow_zero_valuation_rate = 1
-            item_batch.is_finished_item = item_detail.get("is_finished_item", 0)
-
-            if stock_entry.purpose == "Manufacture":
-                item_batch.t_warehouse = stock_entry.to_warehouse
-            else:
-                item_batch.t_warehouse = stock_entry.to_warehouse
-
-            items.append(item_batch)
-
-            stock_entry.set("items", items)
-
+    if stock_entry.purpose == "Manufacture":
+        item.t_warehouse = stock_entry.to_warehouse
+    else:
+        item.t_warehouse = stock_entry.to_warehouse
 
 def get_items_work_order(stock_entry, work_order_id):
     work_order = frappe.get_doc("Work Order", work_order_id)
+
     custom_item_details = frappe.get_all('Stock Entry Serial No',
                                          filters={'parent': work_order_id},
                                          fields=['slab_no', 'batch_no', 'item_code', 'qty', 'color_code_name', 'thickness', 'defects', 'remarks']
@@ -168,7 +127,6 @@ def get_items_work_order(stock_entry, work_order_id):
                                   )
 
     return {'custom_item_details': custom_item_details, 'item_details': item_details}
-
 
 
 
@@ -195,8 +153,6 @@ from  erpnext.stock.doctype.stock_entry.stock_entry import get_default_cost_cent
 
 def add_to_stock_entry_detail(self, item_dict, bom_no=None):
     for d, item_row in item_dict.items():
-        print("Key:", d)
-        print("Item Row:", item_row)
         
         if isinstance(item_row, dict):
             quantity = item_row.get('qty', 0)
