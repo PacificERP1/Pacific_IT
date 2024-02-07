@@ -1,6 +1,22 @@
 [
  {
   "default_value": null,
+  "doc_type": "Serial No",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "batch_no",
+  "is_system_generated": 0,
+  "modified": "2024-01-15 16:19:08.184845",
+  "module": "Pacific Group",
+  "name": "Serial No-batch_no-read_only",
+  "property": "read_only",
+  "property_type": "Check",
+  "row_name": null,
+  "value": "0"
+ },
+ {
+  "default_value": null,
   "doc_type": "Sales Invoice",
   "docstatus": 0,
   "doctype": "Property Setter",

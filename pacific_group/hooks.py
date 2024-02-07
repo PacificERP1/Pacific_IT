@@ -40,6 +40,7 @@ doctype_js = {
     "Sales Order" : "public/js/sales_order.js",
     "Sales Invoice" : "public/js/sales_invoice.js",
     "Packing Slip" : "public/js/paking_slip.js",
+    "Work Order" : "public/js/work_order.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -132,6 +133,10 @@ doc_events = {
     "Work Order":{
         "validate":"pacific_group.customisations.custom_work_order.autoname"
     },
+    "Stock Entry":{
+        "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
+        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation"
+    }
     
 }
 
@@ -167,7 +172,8 @@ doc_events = {
 override_whitelisted_methods = {
 	# "frappe.desk.doctype.event.event.get_events": "pacific_group.event.get_events"
     "erpnext.controllers.stock_controller.make_quality_inspections": "pacific_group.customisations.quality_inspection.quality_check",
-    "erpnext.stock.doctype.delivery_note.delivery_note.make_packing_slip": "pacific_group.customisations.stock_entry.make_packing_slip"
+    "erpnext.stock.doctype.delivery_note.delivery_note.make_packing_slip": "pacific_group.customisations.stock_entry.make_packing_slip",
+    "erpnext.manufacturing.doctype.work_order.work_order.make_stock_entry" : "pacific_group.whitelisted_func.stock_entry.make_stock_entry"
 }
 #
 # each overriding function accepts a `data` argument;
@@ -218,12 +224,26 @@ override_whitelisted_methods = {
 # ]
 
 fixtures = [
+    "Client Script",
     {
         "dt": "Custom Field",
         "filters": {
             "name": [
                 "in",
                 [
+                    "Work Order-custom_no_of_cycles",
+                    "Work Order-custom_batch_number",
+                    "Work Order-custom_number_of_slabs",
+                    "Work Order-custom_finished_goods",
+                    "Work Order-custom_semi_finished_good",
+                    "Work Order-custom_moulding_date",
+                    "Work Order-custom_moulding_number",
+                    
+                    "Job Card-custom_item_details",
+                    "Work Order-custom_creation_of_job_card__polishing",
+                    "Work Order-custom_quantity_in_sqm",
+                    "Work Order-custom_finished_good",
+                    "Job Card-custom_creation_of_job_card__polishing",
                     "Company-cin_no",
                     "Job Card Item-custom_slab_no"
                     "Job Card Item-custom_batch_no",
@@ -361,12 +381,8 @@ fixtures = [
                     "Work Order-custom_moulding_number",
                     "Work Order-custom_semi_finished_good",
                     "Work Order-custom_batch_number",
-                    "Work Order-custom_slab_numbers_from",
-                    "Work Order-custom_thickness",
                     "Work Order-custom_moulding_date",
                     "Work Order-custom_number_of_slabs",
-                    "Work Order-custom_color",
-                    "Work Order-custom_slab_nos_to",
                     "Work Order-custom_no_of_cycles",
                     "Job Card-custom_moulding_number",
                     "Job Card-custom_semi_finished_goods",
@@ -465,6 +481,7 @@ fixtures = [
                 "name",
                 "in",
                 [
+                    "Serial No-batch_no-read_only",
                     "Purchase Taxes and Charges-rate-in_list_view",
                     "Purchase Order Item-amount-label",
                     "Quality Inspection Reading-item_status",

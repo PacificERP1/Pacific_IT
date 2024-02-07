@@ -1,4 +1,9 @@
+
+
+
 frappe.ui.form.on('Stock Entry', {
+    
+/// new cod apne
     scan_barcode(frm) {
         if (frm.doc.scan_barcode !== "") {
             update_items(frm);
@@ -84,3 +89,8 @@ function update_items(frm) {
     frm.set_value("scan_barcode", "");
     refresh_field("scan_barcode");
 }
+
+
+
+
+
