@@ -231,7 +231,6 @@ fixtures = [
             "name": [
                 "in",
                 [
-                    "Work Order-custom_no_of_cycles",
                     "custom_get_slab_no",
                     "custom_remarks",
                     "custom_defects",
@@ -242,34 +241,20 @@ fixtures = [
                     "custom_section_break_aex5j",
                     "custom_column_break_tbzza",
                     "custom_stock_entry_serial_no",
-                    "custom_no_of_cycles",
-                    "custom_batch_number",
-                    "custom_number_of_slabs",
                     "custom_finished_goods",
                     "custom_semi_finished_good",
                     "custom_moulding_date",
-                    "custom_moulding_number",
                     "custom_item_details",
-                    
-                    "Work Order-custom_batch_number",
-                    "Work Order-custom_number_of_slabs",
                     "Work Order-custom_finished_goods",
                     "Work Order-custom_semi_finished_good",
                     "Work Order-custom_moulding_date",
                     "Work Order-custom_moulding_number",
                     
-                    "Job Card-custom_item_details",
+                    
                     "Work Order-custom_creation_of_job_card__polishing",
                     "Work Order-custom_quantity_in_sqm",
                     "Work Order-custom_finished_good",
-                    "Job Card-custom_creation_of_job_card__polishing",
                     "Company-cin_no",
-                    "Job Card Item-custom_slab_no"
-                    "Job Card Item-custom_batch_no",
-                    "Job Card Item-custom_color_code_name",
-                    "Job Card Item-custom_thickness",
-                    "Job Card Item-custom_defects",
-                    "Job Card Item-custom_remark",
                     "Sales Invoice-place_of_receipt_of_pre_carrie",
                     "Sales Invoice-port_of_discharge",
                     "Purchase Invoice-services_item",
@@ -399,22 +384,9 @@ fixtures = [
                     "Customer-custom_customer_id",
                     "Work Order-custom_moulding_number",
                     "Work Order-custom_semi_finished_good",
-                    "Work Order-custom_batch_number",
                     "Work Order-custom_moulding_date",
-                    "Work Order-custom_number_of_slabs",
-                    "Work Order-custom_no_of_cycles",
-                    "Job Card-custom_moulding_number",
-                    "Job Card-custom_semi_finished_goods",
-                    "Job Card-custom_batch_number",
-                    "Job Card-custom_slab_numbers_from",
-                    "Job Card-custom_thickness",
-                    "Job Card-custom_moulding_date",
-                    "Job Card-custom_number_of_slabs",
-                    "Job Card-custom_color",
-                    "Job Card-custom_slab_numbers_to",
-                    "Job Card-custom_number_of_cycles",
-                    "Job Card-job_card_item",
-                    "Job Card-job_card_items"
+                  
+         
                 ]
             ]
         }
@@ -515,7 +487,7 @@ fixtures = [
                     "Sales Order Item-item_code-columns",
                     "Sales Order Item-delivery_date-columns",
                     "Quotation Item-rate-columns",
-                    "Quotation Item-amount-columns",
+                    "Quotation Item-amount-columns",    
                     "Sales Order Item-item_code-columns",
                     "Sales Order Item-delivery_date-in_list_view",
                     "Sales Order Item-warehouse-in_list_view",
