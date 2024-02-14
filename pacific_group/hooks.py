@@ -135,7 +135,8 @@ doc_events = {
     },
     "Stock Entry":{
         "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
-        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation"
+        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation",
+        "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
     }
     
 }
@@ -231,7 +232,21 @@ fixtures = [
             "name": [
                 "in",
                 [
+                    "Serial No-custom_width",
+                    "Serial No-custom_length",
+                    "Serial No-custom_remarks",
+                    "Serial No-custom_defects",
+                    "Serial No-custom_thickness",
+                    "Serial No-custom_color_code",
+                    "Work Order-custom_batch_no",
+                    "Serial No-custom_custom_numeric_part",
                     "custom_get_slab_no",
+            
+                    "Work Order-custom_slab_no_from",
+                    "Work Order-custom_slab_no_to",
+                    "Work Order-custom_color",
+                    "Work Order-custom_thickness",
+                
                     "custom_remarks",
                     "custom_defects",
                     "custom_tickness",
