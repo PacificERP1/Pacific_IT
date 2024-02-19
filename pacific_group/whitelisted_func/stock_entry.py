@@ -402,3 +402,15 @@ def update_serial_no(doc, method):
 
 
 
+
+
+
+
+
+@frappe.whitelist()
+def get_pro_plan(work_order,production_plan):
+    print(work_order)
+    production_plan = frappe.get_value('Work Order', {'name': work_order}, ['name', 'production_plan', 'production_plan_sub_assembly_item'], as_dict=True)
+    print("\n\n\n\n\n\n\n\n\n\n\n\n",production_plan)
+
+    return production_plan
