@@ -1,37 +1,83 @@
+
 frappe.ui.form.on('Work Order', {
     custom_get_slab_no: function(frm) {
-        appendRowsOnClick(frm);
-    }
+        var from_number = frm.doc.custom_slab_no_from;
+        var to_number = frm.doc.custom_slab_no_to;
+        var batch_no = frm.doc.custom_batch_no;
+        var color = frm.doc.custom_color;
+        var thickness = frm.doc.custom_thickness;
+        var item_code = frm.doc.production_item;
+        var qty = frm.doc.qty;
+        var pro_plan = frm.doc.production_plan;
+
+        if (!batch_no) {
+            frappe.msgprint(__('Please Select A batch No.'));
+            return;
+        }
+
+        frappe.call({
+            method: 'frappe.client.get',
+            args: {
+                doctype: 'Production Plan',
+                name: pro_plan,
+            },
+            callback: function(r) {
+                if (r.message && r.message.po_items) {
+                    var itemExists = false;
+                    $.each(r.message.po_items, function(i, po_item) {
+                        if (po_item.item_code === item_code) {
+                            itemExists = true;
+                            return false;
+                        }
+                    });
+
+                    frappe.call({
+                        method: 'pacific_group.whitelisted_func.stock_entry.create_batch_entry',
+                        args: {
+                            item: item_code,
+                            batch_no : batch_no,
+                            custom_prefix: itemExists ? "F-" : "M-",
+
+                        },
+                        callback: function(batchResponse) {
+                            if (batchResponse.message) {
+                                frappe.call({
+                                    method: 'pacific_group.whitelisted_func.stock_entry.create_serial_number_entries',
+                                    args: {
+                                        from_number: from_number,
+                                        to_number: to_number,
+                                        batch_no: batch_no,
+                                        color: color,
+                                        qty: qty,
+                                        thickness: thickness,
+                                        item_code: item_code,
+                                        custom_prefix: itemExists ? "F-" : "M-",
+                                    },
+                                    callback: function(serialResponse) {
+                                        if (serialResponse.message) {
+                                            frm.clear_table('custom_stock_entry_serial_no');
+                                            
+                                            $.each(serialResponse.message, function(i, serial_number) {
+                                                var row = frappe.model.add_child(frm.doc, 'custom_stock_entry_serial_no', 'custom_stock_entry_serial_no');
+                                                row.slab_no = serial_number;
+                                                row.batch_no = batch_no;
+                                                row.thickness = thickness;
+                                                row.color_code_name = color;
+                                                row.item_code = item_code;
+                                                row.qty = "1";
+                                            });
+
+                                            frm.refresh_field('custom_stock_entry_serial_no');
+                                            frappe.msgprint('Serial numbers created successfully.');
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    },
 });
 
-function calculateIndexLengthAndAddRows(frm) {
-    var from = frm.doc.custom_slab_no_from;
-    var to = frm.doc.custom_slab_no_to;
-
-    frappe.call({
-        method: "pacific_group.whitelisted_func.stock_entry.get_serial_numbers",
-        args: {
-            "from_": from,
-            "to": to,
-            "item_code": frm.doc.production_item,
-            "qty": frm.doc.qty,
-        },
-        callback: function (r) {
-            if (r.message) {
-
-                for (var i = 0; i < r.message.length; i++) {
-                    var row = frm.add_child('custom_stock_entry_serial_no');
-                    row.slab_no = r.message[i]['name'];
-                    row.batch_no = r.message[i][2];
-                    row.item_code = r.message[i][1];
-                }
-
-                frm.refresh_field('custom_stock_entry_serial_no');
-            }
-        }
-    });
-}
-
-function appendRowsOnClick(frm) {
-    calculateIndexLengthAndAddRows(frm);
-}

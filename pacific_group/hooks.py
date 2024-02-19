@@ -41,6 +41,7 @@ doctype_js = {
     "Sales Invoice" : "public/js/sales_invoice.js",
     "Packing Slip" : "public/js/paking_slip.js",
     "Work Order" : "public/js/work_order.js",
+    "Job Card" : "public/js/job_card.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -135,7 +136,8 @@ doc_events = {
     },
     "Stock Entry":{
         "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
-        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation"
+        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation",
+        "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
     }
     
 }
@@ -231,7 +233,43 @@ fixtures = [
             "name": [
                 "in",
                 [
-                    "custom_get_slab_no",
+                    
+                    "Job Card-custom_stock_entry_serial_no",
+                    "Job Card-custom_thickness",
+                    "Job Card-custom_slab_no_to",
+                    "Job Card-custom_color",
+                    "Job Card-custom_get_slab_no",
+                    "Job Card-custom_slab_no_from",
+                    "Job Card-custom_batch_no",
+                    "Job Card-custom_section_break_xi6pn",
+                    "Job Card-custom_column_break_tny3j",
+                   
+                    
+                    
+                    
+                    
+                    "Work Order-main-field_order",
+                    "Work Order-custom_column_break_xqrz0",
+                    "Serial No-custom_width",
+                    "Serial No-custom_length",
+                    "Serial No-custom_remarks",
+                    "Serial No-custom_defects",
+                    "Serial No-custom_thickness",
+                    "Serial No-custom_color_code",
+                    "Serial No-custom_custom_numeric_part",
+                    "Work Order-custom_get_slab_no",
+                    "Work Order-custom_section_break_k6vwm",
+                    "Work Order-custom_section_break_a4ocs",
+                    "Work Order-custom_stock_entry_serial_no",
+                    "Serial No-custom_thickness",
+                    "Serial No-custom_color_code",
+                    
+                    
+                    "custom_batch_no",
+                    "Work Order-custom_slab_no_from",
+                    "Work Order-custom_slab_no_to",
+                    "Work Order-custom_color",
+                    "Work Order-custom_thickness",
                     "custom_remarks",
                     "custom_defects",
                     "custom_tickness",
