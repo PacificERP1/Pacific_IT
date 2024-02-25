@@ -2,6 +2,35 @@
 
 
 frappe.ui.form.on('Stock Entry', {
+    onload(frm){
+        frappe.call({
+            method: 'pacific_group.whitelisted_func.stock_entry.get_serial_no_data',
+            args: {
+                work_order: frm.doc.work_order,
+            },
+            callback: r => {
+               
+                let serial_no=""
+                for(let serial_no_data in r.message){
+       
+                    serial_no+=r.message[serial_no_data].slab_no + "\n"
+                    if ((r.message).length===serial_no_data){
+                        serial_no = serial_no.slice(0, -1);
+                       var batch_no_1=r.message[serial_no_data].batch_no
+                    }
+            
+                            }
+
+                    var lastIndex = frm.doc.items.length - 1;
+                    var lastItem = frm.doc.items[lastIndex];
+                    if (lastItem) { 
+                        frappe.model.set_value(lastItem.doctype, lastItem.name, "serial_no", serial_no);
+                        frappe.model.set_value(lastItem.doctype, lastItem.name, "batch_no", r.message[0].batch_no);
+                        frm.refresh_field("items");
+                    }
+            }
+        })
+    },
     
 /// new cod apne
     scan_barcode(frm) {

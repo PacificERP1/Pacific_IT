@@ -11,19 +11,18 @@ from frappe.utils import (
 	nowdate,
 )
 
-# import frappe
+import frappe
 
-# @frappe.whitelist(allow_guest=True)
-# def get_work_order(work_order):
-#     custom_item_details = frappe.get_all('Stock Entry Serial No',
-#         filters={
-#             'parent': work_order,
-#             "rework": "No"
-#             },
-#         fields=['slab_no', 'batch_no', 'color_code_name', 'item_code', 'thickness', 'defects', 'remarks','qty']
-#     )
-#     return {'custom_item_details': custom_item_details}
-
+@frappe.whitelist(allow_guest=True)
+def get_serial_no_data(work_order):
+ 
+    data=frappe.db.sql("""select sn.batch_no,sesn.slab_no,jc.name from `tabJob Card` jc ,  `tabSerial No` sn,
+                       `tabStock Entry Serial No` sesn 
+                       where  jc.work_order='{work_order}' and sesn.parenttype='Job Card' and sesn.slab_no=sn.name
+                       and sesn.parent=jc.name and sesn.rework='No' and jc.docstatus=1 """.
+                       format(work_order=work_order),as_dict=1)
+   
+    return data
 
 import frappe
 
@@ -123,56 +122,6 @@ def set_common_item_properties(item, stock_entry, item_detail):
         item.t_warehouse = stock_entry.to_warehouse
 
 
-
-
-
-# def get_items_work_order(stock_entry, work_order_id):
-#     work_order = frappe.get_doc("Work Order", work_order_id)
-
-#     custom_item_details = frappe.get_all('Stock Entry Serial No',
-#                                          filters={
-#                                                   'parent': work_order_id,
-#                                                   'rework': 'No'},
-#                                          fields=['slab_no', 'batch_no', 'item_code', 'qty', 'color_code_name', 'thickness', 'defects', 'remarks','rework']
-#                                          )
-    
-
-#     item_details = frappe.get_all('Work Order Item',
-#                                   filters={'parent': work_order_id},
-#                                   fields=['item_code', 'source_warehouse']
-#                                   )
- 
-
-#     return {'custom_item_details': custom_item_details, 'item_details': item_details}
-
-
-# def get_items_work_order(stock_entry, work_order_id):
-#     work_order = frappe.get_doc("Work Order", work_order_id)
-
-#     sql_query = """
-#         SELECT slab_no, batch_no, item_code, qty, color_code_name, thickness, defects, remarks, rework
-#         FROM `tabStock Entry Serial No`
-#         WHERE parent = %s AND (rework = 'Yes' OR rework = 'No')
-#     """
-
-#     custom_item_details = frappe.db.sql(sql_query, (work_order_id,), as_dict=True)
-
-#     item_details = frappe.get_all('Work Order Item',
-#                                   filters={'parent': work_order_id},
-#                                   fields=['item_code', 'source_warehouse']
-#                                   )
-
-#     custom_item_details_yes = [item for item in custom_item_details if item['rework'] == 'Yes']
-#     custom_item_details_no = [item for item in custom_item_details if item['rework'] == 'No']
-#     return {
-#         'custom_item_details_yes': custom_item_details_yes,
-#         'custom_item_details_no': custom_item_details_no,
-#         'item_details': item_details
-#     }
-
-
-
-
 import frappe
 
 def get_items_work_order(stock_entry, work_order_id):
@@ -222,109 +171,62 @@ def get_items_work_order(stock_entry, work_order_id):
 
 
 
-def add_finished_goods(self, args, item):
-		return
-		
 
+# from  erpnext.stock.doctype.stock_entry.stock_entry import get_default_cost_center
 
+# def add_to_stock_entry_detail(self, item_dict, bom_no=None):
 
-
-def validate (doc,method):
-     pass
-
-
-
-
-def stock_entry_validation(doc, method):
-     pass
-
-
-from  erpnext.stock.doctype.stock_entry.stock_entry import get_default_cost_center
-
-
-
-def add_to_stock_entry_detail(self, item_dict, bom_no=None):
-    for d, item_row in item_dict.items():
+#     for d in item_dict:
         
-        if isinstance(item_row, dict):
-            quantity = item_row.get('qty', 0)
-            item_code = item_row.get("item_code")
-            rework  = item_row.get("custom_rework")
+                
+#         item_row = item_dict[d]
+#         stock_uom = item_row.get("stock_uom") or frappe.db.get_value("Item", d, "stock_uom")
+#         se_child = self.append("items")
+#         se_child.s_warehouse = item_row.get("from_warehouse")
+#         se_child.t_warehouse = item_row.get("to_warehouse")
+#         se_child.item_code = item_row.get("item_code") or cstr(d)
+#         se_child.uom = item_row["uom"] if item_row.get("uom") else stock_uom
+#         se_child.stock_uom = stock_uom
+#         se_child.qty = flt(item_row["qty"], se_child.precision("qty"))
+#         se_child.allow_alternative_item = item_row.get("allow_alternative_item", 0)
+#         se_child.subcontracted_item = item_row.get("main_item_code")
+#         se_child.cost_center = item_row.get("cost_center") or get_default_cost_center(
+#             item_row, company=self.company
+#         )
+#         se_child.is_finished_item = item_row.get("is_finished_item", 0)
+#         se_child.is_scrap_item = item_row.get("is_scrap_item", 0)
+#         se_child.po_detail = item_row.get("po_detail")
+#         se_child.sco_rm_detail = item_row.get("sco_rm_detail")
 
-            
-            serial_numbers = frappe.db.get_list(
-                "Serial No",
-                filters={"item_code": item_code},
-                fields=["name", "batch_no", "serial_no"]
-            )
+#         for field in [
+#             self.subcontract_data.rm_detail_field,
+#             "original_item",
+#             "expense_account",
+#             "description",
+#             "item_name",
+#             "serial_no",
+#             "batch_no",
+#             "allow_zero_valuation_rate",
+#         ]:
+#             if item_row.get(field):
+#                 se_child.set(field, item_row.get(field))
 
-            for _ in range(int(quantity)):
-                stock_uom = item_row.get("stock_uom") or frappe.db.get_value("Item", d, "stock_uom")
+#         if se_child.s_warehouse == None:
+#             se_child.s_warehouse = self.from_warehouse
+#         if se_child.t_warehouse == None:
+#             se_child.t_warehouse = self.to_warehouse
 
-                se_child = self.append("items")
-                se_child.s_warehouse = item_row.get("from_warehouse")
-                se_child.t_warehouse = item_row.get("to_warehouse")
-                se_child.allow_zero_valuation_rate = 1
-                se_child.item_code = item_code
-                se_child.uom = item_row["uom"] if item_row.get("uom") else stock_uom
-                se_child.stock_uom = stock_uom
-                se_child.qty = "1"
+#         # in stock uom
+#         se_child.conversion_factor = flt(item_row.get("conversion_factor")) or 1
+#         se_child.transfer_qty = flt(
+#             item_row["qty"] * se_child.conversion_factor, se_child.precision("qty")
+#         )
 
-                if serial_numbers and _ < len(serial_numbers):
-                    serial_number = serial_numbers[_]
-                    se_child.batch_no = serial_number.get("batch_no")
-                    se_child.serial_no = serial_number.get("serial_no")
-
-                else:
-                    se_child.batch_no = None
-                    se_child.serial_no = None
-
-
-                se_child.allow_alternative_item = item_row.get("allow_alternative_item", 0)
-                se_child.subcontracted_item = item_row.get("main_item_code")
-                se_child.cost_center = item_row.get("cost_center") or get_default_cost_center(
-                    item_row, company=self.company
-                )
-                se_child.is_finished_item = item_row.get("is_finished_item", 0)
-                se_child.is_scrap_item = item_row.get("is_scrap_item", 0)
-                se_child.po_detail = item_row.get("po_detail")
-                se_child.sco_rm_detail = item_row.get("sco_rm_detail")
-
-                for field in [
-                    self.subcontract_data.rm_detail_field,
-                    "original_item",
-                    "expense_account",
-                    "description",
-                    "item_name",
-                    "serial_no",
-                    "batch_no",
-                    "allow_zero_valuation_rate",
-                ]:
-                    if item_row.get(field):
-                        se_child.set(field, item_row.get(field))
-
-                if se_child.s_warehouse is None:
-                    se_child.s_warehouse = self.from_warehouse
-                if se_child.t_warehouse is None:
-                    se_child.t_warehouse = self.to_warehouse
-                se_child.conversion_factor = flt(item_row.get("conversion_factor")) or 1
-                se_child.transfer_qty = flt(
-                                item_row["qty"] * se_child.conversion_factor, se_child.precision("qty")
-                            )
-                se_child.bom_no = bom_no
-                se_child.job_card_item = item_row.get("job_card_item") if self.get("job_card") else None
+#         se_child.bom_no = bom_no  # to be assigned for finished item
+#         se_child.job_card_item = item_row.get("job_card_item") if self.get("job_card") else None
 
 
 
-
-
-
-
-
-
-
-from frappe import _
-import frappe
 
 @frappe.whitelist()
 def create_batch_entry(item, batch_no, custom_prefix=None):
@@ -372,16 +274,8 @@ def create_serial_number_entries(from_number, qty, batch_no,item_code,thickness=
 
             doc.insert()
             serial_numbers.append(str(doc.name))
-
+    
     return serial_numbers
-
-
-
-
-
-
-
-
 
 
 def update_serial_no(doc, method):
@@ -400,17 +294,7 @@ def update_serial_no(doc, method):
         frappe.db.sql(sql_query)
 
 
-
-
-
-
-
-
-
 @frappe.whitelist()
-def get_pro_plan(work_order,production_plan):
-    print(work_order)
-    production_plan = frappe.get_value('Work Order', {'name': work_order}, ['name', 'production_plan', 'production_plan_sub_assembly_item'], as_dict=True)
-    print("\n\n\n\n\n\n\n\n\n\n\n\n",production_plan)
-
+def get_pro_plan(work_order):
+    production_plan = frappe.get_value('Work Order', {'name': work_order}, ['name', 'production_plan'], as_dict=True)
     return production_plan
