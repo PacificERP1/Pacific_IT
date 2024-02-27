@@ -20,7 +20,7 @@ def create_job_card(self,event):
             doc.wip_warehouse=self.wip_warehouse
             doc.production_item=self.production_item
             doc.item_name=self.item_name
-            doc.for_quantity=self.for_quantity
+            doc.for_quantity=1
             doc.operation=self.operation
             doc.workstation=self.workstation
             doc.workstation_type=self.workstation_type
