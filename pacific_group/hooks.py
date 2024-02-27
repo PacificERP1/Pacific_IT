@@ -134,11 +134,12 @@ doc_events = {
     "Work Order":{
         "validate":"pacific_group.customisations.custom_work_order.autoname"
     },
-    "Stock Entry":{
-        "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
-        "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation",
-        "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
-    },
+    # "Stock Entry":{
+    #     "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
+    #     # "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation",
+    #     "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
+    # },
+
     "Job Card":{
          "on_submit" : "pacific_group.customisations.custom_job_card.create_job_card"
          }

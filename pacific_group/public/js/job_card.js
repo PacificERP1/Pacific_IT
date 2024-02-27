@@ -77,17 +77,18 @@ frappe.ui.form.on('Job Card', {
                                                     frm.clear_table('custom_stock_entry_serial_no');
                                                     
                                                     $.each(serialResponse.message, function(i, serial_number) {
-                                                        var row = frappe.model.add_child(frm.doc, 'custom_stock_entry_serial_no', 'custom_stock_entry_serial_no');
+                                                        var row = frm.add_child( 'custom_stock_entry_serial_no');
                                                         row.slab_no = serial_number;
                                                         row.batch_no = batch_no;
                                                         row.thickness = thickness;
                                                         row.color_code_name = color;
                                                         row.item_code = item_code;
                                                         row.qty = "1";
-                                                        refresh_field('custom_stock_entry_serial_no')
+                                                       
                                                     });
         
-                                                    // frm.refresh_field('custom_stock_entry_serial_no');
+
+                                                    frm.refresh_field('custom_stock_entry_serial_no');
                                                     frappe.msgprint('Serial numbers created successfully.');
                                                 }
                                             }
