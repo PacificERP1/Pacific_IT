@@ -29,6 +29,7 @@ def create_job_card(self,event):
             doc.custom_color=self.custom_color
             doc.custom_slab_no_to=self.custom_slab_no_to
             doc.custom_thickness=self.custom_thickness
+            doc.operation_id=self.operation_id
             doc.append("custom_stock_entry_serial_no",  {
                 "slab_no":item.slab_no,
                 "batch_no":item.batch_no,
@@ -46,6 +47,7 @@ def create_job_card(self,event):
            
 #override update work order for process loss qty set be 0
 def custom_update_work_order(self):
+    
 		if not self.work_order:
 			
 			return
@@ -62,7 +64,9 @@ def custom_update_work_order(self):
 
 		field = "operation_id"
 		data = self.get_current_operation_data()
+		print(data,">>>>>>>;;")
 		if data and len(data) > 0:
+			print(flt(data[0].completed_qty),">>>>>>>>>>>>")
 			for_quantity = flt(data[0].completed_qty)
 			time_in_mins = flt(data[0].time_in_mins)
 			process_loss_qty = 0
