@@ -134,11 +134,11 @@ doc_events = {
     "Work Order":{
         "validate":"pacific_group.customisations.custom_work_order.autoname"
     },
-    # "Stock Entry":{
+    "Stock Entry":{
     #     "before_save" : "pacific_group.whitelisted_func.stock_entry.validate",
-    #     # "validate" : "pacific_group.whitelisted_func.stock_entry.stock_entry_validation",
-    #     "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
-    # },
+        # "validate" : "pacific_group.whitelisted_func.stock_entry.validate",
+        "on_submit" :"pacific_group.whitelisted_func.stock_entry.update_serial_no"
+    },
 
     "Job Card":{
          "on_submit" : "pacific_group.customisations.custom_job_card.create_job_card"
@@ -427,6 +427,8 @@ fixtures = [
                     "Work Order-custom_moulding_number",
                     "Work Order-custom_semi_finished_good",
                     "Work Order-custom_moulding_date",
+
+                    "Stock Entry Detail-fetch_serial_no",
                   
          
                 ]
