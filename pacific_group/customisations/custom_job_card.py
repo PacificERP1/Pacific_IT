@@ -10,7 +10,7 @@ from frappe.utils import (
 )
 #create job card against serial no when you have submit orginal job card 
 def create_job_card(self,event):
-	self.self.process_loss_qty=0
+	self.process_loss_qty=0
 	
 	if self.custom_stock_entry_serial_no and (not self.custom_skip_process_lose):
 		if "Yes" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
