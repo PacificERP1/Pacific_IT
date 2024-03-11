@@ -429,6 +429,7 @@ fixtures = [
                     "Work Order-custom_moulding_date",
 
                     "Stock Entry Detail-fetch_serial_no",
+                    "BOM-custom_item_name"
                   
          
                 ]
