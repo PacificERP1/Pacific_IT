@@ -2,7 +2,18 @@
 frappe.ui.form.on('Job Card', {
     refresh:function(frm){
         frm.set_df_property('operation_row_number', 'reqd', 0);
+        frappe.db.get_value("Operation",frm.doc.operation,"custom_is_rework").then(get_remark_value=>{
+            if (! get_remark_value.message.custom_is_rework){
+                frm.fields_dict.custom_stock_entry_serial_no.grid.update_docfield_property('rework', 'hidden', 1);
+                update_grid_stock_entry_serial_no(frm,get_remark_value.message.custom_is_rework)
+                refresh_field("custom_stock_entry_serial_no")
+            }
+            else{
+                reset_grid_stock_entry_serial_no(frm)
+            }
+        })
     },
+
    
     custom_get_slab_no: function(frm) {
 
@@ -113,4 +124,83 @@ frappe.ui.form.on('Job Card', {
                 }
             }})
         }})
+
+function update_grid_stock_entry_serial_no(frm) {
+    let custom_stock_entry_serial_no = {
+        "Stock Entry Serial No": [
+            {
+                "fieldname": "slab_no",
+                "columns": 2
+            },
+            {
+                "fieldname": "batch_no",
+                "columns": 1
+            },
+            {
+                "fieldname": "color_code_name",
+                "columns": 2
+            },       
+            {
+                "fieldname": "item_code",
+                "columns": 1
+            },
+            {
+                "fieldname": "thickness",
+                "columns": 1
+            }
+        ]
+    };
+    frappe.model.user_settings.save(frm.doctype, "GridView", custom_stock_entry_serial_no).then((r) => {
+        frappe.model.user_settings[frm.doctype] = r.message || r;
+        frappe.after_ajax(() => {
+            frm.fields_dict.custom_stock_entry_serial_no.grid.reset_grid();
+            frm.fields_dict.custom_stock_entry_serial_no.grid.refresh();
+            // frm.fields_dict.stock_entry_detail.grid.reset_grid();
+        });
+        frm.refresh_fields("custom_stock_entry_serial_no")
+    });
+}
+
+function reset_grid_stock_entry_serial_no(frm){
+    console.log("test")
+    let custom_stock_entry_serial_no = {
+        "Stock Entry Serial No": [
+            {
+                "fieldname": "slab_no",
+                "columns": 2
+            },
+            {
+                "fieldname": "batch_no",
+                "columns": 1
+            },
+            {
+                "fieldname": "color_code_name",
+                "columns": 2
+            },
+
+            {
+                "fieldname": "item_code",
+                "columns": 1
+            },
+            {
+                "fieldname": "rework",
+                "columns": 1
+            },
+            {
+                "fieldname": "thickness",
+                "columns": 1
+            }
+        ]
+    };
+    frappe.model.user_settings.save(frm.doctype, "GridView", custom_stock_entry_serial_no).then((r) => {
+        frappe.model.user_settings[frm.doctype] = r.message || r;
+        frappe.after_ajax(() => {
+            frm.fields_dict.custom_stock_entry_serial_no.grid.reset_grid();
+            frm.fields_dict.custom_stock_entry_serial_no.grid.refresh();
+            // frm.fields_dict.stock_entry_detail.grid.reset_grid();
+        });
+        frm.refresh_fields("custom_stock_entry_serial_no")
+    });
+
+}
         
