@@ -6,11 +6,12 @@ from erpnext.controllers.taxes_and_totals import calculate_taxes_and_totals
 from erpnext.accounts.doctype.purchase_invoice.purchase_invoice import PurchaseInvoice
 from  erpnext.stock.doctype.stock_entry.stock_entry import StockEntry
 from erpnext.manufacturing.doctype.job_card.job_card import  JobCard
+from erpnext.manufacturing.doctype.work_order import work_order
 
 # Custom app files import
 from pacific_group.customisations.custom_taxes_and_totals import calculate_totals, get_gl_entries
 # from pacific_group.whitelisted_func.stock_entry import  add_to_stock_entry_detail
-from pacific_group.customisations.custom_job_card import custom_update_work_order
+from pacific_group.customisations.custom_job_card import custom_update_work_order , custom_create_job_card
 
 # Functions Overriding
 calculate_taxes_and_totals.calculate_totals =  calculate_totals    
@@ -20,4 +21,5 @@ PurchaseInvoice.get_gl_entries =  get_gl_entries
 # StockEntry.add_to_stock_entry_detail = add_to_stock_entry_detail
 
 JobCard.update_work_order= custom_update_work_order
+work_order.create_job_card=custom_create_job_card
 

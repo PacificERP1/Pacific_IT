@@ -57,9 +57,9 @@
   {
    "allow_on_submit": 1,
    "fieldname": "defects",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Defects",
-   "options": "\nBOW\nThickness\nVariation\nPorocity\nPaper deep"
+   "options": "Defects"
   },
   {
    "allow_on_submit": 1,
@@ -90,13 +90,13 @@
    "fieldname": "rework",
    "fieldtype": "Select",
    "label": "Rework",
-   "options": "No\nYes"
+   "options": "No\nYes\nScrap"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-02-14 11:53:03.105502",
+ "modified": "2024-03-12 21:39:37.966888",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Stock Entry Serial No",

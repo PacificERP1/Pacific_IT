@@ -566,6 +566,22 @@ fixtures = [
                 ]
             ]
         ]
-    }
+    },
+        {
+        "dt": "Defects",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "BOW",
+                    "Thickness",
+                    "Variation",
+                    "Porocity",
+                    "Paper deep"
+                ]
+            ]
+        ]
+    },
 ]
     

@@ -4,16 +4,17 @@ from erpnext.manufacturing.doctype.job_card.job_card import  JobCard
 
 
 from frappe.utils import (
-	
 	cint,
 	flt,
-)
+	get_link_to_form,
+	nowdate
+	)
 #create job card against serial no when you have submit orginal job card 
 def create_job_card(self,event):
-	self.process_loss_qty=0
 	
 	if self.custom_stock_entry_serial_no:
 		if "Yes" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
+			self.process_loss_qty=0
 			doc=frappe.new_doc("Job Card")
 			doc.work_order=self.work_order
 			doc.posting_date=self.posting_date
@@ -22,7 +23,7 @@ def create_job_card(self,event):
 			doc.wip_warehouse=self.wip_warehouse
 			doc.production_item=self.production_item
 			doc.item_name=self.item_name
-			doc.for_quantity=1
+			doc.for_quantity=doc.for_quantity + 1
 			doc.operation=self.operation
 			doc.workstation=self.workstation
 			doc.workstation_type=self.workstation_type
@@ -47,7 +48,11 @@ def create_job_card(self,event):
                     "width":item.width,
                     "rework":"No"
                     })
-			doc.save()		
+			doc.save()
+		if "Scrap" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
+			for item in self.custom_stock_entry_serial_no:
+				if item.rework=="Scrap":
+					frappe.db.set_value("Serial No",item.slab_no,"custom_is_scrap",1)	
 
            
 #override update work order for process loss qty set be 0
@@ -80,3 +85,73 @@ def custom_update_work_order(self):
 		elif self.operation_id:
 			JobCard.validate_produced_quantity(self=self,for_quantity=flt(data[0].completed_qty), process_loss_qty=0, wo=frappe.get_doc("Work Order", self.work_order))
 			JobCard.update_work_order_data(self=self,for_quantity=flt(data[0].completed_qty), process_loss_qty=0, time_in_mins=flt(data[0].time_in_mins), wo=frappe.get_doc("Work Order", self.work_order))
+
+
+def custom_create_job_card(work_order, row, enable_capacity_planning=False, auto_create=False):
+	production_plan=frappe.db.get_value("Work Order",work_order,"production_plan")
+	work_order_data=''
+	if production_plan:
+		work_order_data=frappe.db.sql("""SELECT 
+							wo.name AS work_order,
+							jc.name AS job_card,
+							jc.custom_batch_no AS custom_batch_no,
+							jc.custom_color as custom_color,
+							jc.custom_slab_no_from as custom_slab_no_from,
+							jc.custom_slab_no_to as custom_slab_no_to,
+							jc.custom_thickness as custom_thickness 		 
+						FROM 
+							`tabWork Order` wo
+						JOIN 
+							`tabJob Card` jc ON jc.work_order = wo.name 
+						WHERE 
+							wo.status = 'Completed' 
+							AND wo.production_plan_sub_assembly_item IS NOT NULL 
+							AND wo.production_plan = '{production_plan}' 
+							AND jc.status='Completed' 	
+						ORDER BY 
+							wo.creation DESC 
+						LIMIT 1;
+						""".format(production_plan=production_plan),as_dict=1)
+	doc = frappe.new_doc("Job Card")
+	doc.update(
+		{
+			"work_order": work_order.name,
+			"workstation_type": row.get("workstation_type"),
+			"operation": row.get("operation"),
+			"workstation": row.get("workstation"),
+			"posting_date": nowdate(),
+			"for_quantity": row.job_card_qty or work_order.get("qty", 0),
+			"operation_id": row.get("name"),
+			"custom_batch_no":work_order_data[0].custom_batch_no if work_order_data else '',
+			"custom_color":work_order_data[0].custom_color if work_order_data else '',
+			"custom_slab_no_from":work_order_data[0].custom_slab_no_from if work_order_data else '',
+			"custom_slab_no_to":work_order_data[0].custom_slab_no_to if work_order_data else '',
+			"custom_thickness":work_order_data[0].custom_thickness if work_order_data else '',
+			"bom_no": work_order.bom_no,
+			"project": work_order.project,
+			"company": work_order.company,
+			"sequence_id": row.get("sequence_id"),
+			"wip_warehouse": work_order.wip_warehouse,
+			"hour_rate": row.get("hour_rate"),
+			"serial_no": row.get("serial_no"),
+		}
+	)
+
+	if work_order.transfer_material_against == "Job Card" and not work_order.skip_transfer:
+		doc.get_required_items()
+
+	if auto_create:
+		doc.flags.ignore_mandatory = True
+		if enable_capacity_planning:
+			doc.schedule_time_logs(row)
+
+		doc.insert()
+		frappe.msgprint(
+			_("Job card {0} created").format(get_link_to_form("Job Card", doc.name)), alert=True
+		)
+
+	if enable_capacity_planning:
+		# automatically added scheduling rows shouldn't change status to WIP
+		doc.db_set("status", "Open")
+
+	return doc
