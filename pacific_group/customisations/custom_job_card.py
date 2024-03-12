@@ -12,7 +12,7 @@ from frappe.utils import (
 def create_job_card(self,event):
 	self.process_loss_qty=0
 	
-	if self.custom_stock_entry_serial_no and (not self.custom_skip_process_lose):
+	if self.custom_stock_entry_serial_no:
 		if "Yes" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
 			doc=frappe.new_doc("Job Card")
 			doc.work_order=self.work_order
