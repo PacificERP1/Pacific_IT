@@ -19,10 +19,15 @@ def get_serial_no_data(work_order):
     data=frappe.db.sql("""select sn.batch_no,sesn.slab_no,jc.name from `tabJob Card` jc ,  `tabSerial No` sn,
                        `tabStock Entry Serial No` sesn 
                        where  jc.work_order='{work_order}' and sesn.parenttype='Job Card' and sesn.slab_no=sn.name
-                       and sesn.parent=jc.name and sesn.rework='No' and jc.docstatus=1 """.
+                       and sesn.parent=jc.name and sesn.rework='No' and jc.docstatus=1 and sn.custom_is_scrap=0 """.
                        format(work_order=work_order),as_dict=1)
+    scrap_data=frappe.db.sql("""select sn.batch_no,sesn.slab_no,jc.name from `tabJob Card` jc ,  `tabSerial No` sn,
+                    `tabStock Entry Serial No` sesn 
+                    where  jc.work_order='{work_order}' and sesn.parenttype='Job Card' and sesn.slab_no=sn.name
+                    and sesn.parent=jc.name and sesn.rework='Scrap' and jc.docstatus=1 and sn.custom_is_scrap=1 """.
+                    format(work_order=work_order),as_dict=1) 
    
-    return data
+    return {"finesh_items":data,"scrap_items":scrap_data}
 
 import frappe
 

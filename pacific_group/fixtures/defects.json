@@ -1,0 +1,42 @@
+[
+ {
+  "defects": "BOW",
+  "docstatus": 0,
+  "doctype": "Defects",
+  "enabled": 1,
+  "modified": "2024-03-12 21:42:54.753472",
+  "name": "BOW"
+ },
+ {
+  "defects": "Thickness",
+  "docstatus": 0,
+  "doctype": "Defects",
+  "enabled": 1,
+  "modified": "2024-03-12 21:43:08.607973",
+  "name": "Thickness"
+ },
+ {
+  "defects": "Variation",
+  "docstatus": 0,
+  "doctype": "Defects",
+  "enabled": 1,
+  "modified": "2024-03-12 21:43:34.709791",
+  "name": "Variation"
+ },
+ {
+  "defects": "Porocity",
+  "docstatus": 0,
+  "doctype": "Defects",
+  "enabled": 1,
+  "modified": "2024-03-12 21:43:50.288326",
+  "name": "Porocity"
+ },
+ {
+  "defects": "Paper deep",
+  "docstatus": 0,
+  "doctype": "Defects",
+  "enabled": 1,
+  "modified": "2024-03-12 21:44:15.942183",
+  "name": "Paper deep"
+ }
+]

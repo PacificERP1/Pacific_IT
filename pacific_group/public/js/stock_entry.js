@@ -2,8 +2,39 @@
 
 
 frappe.ui.form.on('Stock Entry', {
+    setup(frm) {
+		frm.set_query('batch_no', 'items', function(doc, cdt, cdn) {
+			var item = locals[cdt][cdn];
+			if(!item.item_code) {
+				frappe.throw(__("Please enter Item Code to get Batch Number"));
+			} else {
+				if (in_list(["Material Transfer for Manufacture", "Manufacture", "Repack", "Send to Subcontractor"], doc.purpose)) {
+					var filters = {
+						'item_code': item.item_code,
+						'posting_date': frm.doc.posting_date || frappe.datetime.nowdate()
+					}
+				} else {
+					var filters = {
+						'item_code': item.item_code
+					}
+				}
+
+				// User could want to select a manually created empty batch (no warehouse)
+				// or a pre-existing batch
+				// if (frm.doc.purpose != "Material Receipt") {
+				// 	filters["warehouse"] = item.s_warehouse || item.t_warehouse;
+				// }
+
+				return {
+					query : "erpnext.controllers.queries.get_batch_no",
+					filters: filters
+				}
+			}
+		})    
+	},
 
     onload(frm){
+        if (frm.doc.work_order && frm.doc.docstatus===0){
        
         frappe.call({
             method: 'pacific_group.whitelisted_func.stock_entry.get_serial_no_data',
@@ -12,26 +43,49 @@ frappe.ui.form.on('Stock Entry', {
             },
             callback: r => {
                
-                let serial_no=""
-                for(let serial_no_data in r.message){
+                let scrap_serial_no=""
+                let fineshed_serial_no=""
+                for(let serial_no_data in r.message.scrap_items){
        
-                    serial_no+=r.message[serial_no_data].slab_no + "\n"
-                    if ((r.message).length===serial_no_data){
-                        serial_no = serial_no.slice(0, -1);
-                       var batch_no_1=r.message[serial_no_data].batch_no
+                    scrap_serial_no+=r.message.scrap_items[serial_no_data].slab_no + "\n"
+                    if ((r.message.scrap_items).length===serial_no_data){
+                        scrap_serial_no = scrap_serial_no.slice(0, -1);
+                       var batch_no_1=r.message.scrap_items[serial_no_data].batch_no
                     }
             
-                            }
-
-                    var lastIndex = frm.doc.items.length - 1;
-                    var lastItem = frm.doc.items[lastIndex];
-                    if (lastItem) { 
-                        frappe.model.set_value(lastItem.doctype, lastItem.name, "serial_no", serial_no);
-                        frappe.model.set_value(lastItem.doctype, lastItem.name, "batch_no", r.message[0].batch_no);
-                        frm.refresh_field("items");
+                }
+                for(let serial_no_finesh in r.message.finesh_items){
+       
+                    fineshed_serial_no+=r.message.finesh_items[serial_no_finesh].slab_no + "\n"
+                    if ((r.message.finesh_items).length===serial_no_finesh){
+                        fineshed_serial_no = fineshed_serial_no.slice(0, -1);
+                       var batch_no_1=r.message.finesh_items[serial_no_finesh].batch_no
                     }
+            
+                }
+
+                for (let item_data of  frm.doc.items){
+                    if(item_data.is_finished_item && r.message.finesh_items){
+                        frappe.model.set_value(item_data.doctype, item_data.name, "serial_no", fineshed_serial_no);
+                        frappe.model.set_value(item_data.doctype, item_data.name, "batch_no", r.message.finesh_items[0].batch_no);
+                        frappe.model.set_value(item_data.doctype, item_data.name, "qty", r.message.finesh_items.length);
+                    }
+                    if(item_data.is_scrap_item){
+                        if(scrap_serial_no){
+                            frappe.model.set_value(item_data.doctype, item_data.name, "serial_no", scrap_serial_no);
+                            frappe.model.set_value(item_data.doctype, item_data.name, "batch_no", r.message.scrap_items[0].batch_no);
+                            frappe.model.set_value(item_data.doctype, item_data.name, "qty", r.message.scrap_items.length);  
+                        }
+                        else{
+                        frappe.model.set_value(item_data.doctype, item_data.name, "batch_no", r.message.finesh_items[0].batch_no);
+                        frappe.model.set_value(item_data.doctype, item_data.name, "qty", 1);
+                        }
+                    }
+                }
+
             }
         })
+    }
     },
     
 /// new cod apne
