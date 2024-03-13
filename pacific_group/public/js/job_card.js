@@ -40,6 +40,9 @@ frappe.ui.form.on('Job Card', {
         var item_code = frm.doc.production_item;
         var qty = frm.doc.for_quantity;
         var work_order = frm.doc.work_order;
+        let length=frm.doc.custom_length
+        let width=frm.doc.custom_width
+        let weight=frm.doc.custom_weight
         // var pro_plan = frm.doc.production_plan;
         
         if (!batch_no) {
@@ -110,6 +113,9 @@ frappe.ui.form.on('Job Card', {
                                                         row.color_code_name = color;
                                                         row.item_code = item_code;
                                                         row.qty = "1";
+                                                        row.length=length
+                                                        row.width=width
+                                                        row.weight=weight
                                                        
                                                     });
         
