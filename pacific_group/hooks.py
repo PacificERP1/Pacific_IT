@@ -247,6 +247,9 @@ fixtures = [
                     "Job Card-custom_batch_no",
                     "Job Card-custom_section_break_xi6pn",
                     "Job Card-custom_column_break_tny3j",
+                    "Job Card-custom_length",
+                    "Job Card-custom_width",
+                    "Job Card-custom_weight"
                    
                     
                     
