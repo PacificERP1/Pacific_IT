@@ -10,6 +10,22 @@ frappe.ui.form.on('Quotation', {
     },
     
 	onload:function(frm){
+        if (!frm.is_new() && frm.doc.docstatus===1 && frm.doc.quotation_to==="Lead" && frm.doc.party_name && !frm.doc.custom_is_new_customer){
+            frm.add_custom_button(__('Customer'), function () {
+                frappe.call({
+                    method: "pacific_group.customisations.quotation.make_customer",
+                    args: {
+                        source_id:frm.doc.party_name
+                    },
+                    callback(r){
+                        if (r.message){
+                    const doc = frappe.model.sync(r.message);
+                    frappe.set_route("Form", doc[0].doctype, doc[0].name);
+                        }
+                    }
+                })
+            }, __('Create'))
+        }
 		if (frm.doc.__islocal) {
             frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
                 records.map(item => {
@@ -91,3 +107,19 @@ frappe.ui.form.on("Services Items", {
         }      
     }
 })
+
+
+function make_customer (frm) {
+    frappe.call({
+        method: "pacific_group.customisations.quotation.make_customer",
+        args: {
+            source_id:frm.doc.party_name
+        },
+        callback(r){
+            if (r.message){
+        const doc = frappe.model.sync(r.message);
+        frappe.set_route("Form", doc[0].doctype, doc[0].name);
+            }
+        }
+    })
+}

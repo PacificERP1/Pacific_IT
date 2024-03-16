@@ -142,6 +142,9 @@ doc_events = {
 
     "Job Card":{
          "on_submit" : "pacific_group.customisations.custom_job_card.create_job_card"
+         },
+    "Customer":{
+         "after_insert" : "pacific_group.customisations.customer.after_insert"
          }
     
 }
@@ -433,7 +436,8 @@ fixtures = [
 
                     "Stock Entry Detail-fetch_serial_no",
                     "BOM-custom_item_name",
-                    "Operation-custom_is_rework"
+                    "Operation-custom_is_rework",
+                    "Quotation-custom_is_new_customer"
          
                 ]
             ]
