@@ -586,5 +586,18 @@ fixtures = [
             ]
         ]
     },
+            {
+        "dt": "Print Format",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Sales Invoice Without GST (Customer Side)",
+                    "Sales Invoice Without GST(Without customer info.)"
+                ]
+            ]
+        ]
+    },
 ]
     
