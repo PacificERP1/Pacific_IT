@@ -6,7 +6,14 @@ frappe.ui.form.on('Quotation', {
 					service_item: 1
 				}
 			}
-		})
+		}),
+            frm.set_query('uom_factor', 'items', () => {
+                return {
+                    filters: {
+                        name: ["in",["Square Foot","Square Meter"]]
+                    }
+                }
+            })
     },
     
 	onload:function(frm){
@@ -107,19 +114,3 @@ frappe.ui.form.on("Services Items", {
         }      
     }
 })
-
-
-function make_customer (frm) {
-    frappe.call({
-        method: "pacific_group.customisations.quotation.make_customer",
-        args: {
-            source_id:frm.doc.party_name
-        },
-        callback(r){
-            if (r.message){
-        const doc = frappe.model.sync(r.message);
-        frappe.set_route("Form", doc[0].doctype, doc[0].name);
-            }
-        }
-    })
-}
