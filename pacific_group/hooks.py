@@ -586,7 +586,7 @@ fixtures = [
             ]
         ]
     },
-            {
+    {
         "dt": "Print Format",
         "filters": [
             [
@@ -599,5 +599,21 @@ fixtures = [
             ]
         ]
     },
+    {
+        "dt": "Incoterm",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "C&I",
+                    "XoX",
+                    "CIF",
+                    "C&F",
+                    "FOB"
+                ]
+            ]
+        ]
+    }
 ]
     
