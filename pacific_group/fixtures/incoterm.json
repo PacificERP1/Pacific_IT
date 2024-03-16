@@ -1,0 +1,47 @@
+[
+ {
+  "code": "FOB",
+  "description": "PESPL is responsible till the Port in India",
+  "docstatus": 0,
+  "doctype": "Incoterm",
+  "modified": "2024-03-16 21:51:41.989805",
+  "name": "FOB",
+  "title": "Free On Board"
+ },
+ {
+  "code": "CIF",
+  "description": "Charges to be paid by PESPL to cover the cost, insurance and freight while the cargo up to customer's destination",
+  "docstatus": 0,
+  "doctype": "Incoterm",
+  "modified": "2024-03-16 21:49:13.465437",
+  "name": "CIF",
+  "title": "Cost, Insurance and Freight"
+ },
+ {
+  "code": "C&I",
+  "description": "Cost of the Product and Insurance is borne by PESPL. Cost of Shipping is borne by Customer",
+  "docstatus": 0,
+  "doctype": "Incoterm",
+  "modified": "2024-03-16 21:40:30.838082",
+  "name": "C&I",
+  "title": "Cost and Insurance"
+ },
+ {
+  "code": "XoX",
+  "description": "Only in the Premises of the PESPL. Customer will arrange their own frieght,shipping and insurnace service",
+  "docstatus": 0,
+  "doctype": "Incoterm",
+  "modified": "2024-03-16 21:42:35.850760",
+  "name": "XoX",
+  "title": "XoX"
+ },
+ {
+  "code": "C&F",
+  "description": "PESPL is responsible for Cost and Freight up to Destination",
+  "docstatus": 0,
+  "doctype": "Incoterm",
+  "modified": "2024-03-16 21:50:28.838450",
+  "name": "C&F",
+  "title": "Cost and Freight"
+ }
+]
