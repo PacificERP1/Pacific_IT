@@ -437,7 +437,8 @@ fixtures = [
                     "Stock Entry Detail-fetch_serial_no",
                     "BOM-custom_item_name",
                     "Operation-custom_is_rework",
-                    "Quotation-custom_is_new_customer"
+                    "Quotation-custom_is_new_customer",
+                    "Serial No-custom_is_scrap"
          
                 ]
             ]
