@@ -441,7 +441,8 @@ fixtures = [
                     "BOM-custom_item_name",
                     "Operation-custom_is_rework",
                     "Quotation-custom_is_new_customer",
-                    "Serial No-custom_is_scrap"
+                    "Serial No-custom_is_scrap",
+                    "Sales Invoice-custom_igst_18"
          
                 ]
             ]
