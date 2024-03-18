@@ -574,7 +574,8 @@ fixtures = [
                     "Customer-naming_series-reqd",
                     "Customer-main-naming_rule",
                     "Customer-main-autoname",
-                    "Opportunity-items_section-hidden"
+                    "Opportunity-items_section-hidden",
+                    "Sales Order-place_of_supply-hidden"
                 ]
             ]
         ]
