@@ -148,6 +148,9 @@ doc_events = {
          },
     "Customer":{
          "after_insert" : "pacific_group.customisations.customer.after_insert"
+         },
+    "Sales Invoice":{
+         "validate" : "pacific_group.customisations.sales_invoice.validate"
          }
     
 }
@@ -442,7 +445,10 @@ fixtures = [
                     "Operation-custom_is_rework",
                     "Quotation-custom_is_new_customer",
                     "Serial No-custom_is_scrap",
-                    "Sales Invoice-custom_igst_18"
+                    "Sales Invoice-custom_igst_18",
+                    "Sales Invoice-custom_gst_input_ob",
+                    "Sales Invoice-custom_balance_input_tax_avlbl",
+                    "Sales Invoice-custom_gst_amt_of_this_inv"
          
                 ]
             ]
