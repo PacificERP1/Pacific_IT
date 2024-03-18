@@ -611,7 +611,9 @@ fixtures = [
                 "in",
                 [
                     "Sales Invoice Without GST (Customer Side)",
-                    "Sales Invoice Without GST(Without customer info.)"
+                    "Sales Invoice Without GST(Without customer info.)",
+                    "Sales Invoice With GST(Without customer info.)",
+                    "Sales Invoice With GST (Customer Side)"
                 ]
             ]
         ]
