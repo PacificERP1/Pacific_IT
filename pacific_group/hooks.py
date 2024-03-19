@@ -451,7 +451,8 @@ fixtures = [
                     "Sales Invoice-custom_gst_amt_of_this_inv",
                     "Production Plan Item-custom_port_details",
                     "Production Plan Item-custom_wt_gross",
-                    "Production Plan Item-custom_port_name"
+                    "Production Plan Item-custom_port_name",
+                    "Material Request Plan Item-custom_total_stock_qty"
          
                 ]
             ]
@@ -587,7 +588,9 @@ fixtures = [
                     "Opportunity-items_section-hidden",
                     "Sales Order-place_of_supply-hidden",
                     "Production Plan Item-bom_no-columns",
-                    "Production Plan Item-planned_qty-columns"
+                    "Production Plan Item-planned_qty-columns",
+                    "Material Request Plan Item-quantity-columns",
+                    "Material Request Plan Item-required_bom_qty-columns"
                 ]
             ]
         ]
