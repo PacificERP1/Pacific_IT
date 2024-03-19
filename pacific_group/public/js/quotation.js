@@ -17,6 +17,18 @@ frappe.ui.form.on('Quotation', {
     },
     
 	onload:function(frm){
+		if (frm.doc.__islocal) {
+            frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
+                records.map(item => {
+                    let row = frm.add_child('services_items',{})
+                    frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
+                })
+                refresh_field('items')
+            })
+        }
+	},
+
+	refresh: function(frm) {
         if (!frm.is_new() && frm.doc.docstatus===1 && frm.doc.quotation_to==="Lead" && frm.doc.party_name && !frm.doc.custom_is_new_customer){
             frm.add_custom_button(__('Customer'), function () {
                 frappe.call({
@@ -33,31 +45,12 @@ frappe.ui.form.on('Quotation', {
                 })
             }, __('Create'))
         }
-		if (frm.doc.__islocal) {
-            frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
-                records.map(item => {
-                    let row = frm.add_child('services_items',{})
-                    frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
-                })
-                refresh_field('items')
-            })
-        }
-	},
-
-	refresh: function(frm) {
-        cur_frm.add_custom_button(__('Proforma Invoice'), frm.cscript["Make Proforma Invoice"], __('Create'));
 	},
 	quotation: function(frm){
 		
 	}
 });
 
-cur_frm.cscript['Make Proforma Invoice'] = function() {
-	frappe.model.open_mapped_doc({
-		method: "pacific_group.pacific_group.doctype.proforma_invoice.proforma_invoice.make_proforma_invoice",
-		frm: cur_frm
-	})
-}
 
 frappe.ui.form.on("Services Items", {
     service_charges (frm, cdt, cdn) {

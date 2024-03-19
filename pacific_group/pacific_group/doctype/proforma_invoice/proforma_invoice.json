@@ -972,7 +972,7 @@
  "idx": 105,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-07-03 16:40:16.355067",
+ "modified": "2024-03-19 13:41:40.501014",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Proforma Invoice",
@@ -1042,6 +1042,7 @@
    "write": 1
   }
  ],
+ "read_only": 1,
  "search_fields": "status,transaction_date,customer,customer_name, territory,order_type,company",
  "show_name_in_global_search": 1,
  "sort_field": "modified",
