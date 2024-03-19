@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:port_name",
+ "creation": "2024-03-19 10:45:35.040155",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "port_name",
+  "weight_allowed"
+ ],
+ "fields": [
+  {
+   "fieldname": "port_name",
+   "fieldtype": "Data",
+   "label": "Port Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "weight_allowed",
+   "fieldtype": "Float",
+   "label": "Weight Gross",
+   "precision": "2"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-03-19 10:58:44.190764",
+ "modified_by": "Administrator",
+ "module": "Pacific Group",
+ "name": "Port Master",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "weight_allowed"
+}

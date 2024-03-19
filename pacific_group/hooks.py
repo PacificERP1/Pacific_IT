@@ -448,7 +448,10 @@ fixtures = [
                     "Sales Invoice-custom_igst_18",
                     "Sales Invoice-custom_gst_input_ob",
                     "Sales Invoice-custom_balance_input_tax_avlbl",
-                    "Sales Invoice-custom_gst_amt_of_this_inv"
+                    "Sales Invoice-custom_gst_amt_of_this_inv",
+                    "Production Plan Item-custom_port_details",
+                    "Production Plan Item-custom_wt_gross",
+                    "Production Plan Item-custom_port_name"
          
                 ]
             ]
@@ -582,7 +585,9 @@ fixtures = [
                     "Customer-main-naming_rule",
                     "Customer-main-autoname",
                     "Opportunity-items_section-hidden",
-                    "Sales Order-place_of_supply-hidden"
+                    "Sales Order-place_of_supply-hidden",
+                    "Production Plan Item-bom_no-columns",
+                    "Production Plan Item-planned_qty-columns"
                 ]
             ]
         ]
