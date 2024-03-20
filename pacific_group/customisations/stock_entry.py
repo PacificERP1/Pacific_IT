@@ -77,3 +77,25 @@ def make_packing_slip(source_name, target_doc=None):
 			})
 			
 	return doclist
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_supplier(doctype, txt, searchfield, start, page_len, filters):
+	condition=""
+	if txt:
+		condition = condition + "AND pr.supplier LIKE '%{0}%'".format(txt)
+	get_data = frappe.db.sql("""
+		SELECT pr.supplier 
+		FROM `tabPurchase Receipt` pr, `tabPurchase Receipt Item` pri, `tabBatch` bt 
+		WHERE bt.name = pri.batch_no 
+		AND pri.parenttype = 'Purchase Receipt' 
+		AND pr.docstatus = 1 
+		AND pri.parent = pr.name 
+		AND bt.name = '{batch_no}' 
+		{condition} 
+		GROUP BY pr.supplier
+	""".format(batch_no=filters.get("batch_no"),condition=condition))
+
+
+	return get_data

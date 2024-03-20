@@ -452,7 +452,8 @@ fixtures = [
                     "Production Plan Item-custom_port_details",
                     "Production Plan Item-custom_wt_gross",
                     "Production Plan Item-custom_port_name",
-                    "Material Request Plan Item-custom_total_stock_qty"
+                    "Material Request Plan Item-custom_total_stock_qty",
+                    "Stock Entry Detail-custom_supplier"
          
                 ]
             ]
@@ -590,7 +591,15 @@ fixtures = [
                     "Production Plan Item-bom_no-columns",
                     "Production Plan Item-planned_qty-columns",
                     "Material Request Plan Item-quantity-columns",
-                    "Material Request Plan Item-required_bom_qty-columns"
+                    "Material Request Plan Item-required_bom_qty-columns",
+                    "Stock Entry Detail-basic_rate-columns",
+                    "Stock Entry Detail-s_warehouse-columns",
+                    "Stock Entry Detail-batch_no-columns",
+                    "Stock Entry Detail-batch_no-in_list_view",
+                    "Stock Entry Detail-qty-columns",
+                    "Quotation-currency_and_price_list-collapsible",
+                    "Sales Order-currency_and_price_list-collapsible",
+                    "Sales Invoice-currency_and_price_list-collapsible"
                 ]
             ]
         ]

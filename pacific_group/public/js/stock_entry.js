@@ -30,7 +30,22 @@ frappe.ui.form.on('Stock Entry', {
 					filters: filters
 				}
 			}
-		})    
+		})  
+        frm.set_query('custom_supplier', 'items', function(doc, cdt, cdn) {
+			var item = locals[cdt][cdn];
+			if(!item.batch_no) {
+				frappe.throw(__("Please enter Batch No to get Batch Number"));
+			} else {
+                var filters = {
+                    'batch_no':item.batch_no
+                }
+
+				return {
+					query : "pacific_group.customisations.stock_entry.get_supplier",
+					filters: filters
+				}
+			}
+		})   
 	},
 
     onload(frm){
