@@ -33,6 +33,9 @@ def create_job_card(self,event):
 			doc.custom_slab_no_to=self.custom_slab_no_to
 			doc.custom_thickness=self.custom_thickness
 			doc.operation_id=self.operation_id
+			doc.custom_length=self.custom_length
+			doc.custom_width=self.custom_width
+			doc.custom_weight=self.custom_weight
 			for item in self.custom_stock_entry_serial_no:
 				if item.rework=="Yes":
 					doc.append("custom_stock_entry_serial_no",  {
@@ -98,7 +101,10 @@ def custom_create_job_card(work_order, row, enable_capacity_planning=False, auto
 							jc.custom_color as custom_color,
 							jc.custom_slab_no_from as custom_slab_no_from,
 							jc.custom_slab_no_to as custom_slab_no_to,
-							jc.custom_thickness as custom_thickness 		 
+							jc.custom_thickness as custom_thickness,
+							jc.custom_length as custom_length,
+							jc.custom_width as custom_width,
+							jc.custom_weight as custom_weight   		 
 						FROM 
 							`tabWork Order` wo
 						JOIN 
@@ -127,6 +133,9 @@ def custom_create_job_card(work_order, row, enable_capacity_planning=False, auto
 			"custom_slab_no_from":work_order_data[0].custom_slab_no_from if work_order_data else '',
 			"custom_slab_no_to":work_order_data[0].custom_slab_no_to if work_order_data else '',
 			"custom_thickness":work_order_data[0].custom_thickness if work_order_data else '',
+			"custom_length":work_order_data[0].custom_length if work_order_data else '',
+			"custom_width":work_order_data[0].custom_width if work_order_data else '',
+			"custom_weight":work_order_data[0].custom_weight if work_order_data else '',
 			"bom_no": work_order.bom_no,
 			"project": work_order.project,
 			"company": work_order.company,
