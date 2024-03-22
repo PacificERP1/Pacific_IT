@@ -23,7 +23,6 @@ def create_job_card(self,event):
 			doc.wip_warehouse=self.wip_warehouse
 			doc.production_item=self.production_item
 			doc.item_name=self.item_name
-			doc.for_quantity=flt(doc.for_quantity) + 1
 			doc.operation=self.operation
 			doc.workstation=self.workstation
 			doc.workstation_type=self.workstation_type
@@ -36,6 +35,7 @@ def create_job_card(self,event):
 			doc.custom_length=self.custom_length
 			doc.custom_width=self.custom_width
 			doc.custom_weight=self.custom_weight
+			for_qty=0
 			for item in self.custom_stock_entry_serial_no:
 				if item.rework=="Yes":
 					doc.append("custom_stock_entry_serial_no",  {
@@ -51,6 +51,7 @@ def create_job_card(self,event):
                     "width":item.width,
                     "rework":"No"
                     })
+			doc.for_quantity=flt(len(doc.custom_stock_entry_serial_no))	
 			doc.save()
 		if "Scrap" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
 			for item in self.custom_stock_entry_serial_no:
