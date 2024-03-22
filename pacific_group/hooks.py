@@ -188,7 +188,8 @@ override_whitelisted_methods = {
 	# "frappe.desk.doctype.event.event.get_events": "pacific_group.event.get_events"
     "erpnext.controllers.stock_controller.make_quality_inspections": "pacific_group.customisations.quality_inspection.quality_check",
     "erpnext.stock.doctype.delivery_note.delivery_note.make_packing_slip": "pacific_group.customisations.stock_entry.make_packing_slip",
-    "erpnext.manufacturing.doctype.work_order.work_order.make_stock_entry" : "pacific_group.whitelisted_func.stock_entry.make_stock_entry"
+    "erpnext.manufacturing.doctype.work_order.work_order.make_stock_entry" : "pacific_group.whitelisted_func.stock_entry.make_stock_entry",
+    "erpnext.controllers.accounts_controller.update_child_qty_rate" : "pacific_group.whitelisted_func.account_controller.custom_update_child_qty_rate"
 }
 #
 # each overriding function accepts a `data` argument;

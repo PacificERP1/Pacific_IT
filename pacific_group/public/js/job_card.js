@@ -121,7 +121,7 @@ frappe.ui.form.on('Job Card', {
         
 
                                                     frm.refresh_field('custom_stock_entry_serial_no');
-                                                    frappe.msgprint('Serial numbers created successfully.');
+                                                    frm.save()
                                                 }
                                             }
                                         });
