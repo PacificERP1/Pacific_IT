@@ -49,14 +49,24 @@ def create_job_card(self,event):
                     "qty":item.qty,
                     "length":item.length,
                     "width":item.width,
-                    "rework":"No"
+                    "rework":"No",
+					"grade":item.grade,
+					"weight":item.weight
                     })
 			doc.for_quantity=flt(len(doc.custom_stock_entry_serial_no))	
 			doc.save()
-		if "Scrap" in list(map(lambda x: x.get("rework"),self.custom_stock_entry_serial_no)):
-			for item in self.custom_stock_entry_serial_no:
-				if item.rework=="Scrap":
-					frappe.db.set_value("Serial No",item.slab_no,"custom_is_scrap",1)	
+		for item in self.custom_stock_entry_serial_no:
+			if item.rework in ["No","Scrap"]:
+				frappe.db.set_value("Serial No",item.slab_no,{
+												  "custom_length":item.get("length"),
+												  "custom_width":item.get("width"),
+												  "custom_weight":item.get("weight"),
+												  "custom_grade":item.get("grade"),
+												  "custom_remarks":item.get("remarks"),
+												  "custom_defects":item.get("defects"),
+												  "custom_thickness":item.get("thickness"),
+												  "custom_color_code":item.get("color_code_name"),
+												  "custom_is_scrap":1 if item.get("rework")=="Scrap" else 0,})
 
            
 #override update work order for process loss qty set be 0
