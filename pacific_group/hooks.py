@@ -454,7 +454,17 @@ fixtures = [
                     "Production Plan Item-custom_wt_gross",
                     "Production Plan Item-custom_port_name",
                     "Material Request Plan Item-custom_total_stock_qty",
-                    "Stock Entry Detail-custom_supplier"
+                    "Stock Entry Detail-custom_supplier",
+                    "Serial No-custom_grade",
+                    "Serial No-custom_remarks",
+                    "Serial No-custom_column_break_xrukn",
+                    "Serial No-custom_defects",
+                    "Serial No-custom_weight",
+                    "Serial No-custom_width",
+                    "Serial No-custom_length",
+                    "Serial No-custom_section_break_dfwvv",
+                    "Packing Slip Item-custom_serial_no",
+                    "Packing Slip Item-custom_grade"
          
                 ]
             ]
