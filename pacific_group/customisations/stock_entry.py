@@ -4,6 +4,7 @@ from frappe import _
 from frappe.utils import cint, flt
 from frappe.model.mapper import get_mapped_doc
 from erpnext.controllers.item_variant import ItemTemplateCannotHaveStock
+from collections import defaultdict
 
 
 @frappe.whitelist()
@@ -69,16 +70,19 @@ def make_packing_slip(source_name, target_doc=None):
 
 	items = doclist.items
 	doclist.items = []
+	delivery_note_data=frappe.get_all("Delivery Note Item",{"parent":source_name,"parenttype":"Delivery Note"},["item_code","batch_no","serial_no","packed_qty"])
+	delivery_note_data=merged_data(delivery_note_data)
 	for item in items:
 		for i in range(int(item.get('qty'))):
 			doclist.append('items',{
 				"item_code":item.get('item_code'),
-				"quantity":item.get('quantity')/item.get('qty'),
+				"quantity":item.get('quantity'),
 				"qty":1,
 				'description' : item.get('description'),
 				"dn_detail":item.get('dn_detail'),
-			})
-			
+				"batch_no":item.get('batch_no'),
+				"custom_serial_no":get_serial_no(item.get('item_code'),item.get('batch_no'),delivery_note_data) if delivery_note_data and item.get('batch_no') else ""
+			})			
 	return doclist
 
 
@@ -152,3 +156,45 @@ def custom_validate_item(self):
 		)
 
 	self.stock_uom = item_det.stock_uom
+
+
+def extract_serial_numbers(data):
+    serial_numbers = [s.strip() for s in data.split('\n') if s.strip()]
+    return serial_numbers
+
+
+def get_serial_no(item_code,batch,delevered_data):
+	filtered_data = [item for item in delevered_data if item.get('item_code') == item_code and item.get('batch_no') == batch]
+	if filtered_data:
+		current_qty=filtered_data[0]["next_serial_no"]
+		filtered_data[0]["next_serial_no"]=current_qty+1
+		return filtered_data[0]["serial_no"][current_qty]
+
+def merged_data(delivery_data):
+	grouped_data = defaultdict(list)
+	for item in delivery_data:
+		key = (item['item_code'], item['batch_no'])
+		grouped_data[key].append(item)
+
+	merged_data = []
+	for key, items in grouped_data.items():
+		if len(items) == 1:
+			serial_list_str=items[0]["serial_no"]
+			items[0]["next_serial_no"]=0
+			items[0]["serial_no"]=extract_serial_numbers(serial_list_str)
+			merged_data.append(items[0])
+			
+		else:
+			merged_serial_no = []
+			for item in items:
+				serial_list=[s.strip() for s in item['serial_no'].split('\n') if s.strip()]
+				merged_serial_no.extend(serial_list)
+			merged_item = {
+				'item_code': key[0],
+				'batch_no': key[1],
+				'serial_no': merged_serial_no,
+				'next_serial_no':0,
+				'packed_qty': items[0]['packed_qty']
+			}
+			merged_data.append(merged_item)
+	return merged_data	

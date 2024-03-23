@@ -464,7 +464,11 @@ fixtures = [
                     "Serial No-custom_length",
                     "Serial No-custom_section_break_dfwvv",
                     "Packing Slip Item-custom_serial_no",
-                    "Packing Slip Item-custom_grade"
+                    "Packing Slip Item-custom_grade",
+                    "Packing Slip Item-custom_width",
+                    "Packing Slip Item-custom_lenght",
+                    "Packing Slip-custom_samples",
+                    "Packing Slip-custom_sample_items"
          
                 ]
             ]
@@ -611,7 +615,10 @@ fixtures = [
                     "Stock Entry Detail-qty-columns",
                     "Quotation-currency_and_price_list-collapsible",
                     "Sales Order-currency_and_price_list-collapsible",
-                    "Sales Invoice-currency_and_price_list-collapsible"
+                    "Sales Invoice-currency_and_price_list-collapsible",
+                    "Packing Slip Item-batch_no-read_only",
+                    "Packing Slip Item-item_code-read_only",
+                    "Packing Slip Item-qty-read_only"
                 ]
             ]
         ]
