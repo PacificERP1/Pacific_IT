@@ -32,22 +32,36 @@ frappe.ui.form.on('Stock Entry', {
                
                 let scrap_serial_no=""
                 let fineshed_serial_no=""
+                let finesh_qty=0
+                let scrap_qty=0
+                for (let item_data of  frm.doc.items){
+                    if(item_data.is_finished_item && r.message.finesh_items){
+                        finesh_qty=item_data.qty
+                    }
+                    else if (item_data.is_scrap_item && r.message.scrap_items){
+                        scrap_qty=item_data.qty
+                    }
+                }
                 for(let serial_no_data in r.message.scrap_items){
+                    if (serial_no_data<=scrap_qty){
        
                     scrap_serial_no+=r.message.scrap_items[serial_no_data].slab_no + "\n"
                     if ((r.message.scrap_items).length===serial_no_data){
                         scrap_serial_no = scrap_serial_no.slice(0, -1);
                        var batch_no_1=r.message.scrap_items[serial_no_data].batch_no
                     }
+                }
             
                 }
                 for(let serial_no_finesh in r.message.finesh_items){
+                    if (serial_no_finesh <=finesh_qty){
        
                     fineshed_serial_no+=r.message.finesh_items[serial_no_finesh].slab_no + "\n"
                     if ((r.message.finesh_items).length===serial_no_finesh){
                         fineshed_serial_no = fineshed_serial_no.slice(0, -1);
                        var batch_no_1=r.message.finesh_items[serial_no_finesh].batch_no
                     }
+                }
             
                 }
 
@@ -164,51 +178,13 @@ function update_items(frm) {
 
 frappe.ui.form.on('Stock Entry Detail', {
     fetch_serial_no(frm,cdt,cdn){
-        var d = locals[cdt][cdn];
-		if(d.item_code) {
-			var args = {
-				'item_code'			: d.item_code,
-				'warehouse'			: cstr(d.s_warehouse) || cstr(d.t_warehouse),
-				'transfer_qty'		: d.transfer_qty,
-				'serial_no'		: d.serial_no,
-				'batch_no'      : d.batch_no,
-				'bom_no'		: d.bom_no,
-				'expense_account'	: d.expense_account,
-				'cost_center'		: d.cost_center,
-				'company'		: frm.doc.company,
-				'qty'			: d.qty,
-				'voucher_type'		: frm.doc.doctype,
-				'voucher_no'		: d.name,
-				'allow_zero_valuation': 1,
-			};
-
-			return frappe.call({
-				doc: frm.doc,
-				method: "get_item_details",
-				args: args,
-				callback: function(r) {
-					if(r.message) {
-						var d = locals[cdt][cdn];
-						$.each(r.message, function(k, v) {
-							if (v) {
-								frappe.model.set_value(cdt, cdn, k, v); // qty and it's subsequent fields weren't triggered
-							}
-						});
-						refresh_field("items");
-
-						let no_batch_serial_number_value = !d.serial_no;
-						if (d.has_batch_no && !d.has_serial_no) {
-							// check only batch_no for batched item
-							no_batch_serial_number_value = !d.batch_no;
-						}
-
-						if (no_batch_serial_number_value && !frappe.flags.hide_serial_batch_dialog) {
-							erpnext.stock.select_batch_and_serial_no(frm, d);
-						}
-					}
-				}
-			});
-		}
+        var item_data = locals[cdt][cdn];
+        if (item_data.batch_no && item_data.item_code){
+            update_batch_serial_no_items(item_data)
+        }
+        else{
+            frappe.throw("Please check item or batch no")
+        }
        
 
     }
@@ -216,3 +192,37 @@ frappe.ui.form.on('Stock Entry Detail', {
 
 
 
+function update_batch_serial_no_items(item_data) {
+    if(item_data.batch_no) {
+        let filters={'batch_no': ["in", [item_data.batch_no]],'item_code':["in",[item_data.item_code]]}
+        if (!item_data.is_finished_item && !item_data.is_scrap_item){
+            filters['warehouse']= ["in",[item_data.s_warehouse]]
+            filters['status']=["in",["Active"]]
+        }
+        else{
+            filters['status']=["in",["Inactive"]]
+            filters['warehouse']= ["in",[""]]
+        }
+
+        frappe.db.get_list("Serial No", {
+            filters: filters,
+            fields: ["batch_no", "name"],
+            limit: item_data.qty 
+        }).then((r) => {
+            if(r){
+                let fineshed_serial_no=""
+                for(let serial_no_data in r){
+       
+                    fineshed_serial_no+=r[serial_no_data].name + "\n"
+                    if (r.length===serial_no_data){
+                        fineshed_serial_no = fineshed_serial_no.slice(0, -1);
+                    }
+            
+                }
+                frappe.model.set_value(item_data.doctype, item_data.name, "serial_no", fineshed_serial_no);
+                frappe.model.set_value(item_data.doctype, item_data.name, "qty", r.length);
+            }
+
+        })
+    }
+}
