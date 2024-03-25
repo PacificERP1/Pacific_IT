@@ -108,14 +108,27 @@ erpnext.utils.update_child_items = function(opts) {
 		precision: get_precision("rate"),
 		onchange :function(){
 			if (frm.doc.doctype != 'Sales Order') return;
-			const docname = this.doc.docname;
-			cur_dialog.fields_dict.trans_items.df.data.some(doc => {
-				if (doc.docname == docname) {
-					doc.area_rate = doc.rate/doc.quantity;
-					cur_dialog.fields_dict.trans_items.grid.refresh();
-					return true;
+			frappe.call({
+				method: "erpnext.stock.get_item_details.get_conversion_factor",
+				args: { item_code: this.doc.item_code, uom: this.doc.uom_factor },
+				callback: r => {
+					if(!r.exc) {
+						if (this.doc.quantity == r.message.conversion_factor) return;
+						const docname = this.doc.docname;
+						cur_dialog.fields_dict.trans_items.df.data.some(doc => {
+							if (doc.docname == docname) {
+								doc.quantity=doc.qty * r.message.conversion_factor
+								doc.area_rate = doc.rate/r.message.conversion_factor;
+								cur_dialog.fields_dict.trans_items.grid.refresh();
+								return true;
+							}
+						})
+					}
+					else{
+					frappe.throw("Please check the UOM Factor in item")
 				}
-			})
+			}
+		});
 		}
 	}
 ];
@@ -138,8 +151,8 @@ erpnext.utils.update_child_items = function(opts) {
 							const docname = this.doc.docname;
 							cur_dialog.fields_dict.trans_items.df.data.some(doc => {
 								if (doc.docname == docname) {
-									doc.quantity = r.message.conversion_factor;
-									doc.rate = doc.area_rate * r.message.conversion_factor;
+									doc.quantity = doc.qty * r.message.conversion_factor;
+									doc.rate = doc.area_rate *  r.message.conversion_factor;
 									doc.area_rate = doc.rate/r.message.conversion_factor;
 									cur_dialog.fields_dict.trans_items.grid.refresh();
 									return true;
@@ -164,14 +177,27 @@ erpnext.utils.update_child_items = function(opts) {
 			label: __('Rate per (SQFT/SQM)'),
 			precision: get_precision("area_rate"),
 			onchange: function () {
-				const docname = this.doc.docname;
-				cur_dialog.fields_dict.trans_items.df.data.some(doc => {
-					if (doc.docname == docname) {
-						doc.rate = this.doc.area_rate * this.doc.quantity;
-						cur_dialog.fields_dict.trans_items.grid.refresh();
-						return true;
+				frappe.call({
+					method: "erpnext.stock.get_item_details.get_conversion_factor",
+					args: { item_code: this.doc.item_code, uom: this.doc.uom_factor },
+					callback: r => {
+						if(!r.exc) {
+							if (this.doc.quantity == r.message.conversion_factor) return;
+							const docname = this.doc.docname;
+							cur_dialog.fields_dict.trans_items.df.data.some(doc => {
+								if (doc.docname == docname) {
+									doc.quantity = doc.qty * r.message.conversion_factor;
+									doc.rate = doc.area_rate * r.message.conversion_factor;
+									cur_dialog.fields_dict.trans_items.grid.refresh();
+									return true;
+								}
+							})
+						}
+						else{
+							frappe.throw("Please check the UOM Factor in item")
+						}
 					}
-				})
+				});	
 			}
 		}
 		fields.push(qty_sqmt)

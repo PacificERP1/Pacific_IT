@@ -76,7 +76,7 @@ def make_packing_slip(source_name, target_doc=None):
 		for i in range(int(item.get('qty'))):
 			doclist.append('items',{
 				"item_code":item.get('item_code'),
-				"quantity":item.get('quantity'),
+				"quantity":item.get('quantity')/item.get('qty'),
 				"qty":1,
 				'description' : item.get('description'),
 				"dn_detail":item.get('dn_detail'),

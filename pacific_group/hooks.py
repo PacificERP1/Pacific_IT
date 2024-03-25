@@ -468,7 +468,8 @@ fixtures = [
                     "Packing Slip Item-custom_width",
                     "Packing Slip Item-custom_lenght",
                     "Packing Slip-custom_samples",
-                    "Packing Slip-custom_sample_items"
+                    "Packing Slip-custom_sample_items",
+                    "Packing Slip Item-custom_thickness"
          
                 ]
             ]

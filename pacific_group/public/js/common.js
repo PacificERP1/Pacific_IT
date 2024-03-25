@@ -17,23 +17,24 @@ function comman_area_rate() {
         })
 
         frappe.ui.form.on(route[1]+" Item", {
+            
+            qty (frm, cdt, cdn) {
+                get_area_rate(frm, cdt, cdn);
 
+            },
+            uom_factor (frm, cdt, cdn) {
+                get_area_rate(frm, cdt, cdn);
+            },
             area_rate (frm, cdt, cdn) {
-                let item_row = frappe.model.get_doc(cdt, cdn);
-                if (item_row.area_rate){
-                    frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate *  item_row.quantity));   
-                }
+                actual_rate(frm ,cdt ,cdn);
             },
 
             uom_factor (frm, cdt, cdn) {
-                factor_triger(frm, cdt, cdn);
+                get_area_rate(frm, cdt, cdn);
             },
 
             rate (frm, cdt, cdn) {
-                let item_row = frappe.model.get_doc(cdt, cdn);
-                if(item_row.rate){
-                    frappe.model.set_value(cdt, cdn, 'area_rate', (item_row.rate /  item_row.quantity));
-                }
+                get_area_rate(frm, cdt, cdn);
             }
         })
     }
@@ -41,21 +42,16 @@ function comman_area_rate() {
 
 frappe.router.on('change', comman_area_rate)
 
-let factor_triger = (frm, cdt, cdn) => {
+let get_area_rate = (frm, cdt, cdn) => {
     let item_row = frappe.model.get_doc(cdt, cdn);
     
     frappe.db.get_doc('Item', item_row.item_code).then(doc => {
         var u_fac = doc.uoms.filter(u => u.uom === item_row.uom_factor)
 
         if (item_row.uom_factor) {          
-            if (u_fac.length !== 0) {
-                frappe.model.set_value(cdt, cdn, 'quantity', (u_fac[0].conversion_factor));
-                if (item_row.area_rate){
-                    frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate *  u_fac[0].conversion_factor));   
-                }
-                if(item_row.rate){
-                    frappe.model.set_value(cdt, cdn, 'area_rate', (item_row.rate /  u_fac[0].conversion_factor));
-                }
+            if (u_fac.length !== 0 && item_row.rate) {                
+                frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
+                frappe.model.set_value(cdt, cdn, 'area_rate', (item_row.rate / u_fac[0].conversion_factor));
             }
 
             else {
@@ -64,6 +60,24 @@ let factor_triger = (frm, cdt, cdn) => {
         }
     })
 };
+
+let actual_rate = (frm,cdt,cdn) =>{
+    let item_row = frappe.model.get_doc(cdt, cdn);
+    frappe.db.get_doc('Item', item_row.item_code).then(doc => {
+        var u_fac = doc.uoms.filter(u => u.uom === item_row.uom_factor)
+
+        if (item_row.uom_factor) {          
+            if (u_fac.length !== 0) {                
+                frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
+                frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate * u_fac[0].conversion_factor));
+            }
+
+            else {
+                frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
+            }
+        }
+    })
+}
 
 erpnext.taxes_and_totals.prototype.calculate_totals = function(){
     var me = this;
