@@ -1,4 +1,9 @@
 frappe.ui.form.on("Packing Slip", {
+	onload :frm => {
+		if(frm.doc.__islocal && frm.doc.delivery_note){
+			frm.save()
+		}
+	},
     refresh : frm => {
         frm.fields_dict.items.grid.add_custom_button(__('Add Item In Crate'), () =>{
 			let set_rows = []
@@ -37,6 +42,7 @@ frappe.ui.form.on("Packing Slip", {
 							frappe.model.set_value(row.doctype, row.name, 'crate_dimension', crate_dimension)
 						})
 						d.hide()
+						frm.save()
 					}
 				});
 				d.show()
