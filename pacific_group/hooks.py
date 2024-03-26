@@ -101,6 +101,13 @@ doctype_js = {
 # permission_query_conditions = {
 #	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
+permission_query_conditions = {
+    "Lead": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_lead_list",
+    "Customer": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_customer_list",
+    "Opportunity": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_opportunity_list",
+    "Quotation": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_quotation_list",
+    "Sales Order": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_sales_order_list",
+}
 #
 # has_permission = {
 #	"Event": "frappe.desk.doctype.event.event.has_permission",
