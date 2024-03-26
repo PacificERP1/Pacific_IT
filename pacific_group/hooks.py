@@ -151,6 +151,9 @@ doc_events = {
          },
     "Sales Invoice":{
          "validate" : "pacific_group.customisations.sales_invoice.validate"
+         },
+    "Packing Slip":{
+         "validate" : "pacific_group.customisations.packing_slip.validate"
          }
     
 }
@@ -469,7 +472,9 @@ fixtures = [
                     "Packing Slip Item-custom_lenght",
                     "Packing Slip-custom_samples",
                     "Packing Slip-custom_sample_items",
-                    "Packing Slip Item-custom_thickness"
+                    "Packing Slip Item-custom_thickness",
+                    "Packing Slip-custom_net_area_sqmt",
+                    "Packing Slip Item-custom_crate_weight"
          
                 ]
             ]
