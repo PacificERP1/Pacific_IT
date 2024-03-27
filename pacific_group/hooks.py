@@ -481,7 +481,8 @@ fixtures = [
                     "Packing Slip-custom_sample_items",
                     "Packing Slip Item-custom_thickness",
                     "Packing Slip-custom_net_area_sqmt",
-                    "Packing Slip Item-custom_crate_weight"
+                    "Packing Slip Item-custom_crate_weight",
+                    "Sales Person-custom_user"
          
                 ]
             ]
