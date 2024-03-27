@@ -107,6 +107,9 @@ permission_query_conditions = {
     "Opportunity": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_opportunity_list",
     "Quotation": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_quotation_list",
     "Sales Order": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_sales_order_list",
+    "Sales Person": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_sales_person_list",
+    "Address": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_address_list",
+    "Contact": "pacific_group.customisations.permission_query.get_permission_query_conditions_for_contact_list"
 }
 #
 # has_permission = {

@@ -74,6 +74,48 @@ def get_permission_query_conditions_for_sales_order_list(user):
             return """`tabSales Order`.owner IN  {list}""".format(list=tuple(all_data))
         else:
             return """`tabSales Order`.owner = '{list}' """.format(list=all_data[0])
+
+# permission query for the Contact doctype
+def get_permission_query_conditions_for_contact_list(user):
+    if not user:
+        user = frappe.session.user
+    if "System Manager" and "Admin" in frappe.get_roles(user):
+        return None
+    if "Sales User" in frappe.get_roles(user):
+        sales_user=frappe.get_doc("Sales Person",{"custom_user":frappe.session.user})
+        all_data=get_sales_hierarchy(sales_user.name)
+        if len(all_data) > 1:
+            return """`tabContact`.owner IN  {list}""".format(list=tuple(all_data))
+        else:
+            return """`tabContact`.owner = '{list}' """.format(list=all_data[0])
+
+# permission query for the Address doctype
+def get_permission_query_conditions_for_address_list(user):
+    if not user:
+        user = frappe.session.user
+    if "System Manager" and "Admin" in frappe.get_roles(user):
+        return None
+    if "Sales User" in frappe.get_roles(user):
+        sales_user=frappe.get_doc("Sales Person",{"custom_user":frappe.session.user})
+        all_data=get_sales_hierarchy(sales_user.name)
+        if len(all_data) > 1:
+            return """`tabAddress`.owner IN  {list}""".format(list=tuple(all_data))
+        else:
+            return """`tabAddress`.owner = '{list}' """.format(list=all_data[0])
+
+# permission query for the Sales Person doctype
+def get_permission_query_conditions_for_sales_person_list(user):
+    if not user:
+        user = frappe.session.user
+    if "System Manager" and "Admin" in frappe.get_roles(user):
+        return None
+    if "Sales User" in frappe.get_roles(user):
+        sales_user=frappe.get_doc("Sales Person",{"custom_user":frappe.session.user})
+        all_data=get_sales_hierarchy(sales_user.name)
+        if len(all_data) > 1:
+            return """`tabSales Person`.owner IN  {list}""".format(list=tuple(all_data))
+        else:
+            return """`tabSales Person`.owner = '{list}' """.format(list=all_data[0])                        
         
 
 def get_sales_hierarchy(user_id):
