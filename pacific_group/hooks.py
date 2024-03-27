@@ -632,7 +632,8 @@ fixtures = [
                     "Sales Invoice-currency_and_price_list-collapsible",
                     "Packing Slip Item-batch_no-read_only",
                     "Packing Slip Item-item_code-read_only",
-                    "Packing Slip Item-qty-read_only"
+                    "Packing Slip Item-qty-read_only",
+                    "Delivery Note-lr_no-label"
                 ]
             ]
         ]
@@ -663,7 +664,8 @@ fixtures = [
                     "Sales Invoice Without GST (Customer Side)",
                     "Sales Invoice Without GST(Without customer info.)",
                     "Sales Invoice With GST(Without customer info.)",
-                    "Sales Invoice With GST (Customer Side)"
+                    "Sales Invoice With GST (Customer Side)",
+                    "Packing Slip"
                 ]
             ]
         ]
