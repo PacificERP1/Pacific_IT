@@ -5,8 +5,9 @@ frappe.ui.form.on('Stock Entry', {
     setup(frm) {
         frm.set_query('batch_no', 'items', function(doc, cdt, cdn) {
 			var item = locals[cdt][cdn];
-			if(!item.custom_supplier || !item.s_warehouse) {
-				frappe.throw(__("Please enter supplier and source warehouse to get Batch Number"));
+            if (item.custom_supplier ){
+			if(!item.s_warehouse) {
+				frappe.throw(__("Please enter source warehouse to get Batch Number"));
 			} else {
                 var filters = {
                     'warehouse':item.s_warehouse,
@@ -19,6 +20,34 @@ frappe.ui.form.on('Stock Entry', {
 					filters: filters
 				}
 			}
+        }
+        else{
+            if(!item.item_code) {
+				frappe.throw(__("Please enter Item Code to get Batch Number"));
+			} else {
+				if (in_list(["Material Transfer for Manufacture", "Manufacture", "Repack", "Send to Subcontractor"], doc.purpose)) {
+					var filters = {
+						'item_code': item.item_code,
+						'posting_date': frm.doc.posting_date || frappe.datetime.nowdate()
+					}
+				} else {
+					var filters = {
+						'item_code': item.item_code
+					}
+				}
+
+				// User could want to select a manually created empty batch (no warehouse)
+				// or a pre-existing batch
+				if (frm.doc.purpose != "Material Receipt") {
+					filters["warehouse"] = item.s_warehouse || item.t_warehouse;
+				}
+
+				return {
+					query : "erpnext.controllers.queries.get_batch_no",
+					filters: filters
+				}
+			}
+        }
 		})   
 	},
 
