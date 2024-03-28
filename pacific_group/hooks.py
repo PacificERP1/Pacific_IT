@@ -636,7 +636,13 @@ fixtures = [
                     "Packing Slip Item-batch_no-read_only",
                     "Packing Slip Item-item_code-read_only",
                     "Packing Slip Item-qty-read_only",
-                    "Delivery Note-lr_no-label"
+                    "Delivery Note-lr_no-label",
+                    "Quotation-customer_address-reqd",
+                    "Quotation-shipping_address_name-reqd",
+                    "Sales Order-customer_address-reqd",
+                    "Sales Order-shipping_address_name-reqd",
+                    "Delivery Note-customer_address-reqd",
+                    "Delivery Note-shipping_address_name-reqd"
                 ]
             ]
         ]
