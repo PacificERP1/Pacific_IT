@@ -8,6 +8,14 @@ frappe.ui.form.on("Sales Invoice", {
 			}
 		})
     },
+    refresh(frm){
+        if (! frappe.user.has_role("Admin") || (! frappe.user.has_role("Sales Master Manager")) && frappe.session.user!="Administrator"){
+            let hidden_field = ['section_break2']
+            hidden_field.map(field => {
+                frm.set_df_property(field, 'hidden', 1)
+            })            
+        }
+    }
 }) 
 frappe.ui.form.on("Services Items", {
     service_charges (frm, cdt, cdn) {

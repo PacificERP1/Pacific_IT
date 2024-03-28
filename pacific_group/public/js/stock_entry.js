@@ -3,13 +3,15 @@
 
 frappe.ui.form.on('Stock Entry', {
     setup(frm) {
-        frm.set_query('custom_supplier', 'items', function(doc, cdt, cdn) {
+        frm.set_query('batch_no', 'items', function(doc, cdt, cdn) {
 			var item = locals[cdt][cdn];
-			if(!item.batch_no) {
-				frappe.throw(__("Please enter Batch No to get Batch Number"));
+			if(!item.custom_supplier || !item.s_warehouse) {
+				frappe.throw(__("Please enter supplier and source warehouse to get Batch Number"));
 			} else {
                 var filters = {
-                    'batch_no':item.batch_no
+                    'warehouse':item.s_warehouse,
+                    'item_code':item.item_code,
+                    'supplier':item.custom_supplier
                 }
 
 				return {

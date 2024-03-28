@@ -90,19 +90,41 @@ def make_packing_slip(source_name, target_doc=None):
 @frappe.validate_and_sanitize_search_inputs
 def get_supplier(doctype, txt, searchfield, start, page_len, filters):
 	condition=""
+	condition1=""
 	if txt:
-		condition = condition + "AND pr.supplier LIKE '%{0}%'".format(txt)
+		condition = condition + "AND pri.batch_no LIKE '%{0}%'".format(txt)
+		condition1 = condition1 + "AND sri.batch_no LIKE '%{0}%'".format(txt)
 	get_data = frappe.db.sql("""
-		SELECT pr.supplier 
-		FROM `tabPurchase Receipt` pr, `tabPurchase Receipt Item` pri, `tabBatch` bt 
-		WHERE bt.name = pri.batch_no 
-		AND pri.parenttype = 'Purchase Receipt' 
+		SELECT pri.batch_no 
+		FROM `tabPurchase Receipt` pr, `tabPurchase Receipt Item` pri 
+		WHERE pri.parenttype = 'Purchase Receipt' 
 		AND pr.docstatus = 1 
+		And pri.item_code='{item_code}' 
+		ANd pri.warehouse='{warehouse}' 		  
 		AND pri.parent = pr.name 
-		AND bt.name = '{batch_no}' 
+		AND pr.supplier = '{supplier}' 
 		{condition} 
-		GROUP BY pr.supplier
-	""".format(batch_no=filters.get("batch_no"),condition=condition))
+		GROUP BY pri.batch_no
+	""".format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),condition=condition))
+	get_stock = frappe.db.sql("""
+		SELECT sri.batch_no 
+		FROM `tabStock Reconciliation Item` sri 
+		INNER JOIN `tabStock Reconciliation` sr ON sri.parent = sr.name 
+		WHERE sr.docstatus = 1 
+		AND sri.warehouse = '{warehouse}' 
+		AND sr.custom_supplier = '{supplier}' 
+		AND sri.item_code = '{item_code}' 
+		{condition1} 
+		GROUP BY sri.batch_no
+	""".format(
+		warehouse=filters.get("warehouse"),
+		item_code=filters.get("item_code"),
+		supplier=filters.get("supplier"),
+		condition1=condition1
+	))
+	for data in get_stock:
+		if data not in get_data:
+			get_data=get_data+ (data,)
 
 
 	return get_data
