@@ -45,6 +45,8 @@ doctype_js = {
     "Work Order" : "public/js/work_order.js",
     "Job Card" : "public/js/job_card.js",
     "Lead" : "public/js/lead.js",
+    "Customer" : "public/js/customer.js",
+    "Delivery Note" : "public/js/delivery_note.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -164,7 +166,10 @@ doc_events = {
          },
     "Packing Slip":{
          "validate" : "pacific_group.customisations.packing_slip.validate"
-         }
+         },
+    "Delivery Note":{
+         "on_submit" : "pacific_group.customisations.delivery_note.on_submit"
+         }     
     
 }
 
@@ -485,8 +490,8 @@ fixtures = [
                     "Packing Slip Item-custom_thickness",
                     "Packing Slip-custom_net_area_sqmt",
                     "Packing Slip Item-custom_crate_weight",
-                    "Sales Person-custom_user"
-         
+                    "Sales Person-custom_user",
+                    "Stock Reconciliation-custom_supplier"
                 ]
             ]
         }

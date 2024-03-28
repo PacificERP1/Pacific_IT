@@ -5,6 +5,11 @@ frappe.ui.form.on("Packing Slip", {
 		}
 	},
     refresh : frm => {
+		cur_frm.fields_dict['items'].grid.cannot_add_rows=true
+		setTimeout(()=>{
+			$('.btn.btn-xs.btn-danger.grid-remove-rows').hide()
+			frm.fields_dict['items'].grid.wrapper.find('.grid-delete-row').addClass('hide');
+		},2000)
         frm.fields_dict.items.grid.add_custom_button(__('Add Item In Crate'), () =>{
 			let set_rows = []
 			frm.fields_dict.items.$wrapper.find('.grid-row-check').each((idx,row) => {
