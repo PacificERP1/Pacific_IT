@@ -647,7 +647,9 @@ fixtures = [
                     "Sales Order-customer_address-reqd",
                     "Sales Order-shipping_address_name-reqd",
                     "Delivery Note-customer_address-reqd",
-                    "Delivery Note-shipping_address_name-reqd"
+                    "Delivery Note-shipping_address_name-reqd",
+                    "Sales Invoice-lr_no-hidden",
+                    "Sales Invoice-lr_no-label"
                 ]
             ]
         ]
