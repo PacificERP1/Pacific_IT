@@ -1,6 +1,8 @@
 
 frappe.ui.form.on('Job Card', {
     refresh:function(frm){
+        frm.fields_dict['custom_stock_entry_serial_no'].grid.cannot_add_rows=true
+        $('.btn.btn-xs.btn-danger.grid-remove-rows').hide()
         frm.set_df_property('operation_row_number', 'reqd', 0);
         frappe.db.get_value("Operation",frm.doc.operation,"custom_is_rework").then(get_remark_value=>{
             if (! get_remark_value.message.custom_is_rework){
@@ -232,3 +234,9 @@ function reset_grid_stock_entry_serial_no(frm){
 
 }
         
+frappe.ui.form.on('Stock Entry Serial No', {
+	form_render(frm, cdt, cdn){
+        frm.fields_dict['custom_stock_entry_serial_no'].grid.wrapper.find('.grid-delete-row').addClass('hide');
+        frm.fields_dict['custom_stock_entry_serial_no'].grid.wrapper.find('.grid-move-row').addClass('hide')
+    }
+})
