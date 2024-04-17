@@ -1,13 +1,14 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:GE-{DD}-{MM}-{YYYY}-{#####}",
+ "autoname": "naming_series:",
  "creation": "2023-07-24 13:59:13.763603",
  "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "location",
   "po_no",
   "invoice_no",
@@ -124,12 +125,19 @@
    "fieldname": "gate_entry_date",
    "fieldtype": "Date",
    "label": "Gate Entry Date"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "GE-.{financial_year}.-.#####",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-04 12:43:40.939759",
+ "modified": "2024-04-17 13:04:38.442778",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Gate Entry",
