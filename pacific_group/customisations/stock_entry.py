@@ -219,4 +219,21 @@ def merged_data(delivery_data):
 				'packed_qty': items[0]['packed_qty']
 			}
 			merged_data.append(merged_item)
-	return merged_data	
+	return merged_data
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_supplier_list(doctype, txt, searchfield, start, page_len, filters):
+	ledger_list=frappe.get_all("Stock Ledger Entry",{"item_code":filters.get("item_code"),"voucher_type":["in",["Stock Reconciliation","Purchase Receipt"]]},["voucher_type","voucher_no","warehouse"],group_by="voucher_no")
+	supplier_list=[]
+	for data in ledger_list:
+		new_tuple=[]
+		supplier_field= "supplier" if data.voucher_type=="Purchase Receipt" else "custom_supplier"
+		if txt:
+			supplier=frappe.db.get_value(data.voucher_type,{supplier_field: ['like', f'%{txt}%'],"name":data.voucher_no},supplier_field)
+		else:
+			supplier=frappe.db.get_value(data.voucher_type,data.voucher_no,supplier_field)
+		if supplier:
+			new_tuple.append(supplier)
+			supplier_list.append(tuple(new_tuple))
+	return tuple(supplier_list)	
