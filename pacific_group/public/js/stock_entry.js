@@ -48,7 +48,16 @@ frappe.ui.form.on('Stock Entry', {
 				}
 			}
         }
-		})   
+		})
+        frm.set_query('custom_supplier', 'items', function(doc, cdt, cdn) {
+            var item = locals[cdt][cdn];
+            if (item.item_code){
+                return {
+					query : "pacific_group.customisations.stock_entry.get_supplier_list",
+					filters: {'item_code': item.item_code}
+				} 
+            }
+        })    
 	},
 
     onload(frm){
