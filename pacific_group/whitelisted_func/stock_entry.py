@@ -95,19 +95,23 @@ def make_stock_entry(work_order_id, purpose, qty=None):
 
 
 def append_items_to_stock_entry(stock_entry, custom_item_details_no):
+    for item_data in stock_entry.items:
+        if stock_entry.work_order:
+            item_data.custom_wo_qty = item_data.qty
+
     items = stock_entry.get("items", [])
 
     for custom_item_detail in custom_item_details_no.get("custom_item_details_no", []):
         item_batch = frappe.new_doc("Stock Entry Detail")
         set_common_item_properties(item_batch, stock_entry, custom_item_detail)
-        items.append(item_batch)
+        items.append(item_batch)    
 
     stock_entry.set("items", items)
 
 
 
 
-def set_common_item_properties(item, stock_entry, item_detail):  
+def set_common_item_properties(item, stock_entry, item_detail):
     item.item_code = item_detail.get("item_code")
     item.serial_no = item_detail.get("slab_no")
     item.batch_no = item_detail.get("batch_no")
