@@ -57,6 +57,13 @@ frappe.ui.form.on('Stock Entry', {
 					filters: {'item_code': item.item_code}
 				} 
             }
+        })
+        frm.set_query('custom_material_transfer', function(doc, cdt, cdn) {
+            return {
+                filters: {
+                    work_order: frm.doc.work_order
+                }
+            }
         })    
 	},
 
@@ -128,11 +135,68 @@ frappe.ui.form.on('Stock Entry', {
         })
     }
     },
+
+    refresh(frm){
+        if (frm.doc.stock_entry_type ==="Manufacture" &&  frm.doc.work_order){
+            ["custom_material_transfer"].map(element => frm.set_df_property(element,"hidden",0))
+        }
+
+    },
     
 /// new cod apne
     scan_barcode(frm) {
         if (frm.doc.scan_barcode !== "") {
             update_items(frm);
+        }
+    },
+    custom_material_transfer(frm) {
+        let filtered_item=frm.doc.items.filter(item => item.t_warehouse)
+        frm.set_value("items",[])
+        if (frm.doc.custom_material_transfer){
+            frappe.call({
+                method : "pacific_group.customisations.stock_entry.get_transfer_items",
+                args : {
+                    transfer_entry : frm.doc.custom_material_transfer,
+                    filtered_item:filtered_item
+                },
+                callback :r => {
+                    if (r){
+                        for (let item_data of r.message){
+                            let row = frm.add_child("items")
+                            if (item_data.is_t_warehouse===0){
+                                row.custom_supplier=item_data.custom_supplier
+                                row.s_warehouse=item_data.t_warehouse
+                            }
+                            else{
+                                row.is_finished_item = item_data.is_finished_item;
+                                row.is_scrap_item = item_data.is_scrap_item;
+                                row.t_warehouse=item_data.t_warehouse
+                                row.serial_no=item_data.serial_no
+                                }
+                                row.batch_no=item_data.batch_no
+                                row.item_code=item_data.item_code
+                                row.qty=item_data.qty
+                                row.basic_rate=item_data.basic_rate
+                                row.stock_uom = item_data.stock_uom;
+                                row.uom = item_data.uom;
+                                row.valuation_rate = item_data.valuation_rate;
+                                row.conversion_factor = item_data.conversion_factor;
+                                row.custom_wo_qty = item_data.custom_wo_qty;
+                                row.item_name = item_data.item_name;
+                                row.item_group = item_data.item_group;
+                                row.description = item_data.description;
+                                row.has_batch_no = item_data.has_batch_no
+                                row.has_serial_no = item_data.has_serial_no
+                                row.actual_qty = item_data.actual_qty
+                                row.cost_center = item_data.cost_center
+                                row.expense_account =item_data.expense_account
+                                row.transfer_qty = item_data.transfer_qty
+
+                        }
+                    }
+                    frm.refresh_fields("items")
+                }
+            })
         }
     }
 });

@@ -492,7 +492,8 @@ fixtures = [
                     "Packing Slip Item-custom_crate_weight",
                     "Sales Person-custom_user",
                     "Stock Reconciliation-custom_supplier",
-                    "Stock Entry Detail-custom_wo_qty"
+                    "Stock Entry Detail-custom_wo_qty",
+                    "Stock Entry-custom_material_transfer"
                 ]
             ]
         }

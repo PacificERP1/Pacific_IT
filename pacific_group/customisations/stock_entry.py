@@ -237,3 +237,68 @@ def get_supplier_list(doctype, txt, searchfield, start, page_len, filters):
 			new_tuple.append(supplier)
 			supplier_list.append(tuple(new_tuple))
 	return tuple(supplier_list)	
+
+
+
+@frappe.whitelist()
+def get_transfer_items(transfer_entry,filtered_item):
+	filtered_item = frappe.parse_json(filtered_item)
+	transfer_entry_doc=frappe.get_doc("Stock Entry",transfer_entry)
+	transfer_items=[]
+	item_dict={}
+	for data in transfer_entry_doc.items:
+		item_dict={
+			"item_code":data.get("item_code"),
+			"qty":data.get("qty"),
+			"basic_rate":data.get("basic_rate"),
+			"custom_supplier":data.get("custom_supplier"),
+			"batch_no":data.get("batch_no"),
+			"t_warehouse":data.get("t_warehouse"),
+			"stock_uom":data.get("stock_uom"),
+			"uom":data.get("uom"),
+			"valuation_rate":data.get("valuation_rate"),
+			"is_t_warehouse":0,
+			"conversion_factor":data.get("conversion_factor"),
+			"custom_wo_qty":data.get("custom_wo_qty"),
+			"is_finished_item":data.get("is_finished_item"),
+			"is_scrap_item":data.get("is_scrap_item"),
+			"item_name":data.get("item_name"),
+			"item_group":data.get("item_group"),
+			"description":data.get("description"),
+			"has_batch_no":data.get("has_batch_no"),
+			"actual_qty":data.get("actual_qty"),
+			"cost_center":data.get("cost_center"),
+			"expense_account":data.get("expense_account"),
+			"has_serial_no":data.get("has_serial_no"),
+			"transfer_qty":data.get("transfer_qty")
+		}
+		transfer_items.append(item_dict)
+	for filter_data in filtered_item:
+		item_dict={
+			"item_code":filter_data.get("item_code"),
+			"qty":filter_data.get("qty"),
+			"basic_rate":filter_data.get("basic_rate"),
+			"stock_uom":filter_data.get("stock_uom"),
+			"uom":filter_data.get("uom"),
+			"t_warehouse":filter_data.get("t_warehouse"),
+			"is_t_warehouse":1,
+			"valuation_rate":filter_data.get("valuation_rate"),
+			"conversion_factor":filter_data.get("conversion_factor"),
+			"custom_wo_qty":filter_data.get("custom_wo_qty"),
+			"is_finished_item":filter_data.get("is_finished_item"),
+			"is_scrap_item":filter_data.get("is_scrap_item"),
+			"item_name":filter_data.get("item_name"),
+			"item_group":filter_data.get("item_group"),
+			"description":filter_data.get("description"),
+			"serial_no":filter_data.get("serial_no"),
+			"has_batch_no":filter_data.get("has_batch_no"),
+			"has_serial_no":filter_data.get("has_serial_no"),
+			"actual_qty":filter_data.get("actual_qty"),
+			"cost_center":filter_data.get("cost_center"),
+			"expense_account":filter_data.get("expense_account"),
+			"transfer_qty":filter_data.get("transfer_qty"),
+			"batch_no":filter_data.get("batch_no")
+		}
+		transfer_items.append(item_dict)
+		
+	return transfer_items
