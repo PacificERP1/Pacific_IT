@@ -278,6 +278,8 @@ fixtures = [
                     "Job Card-custom_length",
                     "Job Card-custom_width",
                     "Job Card-custom_weight",
+                    "Job Card-custom_column_break_ri5cm",
+                    "Job Card-custom_section_break_wzob3",
                    
                     
                     
