@@ -14,6 +14,19 @@ function comman_area_rate() {
                     };
                 });
             },
+            refresh(frm){
+                    frm.set_query("item_code", 'items', () => {
+                        return {
+                            filters: {
+                                item_group: 'FINISHED GOODS',
+                                is_sales_item:1,
+                                has_variants:0,
+                                disabled:0
+                                
+                            }
+                        };
+                    });
+            }
         })
 
         frappe.ui.form.on(route[1]+" Item", {
