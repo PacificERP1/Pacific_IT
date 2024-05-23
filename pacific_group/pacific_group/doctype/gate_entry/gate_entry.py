@@ -10,15 +10,14 @@ from frappe.model.mapper import get_mapped_doc
 class GateEntry(Document):
 	def validate (self):
 		for item_data in self.items:
-			idx=item_data.get("idx")
-			if item_data.get("po_qty")< item_data.get("item_qty"):
+			if flt(item_data.get("po_qty"))< flt(item_data.get("item_qty")):
 				frappe.throw(f"Item qty can't be more then PO qty")
 	
 
 
 @frappe.whitelist()
 def po_items(po_no):
-	all_po_items=frappe.db.sql("""select item_code , description ,
+	all_po_items=frappe.db.sql("""select name,item_code , description ,
 			    if(received_qty,qty-received_qty,qty) qty , 
 			    uom from `tabPurchase Order Item` 
 			    where parent='{po_no}'  
@@ -29,7 +28,7 @@ def po_items(po_no):
 @frappe.whitelist()
 def create_purchase_receipt(source_name,ge,target_doc=None):
 	def update_item(obj, target, source_parent):
-		gei=frappe.get_doc("Gate Entry Item",{"item_code":obj.item_code,"po_no":obj.parent,"parent":ge})
+		gei=frappe.get_doc("Gate Entry Item",{"po_item_name":obj.name,"item_code":obj.item_code,"po_no":obj.parent,"parent":ge})
 		target.qty = flt(gei.item_qty)
 		target.stock_qty = (flt(gei.item_qty)) * flt(obj.conversion_factor)
 		target.amount = (flt(gei.item_qty)) * flt(obj.rate)
