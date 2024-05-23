@@ -57,7 +57,7 @@ frappe.ui.form.on('Gate Entry', {
 					for (var item in items)
 					{
 						if(items[item].qty){
-					frm.add_child("items",{"po_no":frm.doc.po_no,"item_code":items[item].item_code,"item_description":items[item].description,"uom":items[item].uom,"po_qty":items[item].qty,"bal_qty":items[item].qty})
+					frm.add_child("items",{"po_no":frm.doc.po_no,"item_code":items[item].item_code,"item_description":items[item].description,"uom":items[item].uom,"po_qty":items[item].qty,"bal_qty":items[item].qty,"po_item_name":items[item].name})
 					refresh_field("items");
 					}
 				}
