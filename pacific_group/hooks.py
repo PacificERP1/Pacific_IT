@@ -143,7 +143,7 @@ doc_events = {
 	# }
 
     "Purchase Invoice" : {
-        "validate" : "pacific_group.customisations.purchase_invoice.set_mode_of_transport",
+        "validate" : "pacific_group.customisations.purchase_invoice.set_mode_of_transport"
     },
    
     "Purchase Receipt" : {
@@ -273,6 +273,7 @@ fixtures = [
             "name": [
                 "in",
                 [
+                    "Purchase Invoice-mode_of_transport",
                     "Purchase Invoice-custom_mode_of_transport",
                     "Purchase Receipt-custom_mode_of_transport",
                     "Purchase Order-custom_mode_of_transport",
