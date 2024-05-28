@@ -46,7 +46,8 @@ doctype_js = {
     "Job Card" : "public/js/job_card.js",
     "Lead" : "public/js/lead.js",
     "Customer" : "public/js/customer.js",
-    "Delivery Note" : "public/js/delivery_note.js"
+    "Delivery Note" : "public/js/delivery_note.js",
+    # "Item" : "public/js/default_item_group.js"
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -140,6 +141,11 @@ doc_events = {
 	# 	"on_cancel": "method",
 	# 	"on_trash": "method"
 	# }
+
+    "Purchase Invoice" : {
+        "validate" : "pacific_group.customisations.purchase_invoice.set_mode_of_transport",
+    },
+   
     "Purchase Receipt" : {
         "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
     },
@@ -169,7 +175,9 @@ doc_events = {
          },
     "Delivery Note":{
          "on_submit" : "pacific_group.customisations.delivery_note.on_submit"
-         }     
+         }  
+
+
     
 }
 
@@ -265,7 +273,9 @@ fixtures = [
             "name": [
                 "in",
                 [
-                    
+                    "Purchase Invoice-custom_mode_of_transport",
+                    "Purchase Receipt-custom_mode_of_transport",
+                    "Purchase Order-custom_mode_of_transport",
                     "Job Card-custom_stock_entry_serial_no",
                     "Job Card-custom_thickness",
                     "Job Card-custom_slab_no_to",
