@@ -34,6 +34,8 @@ frappe.ui.form.on('Gate Entry', {
 					frappe.set_route("Form", doc[0].doctype, doc[0].name);
 					setTimeout(()=>{
 						cur_frm.set_value("gate_entry",frm.doc.name)
+						cur_frm.set_value("bill_no",frm.doc.invoice_no)
+						cur_frm.set_value("bill_date",frm.doc.invoice_date)
 						},1500
 						)
 						}

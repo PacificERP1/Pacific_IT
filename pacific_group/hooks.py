@@ -506,7 +506,9 @@ fixtures = [
                     "Sales Person-custom_user",
                     "Stock Reconciliation-custom_supplier",
                     "Stock Entry Detail-custom_wo_qty",
-                    "Stock Entry-custom_material_transfer"
+                    "Stock Entry-custom_material_transfer",
+                    "Purchase Receipt-custom_supplier_invoice_no",
+                    "Purchase Receipt-custom_supplier_invoice_date"
                 ]
             ]
         }
