@@ -6,14 +6,7 @@ frappe.ui.form.on('Quotation', {
 					service_item: 1
 				}
 			}
-		}),
-            frm.set_query('uom_factor', 'items', () => {
-                return {
-                    filters: {
-                        name: ["in",["Square Foot","Square Meter"]]
-                    }
-                }
-            })
+		})
     },
     
 	onload:function(frm){
