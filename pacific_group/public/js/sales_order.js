@@ -80,13 +80,13 @@ frappe.ui.form.on("Services Items", {
     }
 })
 
-frappe.ui.form.on("Sales Order Item", {
-    uom_factor(frm,cdt,cdn){
-        let item_row = frappe.model.get_doc(cdt, cdn);
-        if (item_row.uom_factor && item_row.uom_factor !=item_row.uom){
-            frappe.model.set_value(cdt, cdn, 'uom',item_row.uom_factor)
-            frm.refresh_field("items")
-        }
-    }
+// frappe.ui.form.on("Sales Order Item", {
+//     uom_factor(frm,cdt,cdn){
+//         let item_row = frappe.model.get_doc(cdt, cdn);
+//         if (item_row.uom_factor && item_row.uom_factor !=item_row.uom){
+//             frappe.model.set_value(cdt, cdn, 'uom',item_row.uom_factor)
+//             frm.refresh_field("items")
+//         }
+//     }
 
-})
+// })
