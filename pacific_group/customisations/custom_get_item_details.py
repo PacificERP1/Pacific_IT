@@ -1,7 +1,7 @@
 import frappe
 from frappe.utils import flt
 from frappe.query_builder.functions import CombineDatetime, IfNull, Sum
-from erpnext.stock.get_item_details import get_item_price 
+from erpnext.stock.get_item_details import get_item_price , check_packing_list
 
 def custom_get_item_price(args, item_code, ignore_party=False):
 	"""
