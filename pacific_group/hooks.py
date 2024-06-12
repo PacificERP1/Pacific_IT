@@ -508,7 +508,8 @@ fixtures = [
                     "Stock Entry Detail-custom_wo_qty",
                     "Stock Entry-custom_material_transfer",
                     "Purchase Receipt-custom_supplier_invoice_no",
-                    "Purchase Receipt-custom_supplier_invoice_date"
+                    "Purchase Receipt-custom_supplier_invoice_date",
+                    "Item Price-custom_uom_factor"
                 ]
             ]
         }
