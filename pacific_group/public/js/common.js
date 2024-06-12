@@ -53,9 +53,14 @@ let get_area_rate = (frm, cdt, cdn) => {
         var u_fac = doc.uoms.filter(u => u.uom === item_row.uom_factor)
 
         if (item_row.uom_factor ) {          
-            if (u_fac.length !== 0) {   
+            if (u_fac.length !== 0) {                
                 frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
+                if(! item_row.price_list_rate || item_row.price_list_rate<=0){
                 frappe.model.set_value(cdt, cdn, 'area_rate', (item_row.rate / u_fac[0].conversion_factor));
+                }
+                else{
+                    frappe.model.set_value(cdt, cdn, 'area_rate', item_row.price_list_rate);
+                }
             }
 
             else {

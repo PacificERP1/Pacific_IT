@@ -10,6 +10,7 @@ from erpnext.manufacturing.doctype.work_order import work_order
 from erpnext.manufacturing.doctype.production_plan import production_plan
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import SalesInvoice
 from erpnext.stock.doctype.stock_ledger_entry.stock_ledger_entry import StockLedgerEntry
+from erpnext.stock import get_item_details as GetItemDetail
 
 # Custom app files import
 from pacific_group.customisations.custom_taxes_and_totals import calculate_totals, get_gl_entries
@@ -18,6 +19,7 @@ from pacific_group.customisations.custom_job_card import custom_update_work_orde
 from pacific_group.customisations.production_plan import custom_get_material_request_items
 from pacific_group.customisations.sales_invoice import custom_get_gl_entries
 from pacific_group.customisations.stock_entry import custom_validate_item
+from pacific_group.customisations.custom_get_item_details import custom_get_price_list_rate_for , custom_get_item_price
 
 # Functions Overriding
 calculate_taxes_and_totals.calculate_totals =  calculate_totals    
@@ -31,3 +33,5 @@ work_order.create_job_card=custom_create_job_card
 production_plan.get_material_request_items=custom_get_material_request_items
 SalesInvoice.get_gl_entries=custom_get_gl_entries
 StockLedgerEntry.validate_item=custom_validate_item
+GetItemDetail.get_price_list_rate_for=custom_get_price_list_rate_for
+GetItemDetail.get_item_price=custom_get_item_price
