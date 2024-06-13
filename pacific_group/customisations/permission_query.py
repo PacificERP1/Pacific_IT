@@ -113,9 +113,9 @@ def get_permission_query_conditions_for_sales_person_list(user):
         sales_user=frappe.get_doc("Sales Person",{"custom_user":frappe.session.user})
         all_data=get_sales_hierarchy(sales_user.name)
         if len(all_data) > 1:
-            return """`tabSales Person`.owner IN  {list}""".format(list=tuple(all_data))
+            return """`tabSales Person`.custom_user IN  {list}""".format(list=tuple(all_data))
         else:
-            return """`tabSales Person`.owner = '{list}' """.format(list=all_data[0])                        
+            return """`tabSales Person`.custom_user = '{list}' """.format(list=all_data[0])                        
         
 
 def get_sales_hierarchy(user_id):
