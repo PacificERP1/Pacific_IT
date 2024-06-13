@@ -667,7 +667,9 @@ fixtures = [
                     "Delivery Note-customer_address-reqd",
                     "Delivery Note-shipping_address_name-reqd",
                     "Sales Invoice-lr_no-hidden",
-                    "Sales Invoice-lr_no-label"
+                    "Sales Invoice-lr_no-label",
+                    "Sales Invoice Item-custom_marks_and_nos",
+                    "Sales Invoice Item-custom_no_of_w__crtblbox"
                 ]
             ]
         ]
