@@ -509,7 +509,9 @@ fixtures = [
                     "Stock Entry-custom_material_transfer",
                     "Purchase Receipt-custom_supplier_invoice_no",
                     "Purchase Receipt-custom_supplier_invoice_date",
-                    "Item Price-custom_uom_factor"
+                    "Item Price-custom_uom_factor",
+                    "Sales Invoice Item-custom_marks_and_nos",
+                    "Sales Invoice Item-custom_no_of_w__crtblbox"
                 ]
             ]
         }
@@ -667,9 +669,7 @@ fixtures = [
                     "Delivery Note-customer_address-reqd",
                     "Delivery Note-shipping_address_name-reqd",
                     "Sales Invoice-lr_no-hidden",
-                    "Sales Invoice-lr_no-label",
-                    "Sales Invoice Item-custom_marks_and_nos",
-                    "Sales Invoice Item-custom_no_of_w__crtblbox"
+                    "Sales Invoice-lr_no-label"
                 ]
             ]
         ]
