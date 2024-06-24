@@ -19,7 +19,7 @@ erpnext.utils.update_child_items = function(opts) {
 			"rate": d.rate,
 			"uom": d.uom
 		}
-		if(cur_frm.doc.doctype="Sales Order"){
+		if(cur_frm.doc.doctype==="Sales Order"){
 			item_data["uom_factor"]=d.uom_factor
 			item_data["quantity"]=d.quantity
 			item_data["area_rate"]=d.area_rate
