@@ -8,18 +8,18 @@ frappe.ui.form.on("Purchase Order", {
 			}
 		})    
 	},
-    onload (frm) {
-        if (frm.doc.__islocal) {
-            frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
-                records.map(item => {
-                    let row = frm.add_child('services_items',{})
-                    frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
-                })
-                refresh_field('items')
-            })
-        }
+    // onload (frm) {
+    //     if (frm.doc.__islocal) {
+    //         frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
+    //             records.map(item => {
+    //                 let row = frm.add_child('services_items',{})
+    //                 frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
+    //             })
+    //             refresh_field('items')
+    //         })
+    //     }
         
-    },
+    // },
 
     refresh : frm => {
         if (frm.doc.__islocal && frm.doc.items.length >0 && frm.doc.items[0].item_code) {
