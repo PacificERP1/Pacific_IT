@@ -9,17 +9,17 @@ frappe.ui.form.on('Quotation', {
 		})
     },
     
-	onload:function(frm){
-		if (frm.doc.__islocal) {
-            frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
-                records.map(item => {
-                    let row = frm.add_child('services_items',{})
-                    frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
-                })
-                refresh_field('items')
-            })
-        }
-	},
+	// onload:function(frm){
+	// 	if (frm.doc.__islocal) {
+    //         frappe.db.get_list('Item',{filters: {"service_item": 1}}).then(records => {
+    //             records.map(item => {
+    //                 let row = frm.add_child('services_items',{})
+    //                 frappe.model.set_value(row.doctype, row.name, 'service_item', item.name)
+    //             })
+    //             refresh_field('items')
+    //         })
+    //     }
+	// },
 
 	refresh: function(frm) {
         if (!frm.is_new() && frm.doc.docstatus===1 && frm.doc.quotation_to==="Lead" && frm.doc.party_name && !frm.doc.custom_is_new_customer){
