@@ -511,7 +511,9 @@ fixtures = [
                     "Purchase Receipt-custom_supplier_invoice_date",
                     "Item Price-custom_uom_factor",
                     "Sales Invoice Item-custom_marks_and_nos",
-                    "Sales Invoice Item-custom_no_of_w__crtblbox"
+                    "Sales Invoice Item-custom_no_of_w__crtblbox",
+                    "Sales Order Item-custom_no_of_w__crtblbox",
+                    "Sales Order Item-custom_marks_and_nos"
                 ]
             ]
         }
