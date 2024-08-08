@@ -6,12 +6,11 @@ from frappe.utils import (
 )
 from erpnext.stock.get_item_details import get_conversion_factor
 
-
-def custom_get_material_request_items(
-	row, sales_order, company, ignore_existing_ordered_qty, include_safety_stock, warehouse, bin_dict
+def custom_get_material_request_items(doc,
+    row, sales_order, company, ignore_existing_ordered_qty, 
+    include_safety_stock, warehouse, bin_dict
 ):
 	total_qty = row["qty"]
-
 	required_qty = 0
 	if ignore_existing_ordered_qty or bin_dict.get("projected_qty", 0) < 0:
 		required_qty = total_qty
