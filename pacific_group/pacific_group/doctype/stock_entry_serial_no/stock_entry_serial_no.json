@@ -103,13 +103,13 @@
    "fieldname": "grade",
    "fieldtype": "Select",
    "label": "Grade",
-   "options": "Standard\nReject\nPremium\nHigh Standard\nBroken\nReorder"
+   "options": "Standard\nReject\nPremium\nHigh Standard\nBroken\nRework"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-08-08 14:23:44.156577",
+ "modified": "2024-08-08 14:47:03.522751",
  "modified_by": "Administrator",
  "module": "Pacific Group",
  "name": "Stock Entry Serial No",
