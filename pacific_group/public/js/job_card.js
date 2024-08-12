@@ -153,7 +153,7 @@ function update_grid_stock_entry_serial_no(frm) {
         "Stock Entry Serial No": [
             {
                 "fieldname": "slab_no",
-                "columns": 2
+                "columns": 1
             },
             {
                 "fieldname": "batch_no",
@@ -161,10 +161,6 @@ function update_grid_stock_entry_serial_no(frm) {
             },
             {
                 "fieldname": "color_code_name",
-                "columns": 2
-            },       
-            {
-                "fieldname": "item_code",
                 "columns": 1
             },
             {
@@ -173,7 +169,27 @@ function update_grid_stock_entry_serial_no(frm) {
             },
             {
                 "fieldname": "defects",
-                "columns": 2
+                "columns": 1
+            },
+            {
+                "fieldname": "remarks",
+                "columns": 1
+            },
+            {
+                "fieldname": "length",
+                "columns": 1
+            },
+            {
+                "fieldname": "width",
+                "columns": 1
+            },
+            {
+                "fieldname": "weight",
+                "columns": 1
+            },
+            {
+                "fieldname": "grade",
+                "columns": 1
             }
         ]
     };
@@ -193,23 +209,10 @@ function reset_grid_stock_entry_serial_no(frm){
         "Stock Entry Serial No": [
             {
                 "fieldname": "slab_no",
-                "columns": 2
-            },
-            {
-                "fieldname": "batch_no",
                 "columns": 1
             },
             {
                 "fieldname": "color_code_name",
-                "columns": 2
-            },
-
-            {
-                "fieldname": "item_code",
-                "columns": 1
-            },
-            {
-                "fieldname": "rework",
                 "columns": 1
             },
             {
@@ -217,8 +220,32 @@ function reset_grid_stock_entry_serial_no(frm){
                 "columns": 1
             },
             {
+                "fieldname": "rework",
+                "columns": 1
+            },
+            {
                 "fieldname": "defects",
-                "columns": 2
+                "columns": 1
+            },
+            {
+                "fieldname": "remarks",
+                "columns": 1
+            },
+            {
+                "fieldname": "length",
+                "columns": 1
+            },
+            {
+                "fieldname": "width",
+                "columns": 1
+            },
+            {
+                "fieldname": "weight",
+                "columns": 1
+            },
+            {
+                "fieldname": "grade",
+                "columns": 1
             }
         ]
     };

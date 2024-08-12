@@ -241,12 +241,12 @@ def get_items_work_order(stock_entry, work_order_id):
 def create_batch_entry(item, batch_no, custom_prefix=None):
     try:
         batch_id = f"{custom_prefix or ''}{batch_no}"
-        batch_doc = frappe.new_doc('Batch')
-        batch_doc.item = item
-        batch_doc.batch_id = batch_id
-        batch_doc.insert()
-
-        return batch_doc.batch_id
+        if not frappe.db.exists("Batch",batch_id):
+            batch_doc = frappe.new_doc('Batch')
+            batch_doc.item = item
+            batch_doc.batch_id = batch_id
+            batch_doc.insert()
+        return batch_id
     except Exception as e:
 
         return None

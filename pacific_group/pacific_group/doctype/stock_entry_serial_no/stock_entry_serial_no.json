@@ -99,11 +99,10 @@
    "label": "Weight"
   },
   {
-   "default": "Premium",
    "fieldname": "grade",
    "fieldtype": "Select",
    "label": "Grade",
-   "options": "Standard\nReject\nPremium\nHigh Standard\nBroken\nRework"
+   "options": "\nStandard\nReject\nPremium\nHigh Standard\nBroken\nRework"
   }
  ],
  "index_web_pages_for_search": 1,
