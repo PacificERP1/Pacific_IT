@@ -175,3 +175,10 @@ def custom_create_job_card(work_order, row, enable_capacity_planning=False, auto
 		doc.db_set("status", "Open")
 
 	return doc
+
+
+def validate(self, event = None):
+	if self.custom_stock_entry_serial_no:
+		for slab_no_data in self.custom_stock_entry_serial_no:
+			if slab_no_data.get("grade") == "Rework" and frappe.db.get_value("Operation",self.operation,"custom_is_rework"):
+				slab_no_data.rework = "Yes"

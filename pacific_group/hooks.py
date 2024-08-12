@@ -162,6 +162,7 @@ doc_events = {
     },
 
     "Job Card":{
+         "validate" : "pacific_group.customisations.custom_job_card.validate",
          "on_submit" : "pacific_group.customisations.custom_job_card.create_job_card"
          },
     "Customer":{
