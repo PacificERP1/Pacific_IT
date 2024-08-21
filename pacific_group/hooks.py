@@ -515,7 +515,9 @@ fixtures = [
                     "Sales Invoice Item-custom_no_of_w__crtblbox",
                     "Sales Order Item-custom_no_of_w__crtblbox",
                     "Sales Order Item-custom_marks_and_nos",
-                    "Sales Invoice-custom_fob_details"
+                    "Sales Invoice-custom_fob_details",
+                    "Sales Order-custom_gross_weight",
+                    "Sales Order-custom_net_weight"
                 ]
             ]
         }
