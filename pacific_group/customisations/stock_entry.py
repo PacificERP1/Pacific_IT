@@ -96,26 +96,30 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
 		condition1 = condition1 + "AND sri.batch_no LIKE '%{0}%'".format(txt)
 	get_data = frappe.db.sql("""
 		SELECT pri.batch_no 
-		FROM `tabPurchase Receipt` pr, `tabPurchase Receipt Item` pri 
-		WHERE pri.parenttype = 'Purchase Receipt' 
-		AND pr.docstatus = 1 
-		And pri.item_code='{item_code}' 
-		ANd pri.warehouse='{warehouse}' 		  
-		AND pri.parent = pr.name 
-		AND pr.supplier = '{supplier}' 
-		{condition} 
-		GROUP BY pri.batch_no
-	""".format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),condition=condition))
+        FROM `tabPurchase Receipt` pr
+        INNER JOIN `tabPurchase Receipt Item` pri ON pri.parent = pr.name
+        INNER JOIN `tabBatch` b ON pri.batch_no = b.name
+        WHERE pri.parenttype = 'Purchase Receipt' 
+        AND pr.docstatus = 1 
+        AND pri.item_code = '{item_code}' 
+        AND pri.warehouse = '{warehouse}' 
+        AND pr.supplier = '{supplier}' 
+        AND b.batch_qty > 0  
+        {condition} 
+        GROUP BY pri.batch_no
+    """.format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),condition=condition))
 	get_stock = frappe.db.sql("""
 		SELECT sri.batch_no 
-		FROM `tabStock Reconciliation Item` sri 
-		INNER JOIN `tabStock Reconciliation` sr ON sri.parent = sr.name 
-		WHERE sr.docstatus = 1 
-		AND sri.warehouse = '{warehouse}' 
-		AND sr.custom_supplier = '{supplier}' 
-		AND sri.item_code = '{item_code}' 
-		{condition1} 
-		GROUP BY sri.batch_no
+        FROM `tabStock Reconciliation Item` sri 
+        INNER JOIN `tabStock Reconciliation` sr ON sri.parent = sr.name 
+        INNER JOIN `tabBatch` b ON sri.batch_no = b.name
+        WHERE sr.docstatus = 1 
+        AND sri.warehouse = '{warehouse}' 
+        AND sr.custom_supplier = '{supplier}' 
+        AND sri.item_code = '{item_code}' 
+        AND b.batch_qty > 0 
+        {condition1} 
+        GROUP BY sri.batch_no
 	""".format(
 		warehouse=filters.get("warehouse"),
 		item_code=filters.get("item_code"),
