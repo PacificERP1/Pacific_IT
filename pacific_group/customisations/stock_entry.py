@@ -86,11 +86,27 @@ def make_packing_slip(source_name, target_doc=None):
 	return doclist
 
 
+from erpnext.stock.doctype.batch.batch import get_batch_qty
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def get_supplier(doctype, txt, searchfield, start, page_len, filters):
 	condition=""
 	condition1=""
+	batch_list = frappe.get_all("Batch",{"batch_qty":["!=",0],"item":filters.get("item_code")},'name')
+	filter_batch_list =[]
+	for batch_data in batch_list:
+		stock_qty = get_batch_qty(batch_no=batch_data.name, warehouse=filters.get("warehouse"), item_code=filters.get("item_code"))
+		if stock_qty > 0.0:
+			filter_batch_list.append(batch_data.name)
+
+	if len(filter_batch_list)>1:
+		filter_batch_list = tuple(filter_batch_list)
+	elif (filter_batch_list) == 1:
+		filter_batch_list=str(tuple(filter_batch_list))[:-2]+")"
+	else:
+		filter_batch_list = tuple(filter_batch_list)
+
+
 	if txt:
 		condition = condition + "AND pri.batch_no LIKE '%{0}%'".format(txt)
 		condition1 = condition1 + "AND sri.batch_no LIKE '%{0}%'".format(txt)
@@ -104,10 +120,10 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
         AND pri.item_code = '{item_code}' 
         AND pri.warehouse = '{warehouse}' 
         AND pr.supplier = '{supplier}' 
-        AND b.batch_qty > 0  
+        AND b.name in {filter_batch_list} 
         {condition} 
         GROUP BY pri.batch_no
-    """.format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),condition=condition))
+    """.format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),filter_batch_list=filter_batch_list,condition=condition))
 	get_stock = frappe.db.sql("""
 		SELECT sri.batch_no 
         FROM `tabStock Reconciliation Item` sri 
@@ -117,13 +133,14 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
         AND sri.warehouse = '{warehouse}' 
         AND sr.custom_supplier = '{supplier}' 
         AND sri.item_code = '{item_code}' 
-        AND b.batch_qty > 0 
+        AND b.name in {filter_batch_list} 
         {condition1} 
         GROUP BY sri.batch_no
 	""".format(
 		warehouse=filters.get("warehouse"),
 		item_code=filters.get("item_code"),
 		supplier=filters.get("supplier"),
+		filter_batch_list= filter_batch_list,
 		condition1=condition1
 	))
 	for data in get_stock:
