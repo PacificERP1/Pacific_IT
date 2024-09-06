@@ -92,6 +92,7 @@ from erpnext.stock.doctype.batch.batch import get_batch_qty
 def get_supplier(doctype, txt, searchfield, start, page_len, filters):
 	condition=""
 	condition1=""
+	batch_condition = ""
 	batch_list = frappe.get_all("Batch",{"batch_qty":["!=",0],"item":filters.get("item_code")},'name')
 	filter_batch_list =[]
 	for batch_data in batch_list:
@@ -103,8 +104,8 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
 		filter_batch_list = tuple(filter_batch_list)
 	elif (filter_batch_list) == 1:
 		filter_batch_list=str(tuple(filter_batch_list))[:-2]+")"
-	else:
-		filter_batch_list = tuple(filter_batch_list)
+	if filter_batch_list:
+		batch_condition = "AND b.name in {filter_batch_list} ".format(filter_batch_list = filter_batch_list)
 
 
 	if txt:
@@ -120,10 +121,10 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
         AND pri.item_code = '{item_code}' 
         AND pri.warehouse = '{warehouse}' 
         AND pr.supplier = '{supplier}' 
-        AND b.name in {filter_batch_list} 
+        {batch_condition}
         {condition} 
         GROUP BY pri.batch_no
-    """.format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),filter_batch_list=filter_batch_list,condition=condition))
+    """.format(warehouse=filters.get("warehouse"),item_code=filters.get("item_code"),supplier=filters.get("supplier"),batch_condition=batch_condition,condition=condition))
 	get_stock = frappe.db.sql("""
 		SELECT sri.batch_no 
         FROM `tabStock Reconciliation Item` sri 
@@ -133,14 +134,14 @@ def get_supplier(doctype, txt, searchfield, start, page_len, filters):
         AND sri.warehouse = '{warehouse}' 
         AND sr.custom_supplier = '{supplier}' 
         AND sri.item_code = '{item_code}' 
-        AND b.name in {filter_batch_list} 
+        {batch_condition}
         {condition1} 
         GROUP BY sri.batch_no
 	""".format(
 		warehouse=filters.get("warehouse"),
 		item_code=filters.get("item_code"),
 		supplier=filters.get("supplier"),
-		filter_batch_list= filter_batch_list,
+		batch_condition= batch_condition,
 		condition1=condition1
 	))
 	for data in get_stock:
