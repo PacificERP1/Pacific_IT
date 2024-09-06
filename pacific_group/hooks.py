@@ -532,7 +532,11 @@ fixtures = [
                     "Purchase Head",
                     "Store Head",
                     "Quality Head",
-                    "Admin"
+                    "Admin",
+                    "Request Dept Head",
+                    "Molding Head",
+                    "R&D Head",
+                    "Molding Dept"
                 ]
             ]
         ]
