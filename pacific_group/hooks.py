@@ -536,7 +536,8 @@ fixtures = [
                     "Request Dept Head",
                     "Molding Head",
                     "R&D Head",
-                    "Molding Dept"
+                    "Molding Dept",
+                    "Materail Request Head"
                 ]
             ]
         ]
