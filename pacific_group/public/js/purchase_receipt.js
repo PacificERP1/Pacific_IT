@@ -8,11 +8,7 @@ frappe.ui.form.on('Purchase Receipt', {
             };
         });
     },
-    validate(frm) {
-        check_inspection_required(frm);  
-    }
 });
-
 frappe.ui.form.on("Services Items", {
     service_charges (frm, cdt, cdn) {
         var row = frappe.model.get_doc(cdt, cdn)
@@ -71,7 +67,6 @@ frappe.ui.form.on("Services Items", {
 frappe.ui.form.on("Purchase Receipt Item", {
     item_code(frm, cdt, cdn) {
         get_tax_amount(frm, cdt, cdn);
-        check_inspection_required(frm);  
     },
     qty(frm, cdt, cdn) {
         get_tax_amount(frm, cdt, cdn);
@@ -79,9 +74,6 @@ frappe.ui.form.on("Purchase Receipt Item", {
     rate(frm, cdt, cdn) {
         get_tax_amount(frm, cdt, cdn);
     },
-    items_remove(frm) {  
-        check_inspection_required(frm); 
-    }
 });
 
 let get_tax_amount = async (frm, cdt, cdn) => {
@@ -107,26 +99,3 @@ let get_tax_amount = async (frm, cdt, cdn) => {
         });
     }, 2000);
 }
-
-let check_inspection_required = (frm) => {
-    let inspection_required = false;
-    
-    let promises = frm.doc.items.map(item => {
-        return frappe.call({
-            method: 'frappe.client.get_value',
-            args: {
-                doctype: 'Item',
-                filters: { item_code: item.item_code },
-                fieldname: ['inspection_required_before_purchase']  
-            }
-        }).then(r => {
-            if (r.message && r.message.inspection_required_before_purchase) {
-                inspection_required = true;
-            }
-        });
-    });
-    Promise.all(promises).then(() => {
-        frm.set_value('custom_inspection_required_before_purchase', inspection_required ? 1 : 0);
-        refresh_field('custom_inspection_required_before_purchase');
-    });
-};

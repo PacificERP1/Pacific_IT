@@ -147,7 +147,8 @@ doc_events = {
     },
    
     "Purchase Receipt" : {
-        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry"
+        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
+        "validate" : "pacific_group.customisations.purchase_reciept.validate"
     },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
