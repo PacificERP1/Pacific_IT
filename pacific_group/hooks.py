@@ -147,7 +147,7 @@ doc_events = {
     },
    
     "Purchase Receipt" : {
-        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry",
+        "on_submit" : "pacific_group.customisations.landed_cost_voucher.landed_cost_entry"
     },
     "Quality Inspection":{
         "on_submit":"pacific_group.customisations.quality_inspection.on_submit"
@@ -517,7 +517,8 @@ fixtures = [
                     "Sales Order Item-custom_marks_and_nos",
                     "Sales Invoice-custom_fob_details",
                     "Sales Order-custom_gross_weight",
-                    "Sales Order-custom_net_weight"
+                    "Sales Order-custom_net_weight",
+                    "Purchase Receipt-custom_inspection_required_before_purchase"
                 ]
             ]
         }
