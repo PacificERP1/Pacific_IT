@@ -519,7 +519,8 @@ fixtures = [
                     "Sales Invoice-custom_fob_details",
                     "Sales Order-custom_gross_weight",
                     "Sales Order-custom_net_weight",
-                    "Purchase Receipt-custom_inspection_required_before_purchase"
+                    "Purchase Receipt-custom_inspection_required_before_purchase",
+                    "Customer-custom_address_name_"
                 ]
             ]
         }
