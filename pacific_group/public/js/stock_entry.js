@@ -161,7 +161,7 @@ frappe.ui.form.on('Stock Entry', {
                 },
                 callback :r => {
                     if (r){
-                        for (let item_data of r.message){
+                        for (let item_data of r.message.transfer_items){
                             let row = frm.add_child("items")
                             if (item_data.is_t_warehouse===0){
                                 row.custom_supplier=item_data.custom_supplier
@@ -194,7 +194,9 @@ frappe.ui.form.on('Stock Entry', {
 
                         }
                     }
-                    frm.refresh_fields("items")
+                    frm.set_value("set_posting_time",1)
+                    frm.set_value("posting_date",r.message.posting_date)
+                    frm.refresh_fields(["items","set_posting_time","posting_date"])
                 }
             })
         }
