@@ -16,17 +16,26 @@ frappe.ui.form.on("Customer", {
                 },
                 callback: function (r) {
                     if (r.message) {
-                   
-                        let address_without_br = r.message.replace(/<br\s*\/?>/gi, '\n');
-                        let address_without_gst = address_without_br.split('\n')
-                            .filter(line => !line.startsWith("GSTIN"))
-                            .join('\n');
+
+                        frappe.db.get_value("Address", frm.doc.custom_address_name_, "address_title", (value) => {
+                            let address_title = value.address_title ? value.address_title + '\n' : '';
     
-                        frm.set_value("custom_address_details", address_without_gst);
+                            let address_without_br = r.message.replace(/<br\s*\/?>/gi, '\n');
+                            let address_without_gst = address_without_br.split('\n')
+                                .filter(line => !line.startsWith("GSTIN"))
+                                .join('\n');
+                            
+                        
+                            let full_address = address_title + address_without_gst;
+    
+                        
+                            frm.set_value("custom_address_details", full_address);
+                        });
                     }
                 },
             });
         }
+    
         if (!frm.doc.custom_address_name_) {
             frm.set_value("custom_address_details", "");
         }
