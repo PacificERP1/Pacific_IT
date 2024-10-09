@@ -323,4 +323,4 @@ def get_transfer_items(transfer_entry,filtered_item):
 		}
 		transfer_items.append(item_dict)
 		
-	return transfer_items
+	return {"transfer_items":transfer_items,"posting_date":transfer_entry_doc.posting_date}
