@@ -520,7 +520,8 @@ fixtures = [
                     "Sales Order-custom_gross_weight",
                     "Sales Order-custom_net_weight",
                     "Purchase Receipt-custom_inspection_required_before_purchase",
-                    "Customer-custom_address_name_"
+                    "Customer-custom_address_name_",
+                    "Packing Slip Item-custom_item_description_"
                 ]
             ]
         }
