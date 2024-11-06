@@ -23,20 +23,13 @@ def validate(doc, event):
                 packed_data.net_weight = flt(''.join(filter(str.isdigit, custom_weight)))
 
         if packed_data.get("custom_serial_no"):
-            check_serial_number_usage(packed_data.get("custom_serial_no"), doc.name, packed_data.get("item_code"))
+            check_serial_number_stock(packed_data.get("custom_serial_no"), packed_data.get("item_code"))
 
     doc.custom_net_area_sqmt = sum_area
     doc.gross_weight_pkg = doc.net_weight_pkg + sum_crate_weight
 
 
-def check_serial_number_usage(serial_no, current_packing_slip, item_code):
-    stock_entries = frappe.db.sql("""
-        SELECT warehouse, actual_qty
-        FROM `tabStock Ledger Entry`
-        WHERE serial_no = %s
-        AND item_code = %s
-        AND is_cancelled = 0
-    """, (serial_no, item_code), as_dict=True)
-
-    if not stock_entries:
+def check_serial_number_stock(serial_no, item_code):
+    serial_no_status = frappe.db.get_value("Serial No",{"name":serial_no,"item_code":item_code},"status")
+    if serial_no_status != "Active":
         frappe.throw(_("Serial No {0} does not exist in stock for item {1}.").format(serial_no, item_code))
