@@ -7,6 +7,7 @@ class SerialNoWarehouseError(frappe.ValidationError): pass
 def validate(doc, event):
     sum_area = 0.0
     sum_crate_weight = 0.0
+    sum_net_weight = 0.0 
     unique_items = set()
     
     for packed_data in doc.items:
@@ -17,6 +18,7 @@ def validate(doc, event):
 
         sum_area += packed_data.get("quantity")
 
+        sum_net_weight += packed_data.get("net_weight")
         if packed_data.get("net_weight") == 0.0 and packed_data.get("custom_serial_no"):
             custom_weight = frappe.db.get_value("Serial No", packed_data.get("custom_serial_no"), "custom_weight")
             if custom_weight:
@@ -25,7 +27,11 @@ def validate(doc, event):
         if packed_data.get("custom_serial_no"):
             check_serial_number_stock(packed_data.get("custom_serial_no"), packed_data.get("item_code"))
 
+    for sample_data in doc.custom_sample_items:
+        sum_net_weight += sample_data.get("net_weight", 0.0)
+
     doc.custom_net_area_sqmt = sum_area
+    doc.net_weight_pkg = sum_net_weight 
     doc.gross_weight_pkg = doc.net_weight_pkg + sum_crate_weight
 
 
