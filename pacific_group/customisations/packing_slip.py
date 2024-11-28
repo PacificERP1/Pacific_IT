@@ -22,7 +22,8 @@ def validate(doc, event):
         if packed_data.get("net_weight") == 0.0 and packed_data.get("custom_serial_no"):
             custom_weight = frappe.db.get_value("Serial No", packed_data.get("custom_serial_no"), "custom_weight")
             if custom_weight:
-                packed_data.net_weight = flt(''.join(filter(str.isdigit, custom_weight)))
+                packed_data.net_weight = flt(custom_weight)
+                
 
         if packed_data.get("custom_serial_no"):
             check_serial_number_stock(packed_data.get("custom_serial_no"), packed_data.get("item_code"))
