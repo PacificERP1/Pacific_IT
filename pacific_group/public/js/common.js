@@ -56,7 +56,9 @@ let get_area_rate = (frm, cdt, cdn) => {
             if (u_fac.length !== 0) {                
                 frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
                 if(! item_row.price_list_rate || item_row.price_list_rate<=0){
-                frappe.model.set_value(cdt, cdn, 'area_rate', (item_row.rate / u_fac[0].conversion_factor));
+                    var rund_rate = item_row.rate.toFixed(3)
+                    var conver_fact = u_fac[0].conversion_factor.toFixed(3)
+                    frappe.model.set_value(cdt, cdn, 'area_rate', (rund_rate / conver_fact));
                 }
                 else{
                     frappe.model.set_value(cdt, cdn, 'area_rate', item_row.price_list_rate);
