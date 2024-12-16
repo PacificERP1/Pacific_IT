@@ -23,7 +23,7 @@ function comman_area_rate() {
         frappe.ui.form.on(route[1]+" Item", {
             
             qty (frm, cdt, cdn) {
-                get_area_rate(frm, cdt, cdn);
+                actual_rate(frm, cdt, cdn);
 
             },
             uom_factor (frm, cdt, cdn) {
@@ -32,13 +32,8 @@ function comman_area_rate() {
             area_rate (frm, cdt, cdn) {
                 actual_rate(frm ,cdt ,cdn);
             },
-
-            uom_factor (frm, cdt, cdn) {
-                get_area_rate(frm, cdt, cdn);
-            },
-
             rate (frm, cdt, cdn) {
-                get_area_rate(frm, cdt, cdn);
+                actual_rate(frm, cdt, cdn);
             }
         })
     }
@@ -55,14 +50,10 @@ let get_area_rate = (frm, cdt, cdn) => {
         if (item_row.uom_factor ) {          
             if (u_fac.length !== 0) {                
                 frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
-                if(! item_row.price_list_rate || item_row.price_list_rate<=0){
-                    var rund_rate = item_row.rate.toFixed(3)
-                    var conver_fact = u_fac[0].conversion_factor.toFixed(3)
-                    frappe.model.set_value(cdt, cdn, 'area_rate', (rund_rate / conver_fact));
+                if(item_row.price_list_rate || item_row.price_list_rate>=0){
+                    frappe.model.set_value(cdt, cdn, 'area_rate',item_row.price_list_rate );
                 }
-                else{
-                    frappe.model.set_value(cdt, cdn, 'area_rate', item_row.price_list_rate);
-                }
+
             }
 
             else {
