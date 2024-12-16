@@ -1066,7 +1066,6 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		}
 	}
 	uom_factor(doc, cdt, cdn) {
-        console.log("uom")
 		var item = frappe.get_doc(cdt, cdn);
 		this.apply_price_list(item, true);
 	}
