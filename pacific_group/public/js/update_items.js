@@ -118,7 +118,7 @@ erpnext.utils.update_child_items = function(opts) {
 						cur_dialog.fields_dict.trans_items.df.data.some(doc => {
 							if (doc.docname == docname) {
 								doc.quantity=doc.qty * r.message.conversion_factor
-								doc.area_rate = doc.rate/r.message.conversion_factor;
+								doc.area_rate;
 								cur_dialog.fields_dict.trans_items.grid.refresh();
 								return true;
 							}
@@ -153,7 +153,7 @@ erpnext.utils.update_child_items = function(opts) {
 								if (doc.docname == docname) {
 									doc.quantity = doc.qty * r.message.conversion_factor;
 									doc.rate = doc.area_rate *  r.message.conversion_factor;
-									doc.area_rate = doc.rate/r.message.conversion_factor;
+									doc.area_rate;
 									cur_dialog.fields_dict.trans_items.grid.refresh();
 									return true;
 								}
