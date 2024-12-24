@@ -53,7 +53,8 @@ let actual_amount = (frm, cdt, cdn) => {
 
         if (item_row.uom_factor) {          
             if (u_fac.length !== 0) {  
-                frappe.model.set_value(cdt, cdn, 'amount', (item_row.quantity * item_row.area_rate));     
+                frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate * u_fac[0].conversion_factor));  
+                frappe.model.set_value(cdt, cdn, 'amount', (item_row.quantity * item_row.area_rate));
             }
 
             else {
