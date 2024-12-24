@@ -32,13 +32,11 @@ function comman_area_rate() {
                 actual_rate("uom",frm, cdt, cdn);
             },
             area_rate(frm, cdt, cdn){
-                actual_rate("area_rate",frm, cdt, cdn);
-            },
-            area_rate(frm, cdt, cdn){
-                actual_amount(frm, cdt, cdn)
+                actual_amount("area_rate", frm, cdt, cdn)
             },
             quantity(frm, cdt, cdn){
-                actual_amount(frm, cdt, cdn)
+                actual_amount("amount", frm, cdt, cdn);
+                
             }
         })
     }
@@ -46,22 +44,36 @@ function comman_area_rate() {
 
 frappe.router.on('change', comman_area_rate)
 
-let actual_amount = (frm, cdt, cdn) => {
+let actual_amount = async (field_name, frm, cdt, cdn) => {
     let item_row = frappe.model.get_doc(cdt, cdn);
-    frappe.db.get_doc('Item', item_row.item_code).then(doc => {
-        var u_fac = doc.uoms.filter(u => u.uom === item_row.uom_factor)
 
-        if (item_row.uom_factor) {          
-            if (u_fac.length !== 0) {  
-                frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate * u_fac[0].conversion_factor));  
-                frappe.model.set_value(cdt, cdn, 'amount', (item_row.quantity * item_row.area_rate));
-            }
+    try {
+        // Fetch item details only once
+        let doc = await frappe.db.get_doc('Item', item_row.item_code);
+        
+        // Find the relevant UOM factor for the current item row
+        let u_fac = doc.uoms.find(u => u.uom === item_row.uom_factor);
+        let quantity = item_row.quantity;
 
-            else {
-                frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
-            }
+        if (!u_fac) {
+            frappe.msgprint("Please Add UOM In Item Doctype Units of Measure");
+            return; // Exit if UOM factor is missing
         }
-    })
+
+        // Compute and update values based on the field_name
+        if (field_name === 'area_rate') {
+            // Set 'rate' directly if the field updated is 'area_rate'
+            let rate = item_row.area_rate * u_fac.conversion_factor;
+            await frappe.model.set_value(cdt, cdn, 'rate', rate);
+            await frappe.model.set_value(cdt, cdn, 'amount', quantity * item_row.area_rate);
+        } else if (field_name === 'amount') {
+            // If field_name is 'amount', calculate based on quantity and area_rate
+            await frappe.model.set_value(cdt, cdn, 'amount', quantity * item_row.area_rate);
+        }
+
+    } catch (error) {
+        console.error("Error in actual_amount function: ", error);
+    }
 }
 
 let get_area_rate = (frm, cdt, cdn) => {
@@ -69,16 +81,16 @@ let get_area_rate = (frm, cdt, cdn) => {
     
     frappe.db.get_doc('Item', item_row.item_code).then(doc => {
         var u_fac = doc.uoms.filter(u => u.uom === item_row.uom_factor)
-
+      
         if (item_row.uom_factor ) {          
             if (u_fac.length !== 0) {                
                 frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
                 if(item_row.price_list_rate || item_row.price_list_rate>=0){
                     frappe.model.set_value(cdt, cdn, 'area_rate',item_row.price_list_rate );
                 }
-
+                
             }
-
+            
             else {
                 frappe.msgprint("Please Add UOM In Item Doctype Units of Measure")
             }
@@ -97,7 +109,7 @@ let actual_rate = (field_name,frm,cdt,cdn) =>{
                 if(field_name=="qty" || field_name == "uom"){
                     frappe.model.set_value(cdt, cdn, 'quantity', (item_row.qty * u_fac[0].conversion_factor));
                 }           
-                if(field_name=="area_rate" || field_name=="uom"){
+                if(field_name=="uom"){
                     frappe.model.set_value(cdt, cdn, 'rate', (item_row.area_rate * u_fac[0].conversion_factor));
                 }
             }
