@@ -1,7 +1,7 @@
 function comman_area_rate() {
     let route = frappe.get_route()
     
-    const doc_list = ['Quotation', 'Sales Order', 'Sales Invoice', 'Delivery Note','Proforma Invoice']
+    const doc_list = ['Quotation', 'Sales Order', 'Sales Invoice', 'Delivery Note']
     if (doc_list.includes(route[1])) {
 
         frappe.ui.form.on(route[1], {
@@ -33,6 +33,9 @@ function comman_area_rate() {
             },
             area_rate(frm, cdt, cdn){
                 actual_rate("area_rate",frm, cdt, cdn);
+            },
+            area_rate(frm, cdt, cdn){
+                actual_amount(frm, cdt, cdn)
             },
             quantity(frm, cdt, cdn){
                 actual_amount(frm, cdt, cdn)
