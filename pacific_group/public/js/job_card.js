@@ -17,8 +17,8 @@ frappe.ui.form.on('Job Card', {
     },
     validate: function(frm){
         if (frm.doc.custom_stock_entry_serial_no){
-            frm.set_value("time_logs",[])
-            frm.set_value("scrap_items",[])
+            // frm.set_value("time_logs",[])
+            // frm.set_value("scrap_items",[])
             let completed_qty=frm.doc.custom_stock_entry_serial_no.filter(item => item.rework === "No")
             let row = frm.add_child("time_logs");
             row.completed_qty=completed_qty.length
