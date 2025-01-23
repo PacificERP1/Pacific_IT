@@ -17,8 +17,8 @@ frappe.ui.form.on('Job Card', {
     },
     validate: function(frm){
         if (frm.doc.custom_stock_entry_serial_no){
-            // frm.set_value("time_logs",[])
-            // frm.set_value("scrap_items",[])
+            frm.set_value("time_logs",[])
+            frm.set_value("scrap_items",[])
             let completed_qty=frm.doc.custom_stock_entry_serial_no.filter(item => item.rework === "No")
             let row = frm.add_child("time_logs");
             row.completed_qty=completed_qty.length
@@ -66,7 +66,7 @@ frappe.ui.form.on('Job Card', {
                     .then(r => {
                      
 
-                        if (response.message &&  r.po_items) {   
+                        if (r.po_items) {   
 
                             var itemExists = false;
                             $.each(r.po_items, function(i, po_item) {
@@ -123,7 +123,7 @@ frappe.ui.form.on('Job Card', {
         
 
                                                     frm.refresh_field('custom_stock_entry_serial_no');
-                                                    frm.save()
+                                                    // frm.save()
                                                 }
                                             }
                                         });
