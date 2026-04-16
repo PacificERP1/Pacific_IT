@@ -1,0 +1,11 @@
+[project]
+name = "pacific_group"
+version = "0.0.1"
+description = "Pacific Group"
+authors = [{ name = "Pacific Group" }]
+requires-python = ">=3.10"
+dependencies = []
+[tool.frappe]
+app_name = "pacific_group"
+[tool.bench.frappe-dependencies]
+frappe = ">=14,<15"
